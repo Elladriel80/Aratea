@@ -110,13 +110,71 @@
         }
       ],
       "resolution": {
-        "outcome": null,
+        "outcome": "yes",
         "observed_value_f": null,
-        "ts_utc": null,
-        "pnl_usd": null
+        "observed_range_f": [
+          52.0,
+          53.0
+        ],
+        "winning_bin_ticker": "KXLOWTLAX-26NOV29-B52.5",
+        "ts_utc": "2026-12-01T08:54:23Z",
+        "champion_pnl_usd": 3972.9,
+        "champion_payout_usd": 4117.0,
+        "champion_cost_usd": 144.1,
+        "champion_won": true
       }
     }
   ],
-  "scoring": null,
+  "scoring": {
+    "outcome": "yes",
+    "by_model": {
+      "vendor_ensemble": {
+        "role": "champion",
+        "method": "ensemble",
+        "p_yes": 0.1476,
+        "brier": 0.7266,
+        "won": true,
+        "pnl_usd": 3972.9,
+        "pnl_type": "actual"
+      },
+      "learned_v2": {
+        "role": "challenger",
+        "method": "learned_v2",
+        "p_yes": 0.1256,
+        "brier": 0.7646,
+        "won": true,
+        "pnl_usd": 3972.9,
+        "pnl_type": "theoretical"
+      },
+      "kalshi_mid_baseline": {
+        "role": "baseline",
+        "method": "kalshi_mid",
+        "p_yes": 0.035,
+        "brier": 0.9312,
+        "won": true,
+        "pnl_usd": 3972.9,
+        "pnl_type": "theoretical"
+      }
+    },
+    "ranking_by_brier": [
+      {
+        "model": "vendor_ensemble",
+        "brier": 0.7266
+      },
+      {
+        "model": "learned_v2",
+        "brier": 0.7646
+      },
+      {
+        "model": "kalshi_mid_baseline",
+        "brier": 0.9312
+      }
+    ],
+    "best_brier_model": "vendor_ensemble",
+    "champion_at_time_of_run": "vendor_ensemble",
+    "champion_is_best": true,
+    "n_datapoints": 1,
+    "note": "Run 1207 multi-model trade. Single point \u2014 directional only, not statistically significant. The champion promotion rule requires N>=10 with sign test p<0.10."
+  },
   "notes": "Auto-captured by daily_auto.py on 2026-11-29T00:01:29Z. Selection rule: top-3 median bin(s) per event with |edge_vs_mid|>=0.05, spread<=0.08. Champion vendor_ensemble edge=+0.113, side=YES, Kelly capped size=$144.13 (bankroll=$7206.46, portfolio_heat_after_register=7.8%)."
 }

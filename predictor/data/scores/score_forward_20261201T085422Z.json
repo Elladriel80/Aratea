@@ -1,0 +1,73 @@
+{
+  "generated_at": "20261201T085422Z",
+  "n_capture_files": 146,
+  "n_unique_markets": 19362,
+  "n_resolved": 8202,
+  "summary": {
+    "climatology": {
+      "n": 8202,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.6839795171909291,
+      "brier_score": 0.19827858538174215,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": -0.4276058147485433,
+      "log_loss": 0.6416541500268852,
+      "top1": {
+        "n_events": 1367,
+        "top1_correct": 123,
+        "top1_accuracy": 0.08997805413313825
+      }
+    },
+    "forecast_blend": {
+      "n": 8202,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8044379419653743,
+      "brier_score": 0.16625694920498532,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": -0.1970500342758943,
+      "log_loss": 0.5408599470107488,
+      "top1": {
+        "n_events": 1367,
+        "top1_correct": 179,
+        "top1_accuracy": 0.13094367227505485
+      }
+    },
+    "ensemble": {
+      "n": 8202,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8108997805413314,
+      "brier_score": 0.1372983650826601,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": 0.011451771404847322,
+      "log_loss": 0.4399716129826718,
+      "top1": {
+        "n_events": 1367,
+        "top1_correct": 424,
+        "top1_accuracy": 0.31016825164594003
+      }
+    },
+    "ensemble_members": {
+      "n": 8202,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8226042428675933,
+      "brier_score": 0.1331026833387938,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": 0.04166067996068468,
+      "log_loss": 0.5005781100514763,
+      "top1": {
+        "n_events": 1367,
+        "top1_correct": 427,
+        "top1_accuracy": 0.31236283833211415
+      }
+    },
+    "kalshi_mid": {
+      "n": 8202,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8740551085101195,
+      "brier_score": 0.0852954797610339,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": 0.38587254572055596,
+      "log_loss": 0.2685087140142209
+    }
+  }
+}
