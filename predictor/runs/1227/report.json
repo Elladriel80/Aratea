@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "run_id": "1227",
+  "type": "live",
+  "ts_utc": "2026-12-02T15:34:28Z",
+  "event": {
+    "ticker": "KXHIGHTBOS-26DEC03",
+    "title": "Highest temperature in Boston on Dec 3, 2026?",
+    "target_market_ticker": "KXHIGHTBOS-26DEC03-B52.5",
+    "resolution_source": "NWS official daily climate report (per Kalshi rules)"
+  },
+  "champion_at_time_of_run": "vendor_ensemble",
+  "models": [
+    {
+      "name": "vendor_ensemble",
+      "role": "champion",
+      "method": "ensemble",
+      "p_yes": 0.24478350576017988,
+      "feature_set": null,
+      "trained_at": null,
+      "inputs_summary": {
+        "method": "ensemble",
+        "p_ensemble": 0.24478350576017988,
+        "p_climato": 0.03313253012048193,
+        "p_forecast": 0.2729645057566902,
+        "blend_weight_forecast": 0.8824969025845955,
+        "days_ahead": 1,
+        "mu": 54.21265060240964,
+        "sigma_inter_models": 1.0685855136581257,
+        "sigma_total": 2.008128712536648,
+        "n_models_active": 4,
+        "per_model_value": {
+          "ecmwf_ifs025": 53.2,
+          "ecmwf_aifs025_single": 51.7,
+          "gfs_global": 54.0,
+          "jma_gsm": 51.4
+        }
+      }
+    },
+    {
+      "name": "learned_v2",
+      "role": "challenger",
+      "method": "learned_v2",
+      "p_yes": 0.4286581011609715,
+      "feature_set": "v2",
+      "trained_at": "20260512T134515Z",
+      "inputs_summary": {
+        "method": "learned_v2",
+        "trained_at": "20260512T134515Z",
+        "feature_set": "v2",
+        "run_json_path": "/home/runner/work/Aratea/Aratea/predictor/runs_learning/20260512T134515Z/run.json"
+      }
+    },
+    {
+      "name": "kalshi_mid_baseline",
+      "role": "baseline",
+      "method": "kalshi_mid",
+      "p_yes": 0.060000000000000005,
+      "feature_set": null,
+      "trained_at": null,
+      "inputs_summary": {
+        "method": "kalshi_mid",
+        "yes_mid_at_snapshot": 0.060000000000000005
+      }
+    }
+  ],
+  "markets": [
+    {
+      "platform": "kalshi",
+      "ticker": "KXHIGHTBOS-26DEC03-B52.5",
+      "url": "https://kalshi.com/markets/KXHIGHTBOS",
+      "snapshot_pre": {
+        "yes_bid": 0.05,
+        "yes_ask": 0.07,
+        "yes_mid": 0.060000000000000005,
+        "spread_cents": 2.0,
+        "ts_utc": "2026-12-02T15:34:28Z"
+      },
+      "edge_bps_by_model": {
+        "vendor_ensemble": 1848,
+        "learned_v2": 3687,
+        "kalshi_mid_baseline": 0
+      },
+      "champion_position": {
+        "model": "vendor_ensemble",
+        "method": "ensemble",
+        "side": "YES",
+        "size_usd": 220.95,
+        "entry_price_yes_cents": 6.0,
+        "entry_price_no_cents": 94.0,
+        "entry_price": 0.060000000000000005,
+        "n_contracts": 3682,
+        "cost_usd": 220.92,
+        "opened_at_utc": "2026-12-02T15:34:28Z",
+        "paper": true,
+        "ledger_bet_id": "20261202T153428Z630210"
+      },
+      "challenger_shadow_positions": [
+        {
+          "model": "learned_v2",
+          "method": "learned_v2",
+          "side": "YES",
+          "size_usd": 220.95,
+          "entry_price_yes_cents": 6.0,
+          "entry_price_no_cents": 94.0,
+          "entry_price": 0.060000000000000005,
+          "n_contracts": 3682,
+          "cost_usd": 220.92,
+          "shadow": true,
+          "note": "Auto-captured by daily_auto.py. Same side/size as champion for Brier comparability."
+        },
+        {
+          "model": "kalshi_mid_baseline",
+          "method": "kalshi_mid",
+          "side": "YES",
+          "size_usd": 220.95,
+          "entry_price_yes_cents": 6.0,
+          "entry_price_no_cents": 94.0,
+          "entry_price": 0.060000000000000005,
+          "n_contracts": 3682,
+          "cost_usd": 220.92,
+          "shadow": true,
+          "note": "Auto-captured by daily_auto.py. Same side/size as champion for Brier comparability."
+        }
+      ],
+      "resolution": {
+        "outcome": null,
+        "observed_value_f": null,
+        "ts_utc": null,
+        "pnl_usd": null
+      }
+    }
+  ],
+  "scoring": null,
+  "notes": "Auto-captured by daily_auto.py on 2026-12-02T15:34:28Z. Selection rule: top-3 median bin(s) per event with |edge_vs_mid|>=0.05, spread<=0.08. Champion vendor_ensemble edge=+0.185, side=YES, Kelly capped size=$220.95 (bankroll=$11047.67, portfolio_heat_after_register=15.1%)."
+}

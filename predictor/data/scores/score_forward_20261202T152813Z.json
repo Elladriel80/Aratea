@@ -1,0 +1,73 @@
+{
+  "generated_at": "20261202T152813Z",
+  "n_capture_files": 147,
+  "n_unique_markets": 19494,
+  "n_resolved": 8124,
+  "summary": {
+    "climatology": {
+      "n": 8124,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.6857459379615952,
+      "brier_score": 0.19884951918474048,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": -0.43171653813013133,
+      "log_loss": 0.6448685181070883,
+      "top1": {
+        "n_events": 1354,
+        "top1_correct": 119,
+        "top1_accuracy": 0.0878877400295421
+      }
+    },
+    "forecast_blend": {
+      "n": 8124,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.803175775480059,
+      "brier_score": 0.16744824544584994,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": -0.20562736721011943,
+      "log_loss": 0.5454968984667805,
+      "top1": {
+        "n_events": 1354,
+        "top1_correct": 173,
+        "top1_accuracy": 0.1277695716395864
+      }
+    },
+    "ensemble": {
+      "n": 8124,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8094534711964549,
+      "brier_score": 0.1384840400737623,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": 0.0029149114689114297,
+      "log_loss": 0.4445124623334753,
+      "top1": {
+        "n_events": 1354,
+        "top1_correct": 413,
+        "top1_accuracy": 0.3050221565731167
+      }
+    },
+    "ensemble_members": {
+      "n": 8124,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8223781388478582,
+      "brier_score": 0.13322257465781173,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": 0.040797462463755596,
+      "log_loss": 0.4999321396332583,
+      "top1": {
+        "n_events": 1354,
+        "top1_correct": 424,
+        "top1_accuracy": 0.31314623338257014
+      }
+    },
+    "kalshi_mid": {
+      "n": 8124,
+      "base_rate": 0.16666666666666666,
+      "accuracy_at_0.5": 0.8750615460364353,
+      "brier_score": 0.08482968980797637,
+      "brier_baseline_constant": 0.1388888888888889,
+      "brier_skill_score": 0.38922623338257023,
+      "log_loss": 0.26714134408052664
+    }
+  }
+}
