@@ -601,12 +601,16 @@ def catalogue_verdicts(abs_out: dict[str, dict[str, Any]]) -> dict[str, str]:
         # Scoring code for the multi-model A/B stays on PR 260 (not merged).
         # The 2026-11-24 robustness check of the ECMWF-51 CHIRPS MED edge
         # (BSS 0.063, N=97) is recorded here so a later regen keeps it.
-        # See predictor/docs/med-robustesse-2026-11-24.md.
+        # The 2026-12-07 member test rejects the DJF 1 Dec track out of
+        # sample (1982-1993 and 2018-2026). See
+        # predictor/docs/med-robustesse-2026-11-24.md and
+        # predictor/docs/Aratea-med-hiver-2026-12-07.md.
         "C3S multi-modèle": "pas encore testée",
         "C3S CHIRPS MED": (
             "fragile, probablement du bruit ; "
-            "DJF init 1er dec = hypothese a confirmer "
-            "(hors echantillon 2017-2025 + membres ECMWF)"
+            "la piste DJF 1er décembre est rejetée hors échantillon "
+            "(1982-1993 et 2018-2026, N=21, BSS oui/non -1,12 "
+            "IC95 [-2,36 ; -0,39] ; probas -0,11)"
         ),
         "NMME": "bloquée",
         "Open-Meteo Seasonal": "bloquée",

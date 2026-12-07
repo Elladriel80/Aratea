@@ -295,8 +295,9 @@ def test_catalogue_records_c3s_chirps_med_robustness(tmp_path):
     assert payload["verdicts"]["C3S multi-modèle"] == "pas encore testée"
     assert payload["verdicts"]["C3S CHIRPS MED"] == (
         "fragile, probablement du bruit ; "
-        "DJF init 1er dec = hypothese a confirmer "
-        "(hors echantillon 2017-2025 + membres ECMWF)"
+        "la piste DJF 1er décembre est rejetée hors échantillon "
+        "(1982-1993 et 2018-2026, N=21, BSS oui/non -1,12 "
+        "IC95 [-2,36 ; -0,39] ; probas -0,11)"
     )
 
 
