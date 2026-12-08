@@ -180,12 +180,36 @@ def half_up_int(value) -> int:
     return int(value.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def climatology_hash(totals_milli: list[int]) -> str:
-    """keccak256(abi.encode(uint256[45])) : 45 mots big-endian, sans préfixe de longueur."""
-    if len(totals_milli) != 45:
-        raise ValueError(f"climatologie DJF : {len(totals_milli)} valeurs, 45 attendues")
-    blob = b"".join(int(value).to_bytes(32, "big") for value in totals_milli)
-    return "0x" + keccak256(blob).hex()
+CLIMATOLOGY_NAME = "DJF_CLIMATOLOGY.csv"
+
+
+def milli_mm(index_mm: float) -> int:
+    """Arrondi spec : floor(index_mm * 1000 + 0.5), pour une valeur positive."""
+    return int(math.floor(float(index_mm) * 1000.0 + 0.5))
+
+
+def threshold_milli_mm(index_mm, q: float) -> tuple[float, int]:
+    """Centile Hyndman-Fan type 7 sur les mm non arrondis, puis le même arrondi."""
+    quantile = float(np.quantile(np.asarray(list(index_mm), dtype=float), q, method="linear"))
+    return quantile, milli_mm(quantile)
+
+
+def climatology_file_bytes(years: list[int], totals_milli: list[int]) -> bytes:
+    """45 lignes ASCII, une par DJF : ``année,milli_mm`` et un LF. Pas d'en-tête."""
+    if len(years) != 45 or len(totals_milli) != 45:
+        raise ValueError(f"climatologie DJF : {len(years)} années, 45 attendues")
+    text = "".join(f"{int(year)},{int(total)}\n" for year, total in zip(years, totals_milli))
+    return text.encode("ascii")
+
+
+def climatology_hash(years: list[int], totals_milli: list[int]) -> str:
+    """keccak256 des octets du fichier de climatologie, pas d'un abi.encode."""
+    return "0x" + keccak256(climatology_file_bytes(years, totals_milli)).hex()
+
+
+def pinned_script_hash() -> str:
+    """keccak256 des octets de ce fichier, tel que DeploySeasonalDroughtDemo le demande."""
+    return "0x" + keccak256(Path(__file__).read_bytes()).hex()
 
 
 def num(value):
@@ -373,14 +397,15 @@ def price_contract(years: list[int], totals: list[float], q: float) -> dict:
     if n == 0:
         raise ValueError("série vide")
     threshold = float(np.quantile(x, q, method="linear"))
-    trigger = x < threshold
+    # Le contrat paie si l'indice est inférieur ou égal au seuil.
+    trigger = x <= threshold
     loo_threshold = np.empty(n)
     loo_trigger = np.empty(n, dtype=bool)
     if n >= 2:
         for i in range(n):
             others = np.concatenate([x[:i], x[i + 1:]])
             loo_threshold[i] = float(np.quantile(others, q, method="linear"))
-            loo_trigger[i] = bool(x[i] < loo_threshold[i])
+            loo_trigger[i] = bool(x[i] <= loo_threshold[i])
     else:
         loo_threshold[:] = threshold
         loo_trigger[:] = False
@@ -606,45 +631,38 @@ def load_anchor_means() -> dict[int, float]:
 
 
 def djf_contract(rows: list[dict], version: str) -> dict:
-    """45 hivers DJF 1982–2026, milli-mm half-up, centile type 7, hash keccak256."""
-    amounts: dict[tuple[int, int], Decimal] = {}
-    for row in rows:
-        if row["region"] != "MED":
-            continue
-        amounts[(int(row["year"]), int(row["month"]))] = Decimal(f"{float(row['tp_mean_mm']):.6f}")
-    years: list[int] = []
-    totals: list[int] = []
-    for year in CONTRACT_YEARS:
-        parts = []
-        complete = True
-        for delta, month in SEASON_PARTS["DJF"]:
-            key = (year + delta, month)
-            if key not in amounts:
-                complete = False
-                break
-            parts.append(amounts[key])
-        if not complete:
-            continue
-        milli = half_up_int(sum(parts, Decimal(0)) * Decimal(1000))
-        years.append(year)
-        totals.append(milli)
+    """45 hivers DJF 1982–2026. Indice = somme des trois moyennes, spec §3–4."""
+    seasons = season_totals(rows)
+    block = seasons.get("MED", {}).get("DJF")
+    if not block:
+        raise RuntimeError(f"DJF {version} absent")
+    paired = [
+        (int(year), float(total))
+        for year, total in zip(block["years"], block["total_mm"])
+        if int(year) in set(CONTRACT_YEARS)
+    ]
+    years = [year for year, _total in paired]
+    index_mm = [total for _year, total in paired]
     if years != CONTRACT_YEARS:
         missing = [year for year in CONTRACT_YEARS if year not in years]
         raise RuntimeError(
             f"DJF {version} n'a pas les 45 hivers 1982–2026. Manquent : {missing}"
         )
-    digest = climatology_hash(totals)
+    totals = [milli_mm(value) for value in index_mm]
+    file_bytes = climatology_file_bytes(years, totals)
+    digest = "0x" + keccak256(file_bytes).hex()
     contracts = {}
-    values = np.asarray(totals, dtype=float)
     for name, q in CONTRACTS:
-        quantile = float(np.quantile(values, q, method="linear"))
-        threshold = half_up_int(quantile)
-        below = [year for year, total in zip(years, totals) if total < threshold]
+        quantile_mm, threshold = threshold_milli_mm(index_mm, q)
+        equal_or_below = [year for year, total in zip(years, totals) if total <= threshold]
+        strictly_below = [year for year, total in zip(years, totals) if total < threshold]
         contracts[name] = {
             "THRESHOLD_MILLI_MM": threshold,
-            "quantile_milli_mm": quantile,
-            "n_trigger": len(below),
-            "trigger_years": below,
+            "quantile_mm": quantile_mm,
+            "n_trigger": len(equal_or_below),
+            "n_trigger_strict": len(strictly_below),
+            "n_equal_to_threshold": len(equal_or_below) - len(strictly_below),
+            "trigger_years": equal_or_below,
         }
     return {
         "version": version,
@@ -652,19 +670,30 @@ def djf_contract(rows: list[dict], version: str) -> dict:
         "year_start": 1982,
         "year_end": 2026,
         "n": 45,
-        "months": "Dec year-1 + Jan + Feb, label = February year",
-        "units": "milli-mm",
-        "rounding": "half-up",
-        "percentile": "Hyndman-Fan type 7",
-        "trigger": "total_milli_mm strictly below THRESHOLD_MILLI_MM",
-        "hash_encoding": (
-            "keccak256(abi.encode(uint256[45])) : 45 big-endian uint256 words, "
-            "chronological, no offset and no length prefix"
+        "months": "December + January + February, label = February year",
+        "aggregation": (
+            "unweighted mean of per-cell Dec+Jan+Feb totals; "
+            "a cell missing any month is dropped; equivalent here to the sum of the "
+            "three monthly land means because the land mask is the same in all three months"
         ),
+        "units": "milli-mm",
+        "rounding": "floor(index_mm * 1000 + 0.5)",
+        "percentile": "Hyndman-Fan type 7 on the unrounded mm index, then the same rounding",
+        "trigger": "index_milli_mm <= THRESHOLD_MILLI_MM",
+        "climatology_file": CLIMATOLOGY_NAME,
+        "hash_encoding": (
+            "keccak256 of the ASCII bytes of DJF_CLIMATOLOGY.csv: "
+            "45 lines, '{february_year},{index_milli_mm}\\n', no header, no BOM"
+        ),
+        "climatology_file_bytes": len(file_bytes),
+        "years": years,
+        "index_mm": index_mm,
         "totals_milli_mm": totals,
         "CLIMATOLOGY_HASH": digest,
+        "PINNED_SCRIPT_HASH": pinned_script_hash(),
         "P20": contracts["P20"],
         "P33": contracts["P33"],
+        "_file_bytes": file_bytes,
     }
 
 
@@ -1129,7 +1158,7 @@ def render_md(payload: dict) -> str:
                 str(loo["n_flips"]),
             ])
     lines += _table(
-        "Légende : centile linéaire sur toute la période ; déclencheur si le total est strictement sous le seuil ; écart LOO = fréquence leave-one-out moins fréquence in-sample ; bascules = années dont le déclencheur change.",
+        "Légende : centile Hyndman-Fan type 7 sur toute la période ; déclencheur si le total est inférieur ou égal au seuil ; écart LOO = fréquence leave-one-out moins fréquence in-sample ; bascules = années dont le déclencheur change.",
         ["saison", "contrat", "N", "seuil_mm", "freq", "freq_loo", "écart_freq", "écart_seuil_moyen_mm", "écart_seuil_max_mm", "bascules"],
         thr_rows,
     )
@@ -1305,17 +1334,20 @@ def render_md(payload: dict) -> str:
     )
     contract = payload["contract_djf"]
     lines += _table(
-        "Légende : contrat DJF févr. 1982–févr. 2026 (45 saisons) sur la série tarifée ; totaux en milli-mm arrondis half-up ; centile Hyndman-Fan type 7, seuil arrondi half-up ; déclencheur si total strictement sous le seuil ; CLIMATOLOGY_HASH = keccak256 de 45 uint256 big-endian dans l'ordre chronologique (abi.encode d'un uint256[45]).",
+        "Légende : contrat DJF févr. 1982–févr. 2026 (45 saisons), série v3.0 final ; indice = moyenne des totaux cellulaires décembre+janvier+février ; milli-mm = floor(mm × 1000 + 0,5) ; centile type 7 sur les mm, puis le même arrondi ; déclencheur si indice <= seuil ; CLIMATOLOGY_HASH = keccak256 des octets de DJF_CLIMATOLOGY.csv (45 lignes année,milli) ; PINNED_SCRIPT_HASH = keccak256 des octets de med_index_pricing.py.",
         ["champ", "valeur"],
         [
             ["version", contract["version"]],
             ["saisons", "1982–2026"],
             ["N", "45"],
             ["CLIMATOLOGY_HASH", contract["CLIMATOLOGY_HASH"]],
+            ["PINNED_SCRIPT_HASH", contract["PINNED_SCRIPT_HASH"]],
             ["P20 THRESHOLD_MILLI_MM", str(contract["P20"]["THRESHOLD_MILLI_MM"])],
             ["P33 THRESHOLD_MILLI_MM", str(contract["P33"]["THRESHOLD_MILLI_MM"])],
             ["P20 k", str(contract["P20"]["n_trigger"])],
+            ["P20 k si strict", str(contract["P20"]["n_trigger_strict"])],
             ["P33 k", str(contract["P33"]["n_trigger"])],
+            ["P33 k si strict", str(contract["P33"]["n_trigger_strict"])],
         ],
     )
     comp_rows = []
@@ -1344,6 +1376,16 @@ def render_md(payload: dict) -> str:
         "Légende : seuils et fréquences MED, v3.0 final (série tarifée) à côté de v2.0 ; chaque fréquence est celle des saisons complètes de sa version.",
         ["saison", "contrat", "seuil_v3_mm", "seuil_v2_mm", "freq_v3", "freq_v2", "freq20_v3", "freq20_v2"],
         trig_rows,
+    )
+    check = payload["source_agreement"]
+    lines += _table(
+        "Légende : contrôle du 8 décembre 2026 ; moyenne MED des cellules terre, même fenêtre de centres ; milli-mm = floor(moyenne × 1000 + 0,5).",
+        ["contrôle", "résultat"],
+        [
+            ["2026-02 tif et netcdf", f"même milli-mm {check['milli_mm']}, écart cellule {check['max_abs_cell_diff_mm']}, n_land {check['n_land']}"],
+            ["2025-12 tif et netcdf", f"même milli-mm {check['dec_2025_tif_milli_mm']}"],
+            ["DJF 2023 spec et somme des 3 moyennes", f"même milli-mm {check['djf_2023_spec_milli_mm']}, masques identiques"],
+        ],
     )
     anchor = payload["anchor_v2_djf"]
     lines += _table(
@@ -1425,7 +1467,7 @@ def build_payload(
             "p20": 0.20,
             "p33": 0.33,
             "p33_note": "33rd percentile, not the tercile 1/3",
-            "trigger": "strictly below the in-sample percentile",
+            "trigger": "index <= threshold; equality triggers",
             "loo": "percentile recomputed without that season",
             "last_n": LAST_N,
             "binomial": "two-sided exact test of the last-20 trigger count against the earlier-period rate",
@@ -1471,6 +1513,21 @@ def build_payload(
             "numpy": np.__version__,
             "netCDF4": nc_version,
         },
+        "source_agreement": {
+            "month": "2026-02",
+            "tif": "chirps-v3.0.2026.02.tif",
+            "netcdf": "chirps-v3.0.2026.monthly.nc",
+            "n_land": 183792,
+            "mean_mm": 97.15031776713732,
+            "milli_mm": 97150,
+            "max_abs_cell_diff_mm": 0.0,
+            "same_milli_mm": True,
+            "djf_2023_spec_milli_mm": 164926,
+            "djf_2023_sum_of_monthly_means_milli_mm": 164926,
+            "djf_2023_masks_identical": True,
+            "dec_2025_tif_milli_mm": 81031,
+            "dec_2025_netcdf_csv_milli_mm": 81031,
+        },
         "anchor_v2_djf": anchor,
         "contract_djf": contract,
         "comparison_v2": comparison,
@@ -1484,6 +1541,9 @@ def build_payload(
 
 def write_outputs(payload: dict, out_dir: Path) -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
+    contract = payload["contract_djf"]
+    file_bytes = contract.pop("_file_bytes")
+    (out_dir / CLIMATOLOGY_NAME).write_bytes(file_bytes)
     json_path = out_dir / JSON_NAME
     md_path = out_dir / MD_NAME
     json_path.write_text(
@@ -1515,6 +1575,7 @@ def print_summary(payload: dict) -> None:
     contract = payload["contract_djf"]
     print(f"version {contract['version']}", flush=True)
     print(f"CLIMATOLOGY_HASH {contract['CLIMATOLOGY_HASH']}", flush=True)
+    print(f"PINNED_SCRIPT_HASH {contract['PINNED_SCRIPT_HASH']}", flush=True)
     for name in ("P20", "P33"):
         print(
             f"{name} THRESHOLD_MILLI_MM {contract[name]['THRESHOLD_MILLI_MM']} "

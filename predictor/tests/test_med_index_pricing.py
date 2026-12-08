@@ -54,7 +54,23 @@ def test_premium_is_frequency_times_one_and_loads_are_1_3_and_1_5():
     assert prem["load_50"] == pytest.approx(0.2 * 1.5)
 
 
-def test_trigger_is_strictly_below_the_percentile_and_p20_is_rarer():
+def test_settlement_spec_example_rounds_to_18000_milli_mm():
+    mod = load()
+    quantile, threshold = mod.threshold_milli_mm([10, 20, 30, 40, 50], 0.20)
+    assert quantile == pytest.approx(18.0)
+    assert threshold == 18000
+
+
+def test_equality_with_the_threshold_triggers():
+    mod = load()
+    # n=5, p=0.25: (n-1)*p = 1 exactly, so the threshold is the second value.
+    priced = mod.price_contract([2000, 2001, 2002, 2003, 2004], [10, 20, 30, 40, 50], 0.25)
+    assert priced["threshold_mm"] == pytest.approx(20.0)
+    assert priced["trigger"] == [1, 1, 0, 0, 0]
+    assert priced["n_trigger"] == 2
+
+
+def test_trigger_is_at_or_below_the_percentile_and_p20_is_rarer():
     mod = load()
     values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     years = list(range(2000, 2010))
@@ -124,12 +140,14 @@ def test_keccak256_matches_the_solidity_empty_and_abc_digests():
     )
 
 
-def test_climatology_hash_is_keccak_of_forty_five_big_endian_words():
+def test_climatology_hash_is_keccak_of_the_csv_bytes():
     mod = load()
-    totals = list(range(1, 46))
-    digest = mod.climatology_hash(totals)
-    blob = b"".join(value.to_bytes(32, "big") for value in totals)
-    assert digest == "0x" + mod.keccak256(blob).hex()
+    years = list(range(1982, 2027))
+    totals = list(range(1000, 1045))
+    digest = mod.climatology_hash(years, totals)
+    raw = "".join(f"{year},{total}\n" for year, total in zip(years, totals)).encode("ascii")
+    assert digest == "0x" + mod.keccak256(raw).hex()
+    assert len(raw.splitlines()) == 45
     assert len(digest) == 66
 
 
@@ -154,9 +172,16 @@ def test_published_pricing_file_is_consistent():
     assert contract["n"] == 45
     assert len(contract["totals_milli_mm"]) == 45
     assert contract["year_start"] == 1982 and contract["year_end"] == 2026
-    assert contract["CLIMATOLOGY_HASH"] == mod.climatology_hash(contract["totals_milli_mm"])
+    assert contract["CLIMATOLOGY_HASH"] == mod.climatology_hash(
+        contract["years"], contract["totals_milli_mm"]
+    )
+    climatology = (ROOT / "data" / "truth" / "chirps_med" / "DJF_CLIMATOLOGY.csv").read_bytes()
+    assert contract["CLIMATOLOGY_HASH"] == "0x" + mod.keccak256(climatology).hex()
+    assert contract["PINNED_SCRIPT_HASH"] == mod.pinned_script_hash()
     assert contract["CLIMATOLOGY_HASH"].startswith("0x")
     assert len(contract["CLIMATOLOGY_HASH"]) == 66
+    assert contract["P20"]["n_trigger"] == contract["P20"]["n_trigger_strict"]
+    assert contract["P33"]["n_trigger"] == contract["P33"]["n_trigger_strict"]
     assert contract["P20"]["THRESHOLD_MILLI_MM"] < contract["P33"]["THRESHOLD_MILLI_MM"]
     assert isinstance(contract["P20"]["THRESHOLD_MILLI_MM"], int)
     assert isinstance(contract["P33"]["THRESHOLD_MILLI_MM"], int)
