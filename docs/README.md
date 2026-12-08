@@ -37,6 +37,13 @@ is at [README.fr.md](README.fr.md).
 | [SECURITY-rotation-log.md](SECURITY-rotation-log.md) | EN | Append-only paper trail of every secret rotation (credential names only, never values). |
 | [../contracts/docs/SECURITY-AUDIT-2026-06-21.md](../contracts/docs/SECURITY-AUDIT-2026-06-21.md) | FR/EN | Internal security pass 2026-06-21: AugPocToken · RoundRegistry · MintGovernor findings, mainnet go/no-go checklist, external audit scope. |
 
+## Seasonal settlement
+
+| Document | Lang | Purpose |
+|---|---|---|
+| [SETTLEMENT-SPEC.md](SETTLEMENT-SPEC.md) | EN | DJF drought settlement on CHIRPS v3.0 final: source, MED box, threshold, calendar, dispute, late source, and the retroactive paper demonstration for DJF 2026-27. |
+| [SETTLEMENT-SPEC.fr.md](SETTLEMENT-SPEC.fr.md) | FR | French text of the same spec. |
+
 ## Contributor onboarding
 
 | Document | Lang | Purpose |

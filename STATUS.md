@@ -7,7 +7,7 @@ sur SEAS5, C3S, les membres, d'autres centres ou des sous-régions.
 Le test hors échantillon de l'hiver Méditerranée (prévision du 1er décembre)
 ne tient pas. Note : [`predictor/docs/Aratea-med-hiver-2026-12-07.md`](predictor/docs/Aratea-med-hiver-2026-12-07.md).
 
-Aratea se tarife sur la climatologie CHIRPS. Il n'y a pas d'avance à un
+Aratea se tarife sur la climatologie CHIRPS v3.0 final. Il n'y a pas d'avance à un
 délai d'un mois ou plus, donc la fenêtre de souscription ferme un mois
 avant le début de saison. Cela protège de l'antisélection.
 
@@ -20,10 +20,13 @@ un projet personnel de R&D vers une mutuelle climatique paramétrique.
 
 Prochaines étapes, dans cet ordre :
 
-1. Indice et tarif CHIRPS pour la Méditerranée.
-2. Spec de règlement on-chain.
+1. Indice et tarif CHIRPS pour la Méditerranée
+   (`predictor/scripts/med_index_pricing.py`, pas encore dans ce dépôt).
+2. Spec de règlement on-chain : écrite
+   ([`docs/SETTLEMENT-SPEC.fr.md`](docs/SETTLEMENT-SPEC.fr.md)).
+   Le contrat de démonstration est dans `contracts/` et n'est pas déployé.
 3. Saison de démonstration DJF 2026-27. Souscription papier close le
-   30 novembre 2026. Règlement en avril 2027 sur le CHIRPS final.
+   30 novembre 2026. Règlement en avril 2027 sur le CHIRPS v3.0 final.
    Testnet uniquement. Zéro argent réel.
 
 ## Current truth — 8 December 2026
@@ -33,7 +36,7 @@ members, other centres, or sub-regions. The out-of-sample test of the
 Mediterranean winter (forecast issued on 1 December) does not hold.
 Note: [`predictor/docs/Aratea-med-hiver-2026-12-07.md`](predictor/docs/Aratea-med-hiver-2026-12-07.md).
 
-Aratea is priced on CHIRPS climatology. There is no lead at a lag of
+Aratea is priced on CHIRPS v3.0 final climatology. There is no lead at a lag of
 one month or more, so the subscription window closes one month before
 the season starts. That protects against adverse selection.
 
@@ -46,10 +49,13 @@ project toward a parametric climate mutual.
 
 Next steps, in this order:
 
-1. CHIRPS index and price for the Mediterranean.
-2. On-chain settlement spec.
+1. CHIRPS index and price for the Mediterranean
+   (`predictor/scripts/med_index_pricing.py`, not in this repo yet).
+2. On-chain settlement spec: written
+   ([`docs/SETTLEMENT-SPEC.md`](docs/SETTLEMENT-SPEC.md)).
+   The demonstration contract is in `contracts/` and is not deployed.
 3. DJF 2026-27 demonstration season. Paper subscription closed on
-   30 November 2026. Settlement in April 2027 on final CHIRPS.
+   30 November 2026. Settlement in April 2027 on CHIRPS v3.0 final.
    Testnet only. Zero real money.
 
 ---

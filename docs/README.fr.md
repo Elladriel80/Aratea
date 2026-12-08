@@ -37,6 +37,13 @@ indiquée à côté de son entrée. La version anglaise de cet index est en
 | [SECURITY-rotation-procedure.md](SECURITY-rotation-procedure.md) | EN | Runbook pour les rotations de credentials routinières (90 jours) et déclenchées sur incident. |
 | [SECURITY-rotation-log.md](SECURITY-rotation-log.md) | EN | Journal append-only de chaque rotation de secret (noms de credentials uniquement, jamais les valeurs). |
 
+## Règlement de saison
+
+| Document | Lang | Objet |
+|---|---|---|
+| [SETTLEMENT-SPEC.fr.md](SETTLEMENT-SPEC.fr.md) | FR | Règlement sécheresse DJF sur CHIRPS v3.0 final : source, boîte MED, seuil, calendrier, contestation, retard, et la démonstration papier rétroactive DJF 2026-27. |
+| [SETTLEMENT-SPEC.md](SETTLEMENT-SPEC.md) | EN | La même spec, en anglais. |
+
 ## Onboarding contributeurs
 
 | Document | Lang | Objet |
