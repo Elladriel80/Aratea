@@ -1,12 +1,24 @@
 # Aratea Weather Predictor — Kalshi POC
 
-Moteur prédictif d'Aratea — testé en paper-trading sur les contrats Kalshi snow/rain, avant tout déploiement réel. Cette POC valide l'edge prédictif qui motive la suite du projet (DAO, mutuelle paramétrique).
+> **Pause, 8 décembre 2026.** Le prédicteur Kalshi ne tourne plus tout seul.
+> Le cron de `.github/workflows/daily-trading.yml` est retiré. Un lancement
+> manuel (`workflow_dispatch`) reste possible. Le code et les données restent.
+> Le champion est le prix du marché.
+>
+> *Paused, 8 December 2026. The Kalshi predictor no longer runs on a schedule.
+> The cron in `.github/workflows/daily-trading.yml` is removed. A manual
+> `workflow_dispatch` is still possible. Code and data stay. The champion is
+> the market price.*
+
+Moteur prédictif d'Aratea — testé en paper-trading sur les contrats Kalshi snow/rain, avant tout déploiement réel. Cette POC a servi de terrain d'entraînement. Elle ne motive plus la suite du projet : la valeur d'Aratea est un indice CHIRPS transparent et un règlement on-chain.
 
 ## Objectif
 
 Mesurer un **edge prédictif** sur des contrats météo Kalshi en mode simulation (aucun argent réel engagé).
 
 Critère de succès : Brier score et accuracy meilleurs que les odds Kalshi closing, sur au moins une saison historique complète, sur au moins un type de contrat.
+
+Cet objectif est clos le 8 décembre 2026. Le champion est le prix du marché. On ne continue pas.
 
 ## Architecture
 
@@ -31,7 +43,7 @@ Critère de succès : Brier score et accuracy meilleurs que les odds Kalshi clos
                                                      └──────────────┘
 ```
 
-**Étage 1 (en cours) :** baseline climatologique + ensemble forecast + paper trading.
+**Étage 1 (en pause depuis le 8 décembre 2026) :** baseline climatologique + ensemble forecast + paper trading.
 **Étage 2 (plus tard) :** LLM en lecture de texte météo (NOAA discussions) → feature pour le predictor.
 
 ## Setup
@@ -78,25 +90,25 @@ python scripts/simulate.py
 python scripts/score_forward.py
 ```
 
-### Entrypoints de production vs ad-hoc / Production vs ad-hoc entrypoints
+### Entrypoints du workflow vs ad-hoc / Workflow vs ad-hoc entrypoints
 
-*FR : La séquence ci-dessus est la marche à suivre pour une exploration manuelle
-(POC jour 0). En production, la boucle tourne de façon autonome via le cron
-GitHub Actions `.github/workflows/daily-trading.yml`, tous les jours à 18:00 UTC.*
+*FR : La séquence ci-dessus est la marche à suivre pour une exploration manuelle.
+Depuis le 8 décembre 2026, il n'y a plus de run quotidien. Le workflow
+`.github/workflows/daily-trading.yml` ne part que si quelqu'un le lance à la main.*
 
-*EN : The sequence above is the manual, day-0 POC walkthrough. In production,
-the loop runs autonomously via the `.github/workflows/daily-trading.yml`
-GitHub Actions cron, daily at 18:00 UTC.*
+*EN : The sequence above is the manual walkthrough. Since 8 December 2026 there
+is no daily run. `.github/workflows/daily-trading.yml` starts only when someone
+dispatches it by hand.*
 
-**Entrypoints quotidiens (production) / Daily entrypoints (production) :**
+**Entrypoints du workflow (cron en pause) / Workflow entrypoints (schedule paused) :**
 
 | Script | Rôle FR | Role EN |
 |---|---|---|
 | `scripts/daily_run.py` | Capture d'apprentissage : `fetch_markets --all-weather` → `forward_predict` → `score_forward`. Alimente le dataset d'entraînement (`data/predictions/`, `data/scores/`). | Learning capture: `fetch_markets --all-weather` → `forward_predict` → `score_forward`. Feeds the training dataset (`data/predictions/`, `data/scores/`). |
 | `scripts/daily_auto.py` | Paper-trading autonome : finalise les runs résolus, capture de nouveaux runs selon les seuils edge/spread configurés, reconstruit le manifeste du dashboard, commit + push. | Autonomous paper-trading: finalizes settled runs, captures new runs against the configured edge/spread thresholds, rebuilds the dashboard manifest, commits + pushes. |
 
-Les deux scripts sont orchestrés dans cet ordre par le même job cron.
-*Both scripts are orchestrated in that order by the same cron job.*
+Les deux scripts restent dans le workflow, dans cet ordre, pour un lancement manuel.
+*Both scripts stay in the workflow, in that order, for a manual start.*
 
 **Entrypoints ad-hoc / debug (usage manuel) / Ad-hoc, debug entrypoints (manual use) :**
 

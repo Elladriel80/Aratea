@@ -1,6 +1,64 @@
 # Status
 
-## Vérité unique — 12 septembre 2026
+## Vérité unique — 8 décembre 2026
+
+La piste de prévision saisonnière est close. Aucun travail supplémentaire
+sur SEAS5, C3S, les membres, d'autres centres ou des sous-régions.
+Le test hors échantillon de l'hiver Méditerranée (prévision du 1er décembre)
+ne tient pas. Note : [`predictor/docs/Aratea-med-hiver-2026-12-07.md`](predictor/docs/Aratea-med-hiver-2026-12-07.md).
+
+Aratea se tarife sur la climatologie CHIRPS. Il n'y a pas d'avance à un
+délai d'un mois ou plus, donc la fenêtre de souscription ferme un mois
+avant le début de saison. Cela protège de l'antisélection.
+
+Le prédicteur Kalshi est en pause. Kalshi était un terrain d'entraînement.
+Le champion est le prix du marché. Rien à gagner à continuer. Le cron
+de `.github/workflows/daily-trading.yml` est retiré. Un lancement manuel
+(`workflow_dispatch`) reste possible. Aucun code ni aucune donnée n'a été
+supprimé. Aucun argent réel. Ce n'est pas une assurance régulée : c'est
+un projet personnel de R&D vers une mutuelle climatique paramétrique.
+
+Prochaines étapes, dans cet ordre :
+
+1. Indice et tarif CHIRPS pour la Méditerranée.
+2. Spec de règlement on-chain.
+3. Saison de démonstration DJF 2026-27. Souscription papier close le
+   30 novembre 2026. Règlement en avril 2027 sur le CHIRPS final.
+   Testnet uniquement. Zéro argent réel.
+
+## Current truth — 8 December 2026
+
+The seasonal-forecast track is closed. No further work on SEAS5, C3S,
+members, other centres, or sub-regions. The out-of-sample test of the
+Mediterranean winter (forecast issued on 1 December) does not hold.
+Note: [`predictor/docs/Aratea-med-hiver-2026-12-07.md`](predictor/docs/Aratea-med-hiver-2026-12-07.md).
+
+Aratea is priced on CHIRPS climatology. There is no lead at a lag of
+one month or more, so the subscription window closes one month before
+the season starts. That protects against adverse selection.
+
+The Kalshi predictor is paused. Kalshi was a training ground. The
+champion is the market price. There is nothing to gain by continuing.
+The cron in `.github/workflows/daily-trading.yml` is removed. A manual
+`workflow_dispatch` remains possible. No code and no data were deleted.
+No real money. This is not regulated insurance: it is a personal R&D
+project toward a parametric climate mutual.
+
+Next steps, in this order:
+
+1. CHIRPS index and price for the Mediterranean.
+2. On-chain settlement spec.
+3. DJF 2026-27 demonstration season. Paper subscription closed on
+   30 November 2026. Settlement in April 2027 on final CHIRPS.
+   Testnet only. Zero real money.
+
+---
+
+## Historical snapshot — 12 September 2026
+
+*The September snapshot below is kept as historical detail. It is not the current truth.*
+
+## Vérité historique — 12 septembre 2026
 
 Aratea cherche encore à établir des probabilités d'événements climatiques
 meilleures que celles d'un marché prédictif. Pas trouvé à ce jour.
@@ -34,7 +92,7 @@ Le pari sélectif (seulement quand les modèles divergent clairement du
 marché) est une piste d'argent **optionnelle et séparée**, si quelqu'un
 veut essayer de gagner de l'argent. Ce n'est pas le but du projet.
 
-## Current truth — 12 September 2026
+## Historical truth — 12 September 2026
 
 Aratea is still trying to establish better probabilities for climate
 events than a prediction market. Not found yet. No real money until
@@ -272,7 +330,7 @@ Stack: Next.js 15 + React 19, TypeScript strict, viem 2.x, Tailwind. No backend,
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
-| `daily-trading.yml` | cron `0 18 * * *` UTC + manual | Finalize + capture + manifest rebuild + Vercel redeploy |
+| `daily-trading.yml` | manual `workflow_dispatch` only (cron paused 2026-12-08) | Predictor + Kalshi paper bets, on demand |
 | `contracts-ci.yml` | push/PR on `contracts/**` | forge build + test + coverage + Slither |
 | `dashboard-ci.yml` | push/PR on `dashboard/**` | typecheck + Next.js build |
 | `security-scan.yml` | push/PR | gitleaks secret scan, SHA-pinned (PR #161) |
@@ -284,6 +342,7 @@ Stack: Next.js 15 + React 19, TypeScript strict, viem 2.x, Tailwind. No backend,
 
 ## Recent changes (since 2026-06-10)
 
+- **2026-12-08** — **Seasonal track closed, Kalshi predictor paused.** Mediterranean winter (1 December) does not hold out of sample (N=21, yes/no BSS -1.12, CI95 entirely below 0). No further SEAS5 / C3S / member / other-centre work. Product priced on CHIRPS climatology. Subscription closes one month before the season. `daily-trading.yml` schedule removed (manual dispatch only). Note: `predictor/docs/Aratea-med-hiver-2026-12-07.md`.
 - **2026-07-02** — **Security fixes B77 (commit `f1da14f`)** — 4 hardening patches: (1) `daily_auto.py` — `math.isfinite` + bounds [0,1] on Kalshi quotes; (2) `post_to_discord.py` — `allowed_mentions:{parse:[]}` to block accidental @everyone; (3) `MockWeatherOracle.sol` — `onlyKeeper` modifier (deployer = keeper) on `postResult`; (4) `DeployPhase3.s.sol` — anti-mock-mainnet guard (`chainid != 42161`). 248/248 forge tests green.
 - **2026-07-02** — **M5 genesis round confirmed on-chain** — hash `0x0f68dc33e21cd265c83d8c9842d1dd5647671a857ee6e5669119e012f6674026`, status Executed, 34 039 500 AUG-POC minted to `0x9a94`. `ARATEA_ROUND_HASH` documented in `TODO-HUMAIN.md`.
 - **2026-06-26** — **G2 reached ✅ (sigma-bascule PR #160)** — ensemble inter-model sigma updated by default (commit `efe7088`). Brier 0.116 → **0.098** on 7/7 validation dates (Wilcoxon p=0.0078). G2 target met. Reversible via env var. Live confirmation in progress.
@@ -312,7 +371,8 @@ Stack: Next.js 15 + React 19, TypeScript strict, viem 2.x, Tailwind. No backend,
 
 ## Where to read next
 
-- **Vision**: [`docs/VISION.md`](docs/VISION.md), [`ROADMAP.md`](ROADMAP.md).
+- **Décision du 8 décembre 2026** : [`predictor/docs/Aratea-med-hiver-2026-12-07.md`](predictor/docs/Aratea-med-hiver-2026-12-07.md).
+- **Vision**: [`docs/VISION.md`](docs/VISION.md), [`docs/VISION.fr.md`](docs/VISION.fr.md), [`ROADMAP.md`](ROADMAP.md).
 - **Security audit**: [`contracts/docs/SECURITY-AUDIT-2026-06-21.md`](contracts/docs/SECURITY-AUDIT-2026-06-21.md).
 - **Feature engineering**: [`predictor/src/learning/FEATURES.md`](predictor/src/learning/FEATURES.md).
 - **Token model**: [`docs/token_model.md`](docs/token_model.md).

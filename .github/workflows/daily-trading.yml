@@ -1,8 +1,22 @@
 name: Daily Trading (auto)
 
-# Autonomous daily Kalshi paper-trading routine for the Aratea predictor.
+# PAUSE — 8 décembre 2026 / 8 December 2026.
+# Décision du propriétaire : la piste prévision saisonnière est close, et le
+# prédicteur Kalshi est en pause. Le champion est le prix du marché. Rien à
+# gagner à continuer. Le déclencheur schedule (cron) est retiré. Ce workflow
+# ne part plus tout seul. Il reste lançable à la main (workflow_dispatch).
+# Aucun script ni aucune donnée n'a été supprimé.
 #
-# Two halves run every day:
+# Owner decision: the seasonal-forecast track is closed, and the Kalshi
+# predictor is paused. The champion is the market price. There is nothing to
+# gain by continuing. The schedule (cron) trigger is removed. This workflow
+# no longer starts by itself. It can still be started by hand
+# (workflow_dispatch). No script and no data were deleted.
+#
+# Autonomous Kalshi paper-trading routine for the Aratea predictor.
+# Runs only when someone starts it by hand.
+#
+# Two halves run on a manual start:
 #   A. Learning capture (daily_run.py): fetch_markets --all-weather →
 #      forward_predict → score_forward. This is what WRITES the learned
 #      model's training fuel (predictor/data/predictions/forward_*.json)
@@ -17,7 +31,7 @@ name: Daily Trading (auto)
 # Then commits + pushes the result so Vercel auto-deploys the dashboard.
 #
 # Idempotent. Failing to capture (event not yet published, no qualifying
-# bin) exits 0 — the workflow retries the next day. The learning-capture
+# bin) exits 0. There is no next-day retry: the schedule is paused. The learning-capture
 # step is continue-on-error so a transient forecast/Kalshi hiccup never
 # blocks the paper-trading half or the commit.
 #
@@ -26,7 +40,7 @@ name: Daily Trading (auto)
 # rebuilt manifest. Other workflows in the repo remain read-only by
 # default (Settings → Actions → Workflow permissions = "Read repository
 # contents and packages permissions"). PR forks cannot trigger this
-# workflow (schedule + workflow_dispatch only) so the surface area is
+# workflow (workflow_dispatch only, since 2026-12-08) so the surface area is
 # limited to the maintainer.
 #
 # The push uses that same GITHUB_TOKEN — no long-lived PAT is stored in
@@ -37,18 +51,19 @@ name: Daily Trading (auto)
 # only got through because it belonged to a repo admin).
 
 on:
-  schedule:
-    # 18:00 UTC every day. That's 19:00 Paris (CET winter), 20:00 Paris (CEST summer).
-    # Chosen so that:
-    #   - NWS Central Park has already published the daily climate report
-    #     for "yesterday" (typically 11-13h UTC), letting auto-finalize close
-    #     out the previous open run without a one-day lag.
-    #   - Kalshi bins for the J+1 event have had a full US trading day to
-    #     attract market-maker quotes, so the |edge|/spread thresholds in
-    #     auto-capture are reachable instead of systematically skipping the
-    #     fresh-publish illiquid window.
-    # Earlier (14h UTC) saw both finalize and capture systematically skip.
-    - cron: '0 18 * * *'
+  # Schedule removed on 2026-12-08 (owner decision: Kalshi predictor paused).
+  # Former cron, kept here so the timing rationale is not lost. It is NOT active.
+  #   18:00 UTC every day. That's 19:00 Paris (CET winter), 20:00 Paris (CEST summer).
+  #   Chosen so that:
+  #     - NWS Central Park has already published the daily climate report
+  #       for "yesterday" (typically 11-13h UTC), letting auto-finalize close
+  #       out the previous open run without a one-day lag.
+  #     - Kalshi bins for the J+1 event have had a full US trading day to
+  #       attract market-maker quotes, so the |edge|/spread thresholds in
+  #       auto-capture are reachable instead of systematically skipping the
+  #       fresh-publish illiquid window.
+  #   Earlier (14h UTC) saw both finalize and capture systematically skip.
+  #   cron: '0 18 * * *'   # DISABLED 2026-12-08
   workflow_dispatch:
     inputs:
       dry_run:
@@ -61,7 +76,7 @@ permissions:
   contents: write
 
 concurrency:
-  # Prevent overlap if a manual workflow_dispatch lands while a cron run is in flight.
+  # Prevent overlap if two manual runs are in flight.
   group: daily-trading
   cancel-in-progress: false
 
