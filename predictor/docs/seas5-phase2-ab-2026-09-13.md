@@ -180,3 +180,15 @@ C3S CHIRPS MED : fragile, probablement du bruit ; DJF init 1er dec = hypothese a
 
 Note : `med-robustesse-2026-11-24.md`. Chiffres :
 `data/truth/c3s_ab/MED_ROBUSTNESS.md`. PR 260 non fusionnée.
+
+## Suite — 7 décembre 2026
+
+La piste DJF lancée le 1er décembre a été testée hors échantillon
+(hivers 1982-1993 et 2018-2026), avec les membres ECMWF. Elle est
+rejetée.
+
+C3S CHIRPS MED : fragile, probablement du bruit ; la piste DJF 1er décembre est rejetée hors échantillon (1982-1993 et 2018-2026, N=21, BSS oui/non -1,12 IC95 [-2,36 ; -0,39] ; probas -0,11).
+
+Note : `Aratea-med-hiver-2026-12-07.md`. Chiffres :
+`data/truth/c3s_ab/MED_DJF_TEST.md`. PR 260 non fusionnée. Le champion
+Kalshi ne change pas.
