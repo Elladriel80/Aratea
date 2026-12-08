@@ -20,8 +20,11 @@ un projet personnel de R&D vers une mutuelle climatique paramétrique.
 
 Prochaines étapes, dans cet ordre :
 
-1. Indice et tarif CHIRPS pour la Méditerranée.
-2. Spec de règlement on-chain.
+1. Indice et tarif CHIRPS pour la Méditerranée
+   (`predictor/scripts/med_index_pricing.py`, pas encore dans ce dépôt).
+2. Spec de règlement on-chain : écrite
+   ([`docs/SETTLEMENT-SPEC.fr.md`](docs/SETTLEMENT-SPEC.fr.md)).
+   Le contrat de démonstration est dans `contracts/` et n'est pas déployé.
 3. Saison de démonstration DJF 2026-27. Souscription papier close le
    30 novembre 2026. Règlement en avril 2027 sur le CHIRPS final.
    Testnet uniquement. Zéro argent réel.
@@ -46,8 +49,11 @@ project toward a parametric climate mutual.
 
 Next steps, in this order:
 
-1. CHIRPS index and price for the Mediterranean.
-2. On-chain settlement spec.
+1. CHIRPS index and price for the Mediterranean
+   (`predictor/scripts/med_index_pricing.py`, not in this repo yet).
+2. On-chain settlement spec: written
+   ([`docs/SETTLEMENT-SPEC.md`](docs/SETTLEMENT-SPEC.md)).
+   The demonstration contract is in `contracts/` and is not deployed.
 3. DJF 2026-27 demonstration season. Paper subscription closed on
    30 November 2026. Settlement in April 2027 on final CHIRPS.
    Testnet only. Zero real money.
