@@ -41,7 +41,7 @@ is at [README.fr.md](README.fr.md).
 
 | Document | Lang | Purpose |
 |---|---|---|
-| [SETTLEMENT-SPEC.md](SETTLEMENT-SPEC.md) | EN | DJF drought settlement on CHIRPS v2.0 final: source, MED box, threshold, calendar, dispute, late source, and the retroactive paper demonstration for DJF 2026-27. |
+| [SETTLEMENT-SPEC.md](SETTLEMENT-SPEC.md) | EN | DJF drought settlement on CHIRPS v3.0 final: source, MED box, threshold, calendar, dispute, late source, and the retroactive paper demonstration for DJF 2026-27. |
 | [SETTLEMENT-SPEC.fr.md](SETTLEMENT-SPEC.fr.md) | FR | French text of the same spec. |
 
 ## Contributor onboarding

@@ -12,7 +12,7 @@ import {ChirpsSeasonOracle} from "../src/insurance/ChirpsSeasonOracle.sol";
 ///         Required env:
 ///           ORACLE_ADDRESS
 ///           INDEX_MILLI_MM
-///           DECEMBER_HASH     keccak256 of chirps-v2.0.YYYY.12.tif.gz bytes
+///           DECEMBER_HASH     keccak256 of chirps-v3.0.YYYY.12.tif bytes
 ///           JANUARY_HASH
 ///           FEBRUARY_HASH
 ///

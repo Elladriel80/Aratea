@@ -1,6 +1,6 @@
 > [Read in English](SETTLEMENT-SPEC.md)
 
-# Spec de règlement — couverture sécheresse DJF, CHIRPS v2.0 final
+# Spec de règlement — couverture sécheresse DJF, CHIRPS v3.0 final
 
 Statut : spec de démonstration, 8 décembre 2026.
 Réseau : Arbitrum Sepolia uniquement (chain id 421614).
@@ -13,48 +13,65 @@ Le contrat quotidien de température (`PolicyRegistry`, degrés Fahrenheit, grâ
 
 ## 1. Source
 
-Produit : **CHIRPS v2.0 final, mensuel, quasi-global, GeoTIFF gzippé**. Pas la version préliminaire. Pas CHIRPS v3.
+Produit : **CHIRPS v3.0 final, mensuel, quasi-global, GeoTIFF**. Pas la version préliminaire. Pas CHIRPS v2. La climatologie et le règlement sont le même produit. On ne raboutte pas v2 et v3.
 
-Fichier d'un mois :
+Fichier d'un mois, octets tels que servis (pas de `.gz` : cette URL en `.tif.gz` répond 404) :
 
 ```text
-https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/tifs/chirps-v2.0.YYYY.MM.tif.gz
+https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/chirps-v3.0.YYYY.MM.tif
 ```
 
 Les trois fichiers de la démonstration :
 
 ```text
-https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/tifs/chirps-v2.0.2026.12.tif.gz
-https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/tifs/chirps-v2.0.2027.01.tif.gz
-https://data.chc.ucsb.edu/products/CHIRPS-2.0/global_monthly/tifs/chirps-v2.0.2027.02.tif.gz
+https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/chirps-v3.0.2026.12.tif
+https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/chirps-v3.0.2027.01.tif
+https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/chirps-v3.0.2027.02.tif
 ```
 
 Le dossier préliminaire, qui n'est pas une source de règlement :
 
 ```text
-https://data.chc.ucsb.edu/products/CHIRPS-2.0/prelim/global_monthly/
+https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/
 ```
 
 README consulté le 8 décembre 2026 :
 
 ```text
-https://data.chc.ucsb.edu/products/CHIRPS/v2.0/README-CHIRPS.txt
+https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt
 ```
 
-Page produit : <https://www.chc.ucsb.edu/data/chirps>.
-FAQ : <https://wiki.chc.ucsb.edu/CHIRPS_FAQ>.
+Page produit : <https://www.chc.ucsb.edu/data/chirps3>.
+Portail des fichiers : <https://data.chc.ucsb.edu/>.
+Article : Funk et al. 2026, *Scientific Data* 13, 718, <https://doi.org/10.1038/s41597-026-07096-4>.
+Jeu de données : <https://doi.org/10.15780/G2JQ0P>.
 
-### Délai de publication
+### Pourquoi v3, et pas v2
 
-Le chiffre « environ 6 semaines » ne correspond pas au texte du CHC.
+Le README v2 dit que la production v2 s'arrête après décembre 2026. Janvier et février 2027 n'auraient alors pas de final v2, et la démo finirait en remboursement sans rien montrer. Le final v3.0 est un seul archive retraité, de janvier 1981 au quasi-temps réel (article 2026, table 5 : le préliminaire ne commence qu'en janvier 2025, le final est retraité depuis janvier 1981). La première saison DJF complète reste donc DJF 1981-82. Climatologie 1982-2026 et règlement DJF 2026-27 lisent la même version.
 
-Le README CHIRPS v2.0, relu le 8 décembre 2026, dit : le produit préliminaire sort pour tout le domaine deux jours après la fin d'une pentade (le 2, le 7, le 12, le 17, le 22 et le 27), avec seulement les stations GTS et Conagua (Mexique). Le produit **final** intègre les autres sources de stations et est complet **dans le courant de la troisième semaine du mois suivant**. L'article Funk et al. 2015 (*Scientific Data*, <https://www.nature.com/articles/sdata201566>) dit une latence moyenne d'environ 3 semaines.
+### Délai de publication du final v3
 
-Sur l'index public `global_monthly/tifs/`, les dates de fichiers collent à cette règle la plupart du temps (février 2026 daté du 14 mars 2026, décembre 2025 daté du 15 janvier 2026, février 2024 daté du 13 mars 2024). Il y a des retards plus longs : le final d'avril 2023 est daté du 7 juillet 2023, celui de juillet 2025 du 27 août 2025. Le calendrier plus bas couvre ces glissements. Il ne prend pas 6 semaines comme loi.
+Le README v3.0, relu le 8 décembre 2026, dit : le préliminaire sort deux jours après la fin d'une pentade (le 2, le 7, le 12, le 17, le 22 et le 27). Le **final** est en général complet **dans la troisième semaine du mois suivant**. La page d'accès <https://data.chc.ucsb.edu/>, le même jour, est plus précise : les fichiers finals d'un mois apparaissent **autour du 12 au 18 du mois suivant**.
 
-### Fin de production v2
+Contrôle le 8 décembre 2026 :
 
-Le même README annonce : la production de CHIRPS v2 s'arrête après décembre 2026. CHIRPS v3 existe, sa grille va de 60°S à 60°N, et les deux séries ne se raboutent pas (jeu de stations différent, v3 plus humide). **On ne mélange pas v2 et v3.** Si le final v2 de janvier 2027 ou de février 2027 n'existe pas, ce n'est pas un basculement vers v3. C'est le cas « source en retard », qui finit en remboursement des primes (section 6).
+- `chirps-v3.0.1981.01.tif` répond 200, `Last-Modified` le 28 novembre 2024. L'archive retraitée couvre bien 1981.
+- `chirps-v3.0.2026.10.tif` répond 200, `Last-Modified` le 13 novembre 2026, soit 13 jours après la fin d'octobre, dans la fenêtre 12-18.
+- `chirps-v3.0.2026.11.tif` répond 404. Au 8 décembre, le final de novembre n'est pas encore dû. C'est cohérent avec une sortie vers le 12-18 décembre.
+
+Le chiffre « environ 6 semaines » n'est pas la règle. Le calendrier plus bas garde une marge jusqu'au 30 mai 2027 pour un glissement, puis le remboursement.
+
+### Ce qui est une seule méthode, et ce qui ne l'est pas
+
+Une seule version, CHIRPS v3.0 final : même CHPclim2, même correction de sous-captation des pluviomètres, même mélange stations et satellite, de 1981 à maintenant. Ce n'est pas un collage v2 puis v3. v3 est plus humide que v2. On ne mélange pas les deux.
+
+Deux limites, écrites par le CHC dans l'article 2026, qu'on ne cache pas :
+
+- De 1981 à 2000, l'infrarouge vient de GridSat B1 (pas de 3 heures), ramené par un ratio publié sur la calibration CPC demi-horaire utilisée à partir de 2001. Le ratio moyen est 1,11. C'est un ajustement dans la version 3, pas une autre version.
+- Jusqu'en 2022, l'infrarouge manquant est comblé avec ERA5 à 0,25°. À partir de 2023, le manque reste `-9999`. Notre moyenne exclut `-9999`. Une cellule comblée dans les années 1980 et absente en 2027 sort de la moyenne de règlement, alors qu'elle a pu entrer dans une année de climatologie. C'est une inhomogénéité de l'archive. Ce n'est pas une raison de rester sur v2, qui s'arrête.
+
+Le préliminaire v3 n'est pas utilisé. Il ne commence qu'en janvier 2025, et son contrôle qualité n'est pas celui du final.
 
 ## 2. Boîte, grille, résolution
 
@@ -63,31 +80,33 @@ C'est le rectangle déjà utilisé pour les téléchargements Méditerranée du 
 
 | | |
 |---|---|
-| Produit | CHIRPS v2.0 final mensuel |
+| Produit | CHIRPS v3.0 final mensuel |
 | Résolution | 0,05° × 0,05° |
 | CRS | EPSG:4326 |
-| Taille | 7 200 colonnes × 2 000 lignes |
-| Emprise | 180°O–180°E, 50°S–50°N |
-| Orientation | nord en haut. Ligne 0 = 50°N. Colonne 0 = 180°O |
+| Taille | 7 200 colonnes × 2 400 lignes |
+| Emprise | 180°O–180°E, 60°S–60°N |
+| Orientation | nord en haut. Ligne 0 = 60°N. Colonne 0 = 180°O |
 | Unité du pixel | mm sur le mois calendaire |
-| Sans donnée | `-9999` exactement. Le GeoTIFF ne déclare en général pas de nodata : il faut le masquer soi-même |
+| Sans donnée | `-9999` exactement. Le GeoTIFF de janvier 1981 inspecté le 8 décembre 2026 ne porte pas d'étiquette nodata : il faut masquer `-9999` soi-même |
+
+Contrôle du 8 décembre 2026 sur `chirps-v3.0.1981.01.tif` : largeur 7200, hauteur 2400, flottant 32 bits, échelle 0,05°, point d'accroche du coin haut-gauche du pixel (0, 0) à (−180, 60).
 
 Identifiant on-chain, octets exacts passés à `keccak256` :
 
 ```text
-MED[N45,W-10,S30,E40]|EPSG:4326|0.05deg|center|nodata=-9999|unweighted-mean|DJF-sum|mm
+MED[N45,W-10,S30,E40]|CHIRPS-3.0-final|EPSG:4326|0.05deg|N60-S60|7200x2400|center|nodata=-9999|unweighted-mean|DJF-sum|mm
 ```
 
 Centre du pixel `(col, row)`, `col` et `row` à partir de 0 :
 
 ```text
 lon = -180 + (col + 0.5) * 0.05
-lat =  50 - (row + 0.5) * 0.05
+lat =   60 - (row + 0.5) * 0.05
 ```
 
 Une cellule est dans la boîte si son centre vérifie `30 <= lat <= 45` et `-10 <= lon <= 40`, bords inclus. Pas de reprojection. Pas de pondération par la surface. Pas de rééchantillonnage.
 
-Fenêtre équivalente, bornes inclusives, pour contrôle : lignes 100 à 399, colonnes 3 400 à 4 399. Cela fait 300 × 1 000 = 300 000 cellules candidates. La règle du centre gagne si un jour les deux divergent. Beaucoup de ces cellules sont en mer (`-9999`) et sortent à l'agrégation. On ne fige pas ici leur nombre : il dépend des fichiers.
+Fenêtre équivalente, bornes inclusives, pour contrôle : lignes 300 à 599, colonnes 3 400 à 4 399. Cela fait 300 × 1 000 = 300 000 cellules candidates. La règle du centre gagne si un jour les deux divergent. Beaucoup de ces cellules sont en mer (`-9999`) et sortent à l'agrégation. On ne fige pas ici leur nombre : il dépend des fichiers.
 
 Si le geotransform du fichier n'est pas celui-ci, on ne poste pas.
 
@@ -201,9 +220,9 @@ La fenêtre de 14 jours n'est pas la fenêtre de 7 jours des rounds `RoundRegist
 
 Décision retenue :
 
-1. **Attente.** Rien ne se poste avant le 15 avril 2027. Du 15 avril au 29 mai 2027 inclus (avant le 30 mai 00:00 UTC), le keeper poste seulement si décembre 2026, janvier 2027 et février 2027 existent en **final v2.0**.
-2. **Pas de préliminaire.** Le préliminaire n'a que GTS et Conagua. La climatologie et le seuil sont calculés sur les finals. Régler sur le préliminaire comparerait deux produits. Le contrat n'a pas de fonction pour ça.
-3. **Pas de v3, pas de report vers une autre saison, pas de nouveau seuil.** Changer de source après la souscription rouvre l'antisélection.
+1. **Attente.** Rien ne se poste avant le 15 avril 2027. Du 15 avril au 29 mai 2027 inclus (avant le 30 mai 00:00 UTC), le keeper poste seulement si décembre 2026, janvier 2027 et février 2027 existent en **final v3.0**. Le final de février est attendu vers le 12-18 mars 2027. Le 15 avril est après cette date.
+2. **Pas de préliminaire.** Le préliminaire v3 n'a pas le même contrôle qualité, et il ne commence qu'en janvier 2025. La climatologie et le seuil sont calculés sur les finals. Le contrat n'a pas de fonction pour le préliminaire.
+3. **Pas de v2, pas de report vers une autre saison, pas de nouveau seuil.** v2 s'arrête après décembre 2026 et n'a pas la même grille ni les mêmes stations. Changer de source après la souscription rouvre l'antisélection.
 4. **Remboursement.** Au 30 mai 2027 00:00 UTC, si aucun final n'a été posté, n'importe qui appelle le remboursement. Chaque couverture active rend sa prime. Pas d'indemnité. À cette seconde précise, poster est déjà refusé.
 
 Le keeper qui poste des hash de fichiers qui n'existent pas encore ment. Les hash sont publics. La contestation sert à le montrer. Elle ne remplace pas le fichier.
@@ -246,7 +265,7 @@ Publié on-chain au déploiement, avant toute couverture live, et à l'enregistr
 Publié au post du keeper :
 
 - indice en milli-mm
-- keccak256 de chaque `.tif.gz` (octets gzippés, **avant** décompression)
+- keccak256 de chaque `.tif` (octets du fichier tel que servi, sans décompression supplémentaire)
 - `sourceFileHash = keccak256(abi.encode(decemberHash, januaryHash, februaryHash))`
 - hash du script déjà figé (le post ne peut pas en fournir un autre)
 
@@ -265,7 +284,7 @@ La réserve exigée à l'ouverture est la somme garantie. La prime, au plus 50 %
 Hash d'un fichier ou du script, keccak256 des octets (pas du chemin). `pycryptodome` :
 
 ```bash
-python3 -c 'from Crypto.Hash import keccak; import pathlib,sys; h=keccak.new(digest_bits=256); h.update(pathlib.Path(sys.argv[1]).read_bytes()); print("0x"+h.hexdigest())' chirps-v2.0.2027.02.tif.gz
+python3 -c 'from Crypto.Hash import keccak; import pathlib,sys; h=keccak.new(digest_bits=256); h.update(pathlib.Path(sys.argv[1]).read_bytes()); print("0x"+h.hexdigest())' chirps-v3.0.2027.02.tif
 ```
 
 Hash des trois mois, celui que le contrat stocke :
@@ -274,7 +293,7 @@ Hash des trois mois, celui que le contrat stocke :
 cast keccak "$(cast abi-encode 'f(bytes32,bytes32,bytes32)' "$DECEMBER_HASH" "$JANUARY_HASH" "$FEBRUARY_HASH")"
 ```
 
-Ensuite : gunzip, lire la bande 1, appliquer les sections 2 et 3, comparer l'entier au seuil, et comparer les hash aux URL retéléchargées. Si le CHC remplace un fichier (cela s'est vu, mars 2015), le hash ne colle plus : c'est un motif de contestation, pas un motif pour changer le seuil.
+Ensuite : ouvrir le GeoTIFF (il est compressé en LZW à l'intérieur du fichier, pas en gzip externe), lire la bande 1, appliquer les sections 2 et 3, comparer l'entier au seuil, et comparer les hash aux URL retéléchargées. Si le CHC remplace un fichier, le hash ne colle plus : c'est un motif de contestation, pas un motif pour changer le seuil.
 
 ## 9. Démonstration DJF 2026-27
 

@@ -8,7 +8,7 @@ import {SeasonalSettlementCalendar} from "./SeasonalSettlementCalendar.sol";
 
 /// @title  ChirpsSeasonOracle — testnet post of one DJF CHIRPS-final index
 /// @notice The keeper posts the seasonal index and the keccak256 of the three
-///         final monthly `.tif.gz` files. The contract checks the calendar and
+///         final monthly `.tif` files (CHIRPS v3.0). The contract checks the calendar and
 ///         the pinned script hash. It does not download CHIRPS and it does not
 ///         recompute the spatial mean.
 ///
@@ -137,7 +137,7 @@ contract ChirpsSeasonOracle is AccessControl, IChirpsSeasonOracle {
         });
     }
 
-    /// @notice Post the CHIRPS v2.0 final index. Rejects anything before the
+    /// @notice Post the CHIRPS v3.0 final index. Rejects anything before the
     ///         settlement date and anything on or after the source deadline.
     function postFinal(
         uint256 indexMilliMm,

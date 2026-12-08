@@ -69,7 +69,9 @@ library SeasonalSettlementCalendar {
     /// @dev 10 aUSD, 6 decimals. Rejects dust covers.
     uint256 internal constant MIN_SUM_ASSURED = 10e6;
 
-    /// @dev Identity of the spatial definition. The string is normative in the spec.
-    bytes32 internal constant MED_BOX_ID =
-        keccak256("MED[N45,W-10,S30,E40]|EPSG:4326|0.05deg|center|nodata=-9999|unweighted-mean|DJF-sum|mm");
+    /// @dev Identity of the CHIRPS v3.0 final grid. The string is normative in the spec.
+    ///      7200 x 2400, 60S-60N. Not the v2.0 50S-50N grid.
+    bytes32 internal constant MED_BOX_ID = keccak256(
+        "MED[N45,W-10,S30,E40]|CHIRPS-3.0-final|EPSG:4326|0.05deg|N60-S60|7200x2400|center|nodata=-9999|unweighted-mean|DJF-sum|mm"
+    );
 }

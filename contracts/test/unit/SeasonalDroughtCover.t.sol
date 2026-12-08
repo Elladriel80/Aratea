@@ -34,7 +34,9 @@ contract CivilTimeTest is Test {
     function test_medBoxId_isTheSpecString() public pure {
         assertEq(
             SeasonalSettlementCalendar.MED_BOX_ID,
-            keccak256("MED[N45,W-10,S30,E40]|EPSG:4326|0.05deg|center|nodata=-9999|unweighted-mean|DJF-sum|mm")
+            keccak256(
+                "MED[N45,W-10,S30,E40]|CHIRPS-3.0-final|EPSG:4326|0.05deg|N60-S60|7200x2400|center|nodata=-9999|unweighted-mean|DJF-sum|mm"
+            )
         );
     }
 }
@@ -295,7 +297,7 @@ contract PaperDemoTest is SeasonalFixture {
 
         _post(THRESHOLD);
         vm.prank(alice);
-        cover.challenge(aliceId, keccak256("keeper used the wrong gzip"));
+        cover.challenge(aliceId, keccak256("keeper used the wrong file"));
         vm.prank(alice);
         cover.submitReproduction(THRESHOLD + 1, DEC_ALT, JAN_ALT, FEB_ALT);
         vm.prank(keeper);

@@ -41,7 +41,7 @@ indiquée à côté de son entrée. La version anglaise de cet index est en
 
 | Document | Lang | Objet |
 |---|---|---|
-| [SETTLEMENT-SPEC.fr.md](SETTLEMENT-SPEC.fr.md) | FR | Règlement sécheresse DJF sur CHIRPS v2.0 final : source, boîte MED, seuil, calendrier, contestation, retard, et la démonstration papier rétroactive DJF 2026-27. |
+| [SETTLEMENT-SPEC.fr.md](SETTLEMENT-SPEC.fr.md) | FR | Règlement sécheresse DJF sur CHIRPS v3.0 final : source, boîte MED, seuil, calendrier, contestation, retard, et la démonstration papier rétroactive DJF 2026-27. |
 | [SETTLEMENT-SPEC.md](SETTLEMENT-SPEC.md) | EN | La même spec, en anglais. |
 
 ## Onboarding contributeurs
