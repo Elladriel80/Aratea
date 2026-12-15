@@ -1,33 +1,33 @@
 {
   "schema": "station_bias_market_backtest/1",
-  "generated_at": "2026-12-07T18:14:05Z",
+  "generated_at": "2026-12-15T00:17:37Z",
   "params": {
     "min_date": null,
     "leads": null
   },
-  "n_rows": 19462,
+  "n_rows": 19486,
   "skips": {
     "no_bias_yet": 152,
     "no_cli_truth": 20
   },
   "overall": {
     "all": {
-      "n_bins": 19462,
-      "n_dates": 145,
-      "base_rate": 0.19838659952728394,
-      "brier_raw": 0.15429515702762933,
-      "brier_station": 0.13870951566688933,
-      "brier_market": 0.08530359675264618
+      "n_bins": 19486,
+      "n_dates": 146,
+      "base_rate": 0.1983475315611208,
+      "brier_raw": 0.1543249510855538,
+      "brier_station": 0.13871116395988,
+      "brier_market": 0.08539130144719285
     }
   },
   "by_lead": {
     "0": {
-      "n_bins": 9933,
-      "n_dates": 127,
-      "base_rate": 0.1992348736534783,
-      "brier_raw": 0.15345997034469425,
-      "brier_station": 0.1368584833925234,
-      "brier_market": 0.047457125239101984
+      "n_bins": 9957,
+      "n_dates": 128,
+      "base_rate": 0.1991563724013257,
+      "brier_raw": 0.15352029087227353,
+      "brier_station": 0.13686617078951058,
+      "brier_market": 0.04771998845033645
     },
     "1": {
       "n_bins": 9529,
@@ -88,22 +88,22 @@
       "brier_market": 0.07816173913043478
     },
     "2026-12": {
-      "n_bins": 260,
-      "n_dates": 6,
-      "base_rate": 0.2153846153846154,
-      "brier_raw": 0.20300498632126968,
-      "brier_station": 0.14875781366402976,
-      "brier_market": 0.08444961538461539
+      "n_bins": 284,
+      "n_dates": 7,
+      "base_rate": 0.2112676056338028,
+      "brier_raw": 0.2009329127637668,
+      "brier_station": 0.14802175551362573,
+      "brier_market": 0.0905394366197183
     }
   },
   "by_station": {
     "KATL/temp_max": {
-      "n_bins": 1009,
-      "n_dates": 145,
-      "base_rate": 0.21902874132804756,
-      "brier_raw": 0.16661929452349228,
-      "brier_station": 0.15929286072636223,
-      "brier_market": 0.09926236372646184
+      "n_bins": 1013,
+      "n_dates": 146,
+      "base_rate": 0.21816386969397827,
+      "brier_raw": 0.16642430930153848,
+      "brier_station": 0.15889216770721162,
+      "brier_market": 0.09922625863770977
     },
     "KATL/temp_min": {
       "n_bins": 900,
@@ -122,12 +122,12 @@
       "brier_market": 0.08050182174887893
     },
     "KBOS/temp_max": {
-      "n_bins": 1008,
-      "n_dates": 145,
-      "base_rate": 0.19444444444444445,
-      "brier_raw": 0.1743252607262413,
-      "brier_station": 0.14368396985039855,
-      "brier_market": 0.07307574404761905
+      "n_bins": 1012,
+      "n_dates": 146,
+      "base_rate": 0.19466403162055335,
+      "brier_raw": 0.17415803785782494,
+      "brier_station": 0.14376386735954333,
+      "brier_market": 0.07415573122529644
     },
     "KBOS/temp_min": {
       "n_bins": 892,
@@ -154,12 +154,12 @@
       "brier_market": 0.0725648178807947
     },
     "KDFW/temp_max": {
-      "n_bins": 1008,
-      "n_dates": 145,
-      "base_rate": 0.2152777777777778,
-      "brier_raw": 0.17926831795826223,
-      "brier_station": 0.16450087501146876,
-      "brier_market": 0.08995890376984127
+      "n_bins": 1012,
+      "n_dates": 146,
+      "base_rate": 0.21541501976284586,
+      "brier_raw": 0.17996221628368503,
+      "brier_station": 0.1647033828029761,
+      "brier_market": 0.09068964920948616
     },
     "KDFW/temp_min": {
       "n_bins": 892,
@@ -170,12 +170,12 @@
       "brier_market": 0.070867432735426
     },
     "KHOU/temp_max": {
-      "n_bins": 1001,
-      "n_dates": 145,
-      "base_rate": 0.21578421578421578,
-      "brier_raw": 0.16591063089092675,
-      "brier_station": 0.15753732904662435,
-      "brier_market": 0.08467485014985014
+      "n_bins": 1005,
+      "n_dates": 146,
+      "base_rate": 0.21592039800995025,
+      "brier_raw": 0.16577839107015416,
+      "brier_station": 0.15761123314588535,
+      "brier_market": 0.08471644278606964
     },
     "KHOU/temp_min": {
       "n_bins": 400,
@@ -226,12 +226,12 @@
       "brier_market": 0.08377096354166667
     },
     "KMSP/temp_max": {
-      "n_bins": 1000,
-      "n_dates": 145,
-      "base_rate": 0.209,
-      "brier_raw": 0.16625105382483804,
-      "brier_station": 0.1555102180645417,
-      "brier_market": 0.097825575
+      "n_bins": 1004,
+      "n_dates": 146,
+      "base_rate": 0.20916334661354583,
+      "brier_raw": 0.16689066930400476,
+      "brier_station": 0.15570952525947201,
+      "brier_market": 0.0979273157370518
     },
     "KMSP/temp_min": {
       "n_bins": 352,
@@ -274,12 +274,12 @@
       "brier_market": 0.06317660984848485
     },
     "KSAT/temp_max": {
-      "n_bins": 992,
-      "n_dates": 143,
-      "base_rate": 0.21975806451612903,
-      "brier_raw": 0.17648892174656233,
-      "brier_station": 0.16356931731164856,
-      "brier_market": 0.0960274697580645
+      "n_bins": 996,
+      "n_dates": 144,
+      "base_rate": 0.21887550200803213,
+      "brier_raw": 0.1758096530807391,
+      "brier_station": 0.16299752871109646,
+      "brier_market": 0.09567924196787149
     },
     "KSAT/temp_min": {
       "n_bins": 268,
@@ -326,48 +326,48 @@
     "station_vs_raw": {
       "a": "p_station",
       "b": "p_raw",
-      "dates": 145,
-      "a_wins": 123,
-      "p_one_sided": 1.6028970227370375e-18
+      "dates": 146,
+      "a_wins": 124,
+      "p_one_sided": 9.42060772084406e-19
     },
     "raw_vs_market": {
       "a": "p_raw",
       "b": "p_mkt",
-      "dates": 145,
+      "dates": 146,
       "a_wins": 1,
       "p_one_sided": 1.0
     },
     "station_vs_market": {
       "a": "p_station",
       "b": "p_mkt",
-      "dates": 145,
-      "a_wins": 1,
+      "dates": 146,
+      "a_wins": 2,
       "p_one_sided": 1.0
     },
     "members_vs_station": {
       "a": "p_members",
       "b": "p_station",
-      "dates": 82,
+      "dates": 83,
       "a_wins": 24,
-      "p_one_sided": 0.9999564226067134
+      "p_one_sided": 0.999970132021807
     },
     "members_vs_market": {
       "a": "p_members",
       "b": "p_mkt",
-      "dates": 82,
+      "dates": 83,
       "a_wins": 0,
       "p_one_sided": 1.0
     }
   },
   "ensemble_members_by_lead": {
     "0": {
-      "n_bins": 5036,
-      "n_dates": 69,
-      "base_rate": 0.20810166799046861,
-      "brier_raw": 0.16592909748281154,
-      "brier_station": 0.14337370712554545,
-      "brier_market": 0.038082764098490866,
-      "brier_members": 0.15797513167878643
+      "n_bins": 5060,
+      "n_dates": 70,
+      "base_rate": 0.20790513833992094,
+      "brier_raw": 0.16598865330134757,
+      "brier_station": 0.1433579320350729,
+      "brier_market": 0.03864448616600791,
+      "brier_members": 0.15798582865359453
     },
     "1": {
       "n_bins": 4789,
