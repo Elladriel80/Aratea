@@ -42,13 +42,27 @@ The pool rule is written in `REGLE-CAISSE.md` (in French) and coded twice, separ
 | Data | Source | Licence |
 |---|---|---|
 | Monthly rainfall, 1981 to 2025 | CHIRPS v3.0, Climate Hazards Center, UC Santa Barbara (FAO copy) | see the CHIRPS site |
-| Rainfed crop area | SPAM 2020 v2.0 Release 2, IFPRI, doi 10.7910/DVN/SWPENT (FAO copy) | CC BY 4.0 on the [FAO record](https://data.fao.org/catalog/iso/3757ea29-7c21-419e-a9d0-46e0b268049e). The Harvard Dataverse page was closed on 28 December 2026: its terms are still to be read |
+| Rainfed crop area | SPAM 2020 v2.0 Release 2, International Food Policy Research Institute (IFPRI), doi 10.7910/DVN/SWPENT (FAO copy) | Not settled, see below |
 | Campsites (`tourism=camp_site`) | © OpenStreetMap contributors, read through [QLever](https://qlever.dev/osm-planet) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Coastlines, countries, towns | Natural Earth | public domain |
 
-The code is under Apache 2.0, like the rest of the repository. The campsite rows of
+The code is under Apache 2.0, like the rest of the repository. The data keep the licences
+of their sources, and Apache 2.0 does not cover them. The campsite rows of
 `data/*.csv` and of `site/src/lib/world-pool.json` derive from OpenStreetMap and stay
 under ODbL. No campsite name or address is kept: positions are cells of about 25 km.
+
+**SPAM 2020, open point.** No SPAM file and no crop area value is in this repository. The
+farm rows of `data/*.csv` and of `site/src/lib/world-pool.json` are positions drawn at
+random, with SPAM crop area as the weight. Public sources disagree on the licence:
+
+- CC BY 4.0 on the [FAO record](https://data.fao.org/catalog/iso/3757ea29-7c21-419e-a9d0-46e0b268049e)
+  and, for version 1.0, on the [CGIAR record](https://cgspace.cgiar.org/items/e3cb3635-4bb7-4b88-b90d-3d1c76364f82);
+- CC BY-NC 3.0 on the [MapSPAM terms page](https://www.mapspam.info/terms/), whose citation
+  example is the 2005 edition.
+
+The dataset page on Harvard Dataverse, which should settle it, could not be opened on
+28 December 2026. Until then, do not reuse the farm positions commercially. IFPRI bears no
+responsibility for the analyses or interpretations presented here.
 
 QLever query (`https://qlever.dev/api/osm-planet`, TSV, saved as `ql.tsv`):
 

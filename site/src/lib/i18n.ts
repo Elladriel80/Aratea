@@ -56,7 +56,7 @@ export const fr = {
       "Les lieux, la répartition par continent et la taille des entreprises sont nos choix, pas une photo de l'économie réelle.",
       "Aucun frais ni aucune fraude ne sont comptés, et une entreprise touchée par la météo n'a pas forcément perdu d'argent.",
     ],
-    sources: "Pluie : CHIRPS v3. Champs : SPAM 2020. Villes et côtes : Natural Earth. Campings : © les contributeurs d'OpenStreetMap. Positions arrondies à environ 25 km.",
+    sources: "Pluie : CHIRPS v3. Champs : positions tirées au sort d'après SPAM 2020 (IFPRI), qui n'est pas responsable de cette analyse. Villes et côtes : Natural Earth. Campings : © les contributeurs d'OpenStreetMap. Positions arrondies à environ 25 km.",
   },
   story: {
     label: "leur histoire",
@@ -338,7 +338,7 @@ export const en: Dictionary = {
       "The places, the split by continent and the size of the businesses are our choices, not a picture of the real economy.",
       "No fees and no fraud are counted, and a business hit by the weather has not necessarily lost money.",
     ],
-    sources: "Rainfall: CHIRPS v3. Fields: SPAM 2020. Cities and coastlines: Natural Earth. Campsites: © OpenStreetMap contributors. Positions rounded to about 25 km.",
+    sources: "Rainfall: CHIRPS v3. Fields: positions drawn at random from SPAM 2020 (IFPRI), which is not responsible for this analysis. Cities and coastlines: Natural Earth. Campsites: © OpenStreetMap contributors. Positions rounded to about 25 km.",
   },
   story: {
     label: "their story",
