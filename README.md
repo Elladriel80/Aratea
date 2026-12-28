@@ -2,11 +2,15 @@
 
 # Aratea
 
-**Open-source weather prediction markets and decentralized parametric mutual coverage.**
+**Open research on the true price of weather risk, set against the real loss per hectare.**
 
-Aratea is in early-stage development. Its first phase validates a predictive edge on Kalshi weather markets before building the DAO infrastructure for a mutualization-pool-backed parametric mutual.
+Aratea works out in the open what a weather risk costs, item by item, and compares it with what a farmer really loses. The goal is to help decide whether cover is worth it. No real money is involved and nothing is for sale.
 
-> **Important note** — Aratea is not insurance in the meaning of the French Code des assurances or of Solvency II. It is a **decentralized discretionary mutual**: members pool capital, and indemnification follows automatic parametric execution backed by oracles, governed by token holders. See white paper, section 4.
+- **See the price of a drought** → [aratea.vercel.app/secheresse](https://aratea.vercel.app/secheresse) (in French)
+- **Redo the calculation** → [`predictor/scripts/risk_price.py`](predictor/scripts/risk_price.py)
+- **Active tracks and their limits** → [`ROADMAP.md`](ROADMAP.md)
+
+> **Important note** — Aratea is not insurance in the meaning of the French Code des assurances or of Solvency II. The long-term goal, not launched yet, is a **decentralized discretionary mutual**: members pool capital, and indemnification follows automatic parametric execution backed by oracles, governed by token holders. See white paper, section 4.
 >
 > ---
 
@@ -23,14 +27,14 @@ This is a monorepo organized in four top-level concerns:
 
 ```
 aratea/
-├── predictor/      ← prediction code (Phase 1: Kalshi POC)
-├── contracts/      ← smart contracts (Phase 2+: token, governance, mutual)
+├── predictor/      ← rainfall data and risk price (and the archived forecasting code)
+├── contracts/      ← smart contracts, test network only
 ├── rounds/         ← token issuance mechanics (live: AUG-POC labor-value mint)
 └── docs/           ← project-wide documents (token model, architecture)
 ```
 
 ### `predictor/`
-The prediction engine. Currently the Kalshi POC: meta-ensemble IA combining ECMWF, GraphCast, GFS, JMA forecasts; NWS resolution rules; microstructure analysis; backtest infrastructure.
+Rainfall data, drought index and risk price. The price starts from past rainfall (CHIRPS v3.0), not from a forecast: how often the drought happened, then the margin of error, fees and reserve. The folder keeps its name because it also holds the weather forecasting code, stopped on 8 December 2026 and kept as an archive.
 
 ### `contracts/`
 Solidity smart contracts. **Phase 1 in progress** (May 2026): on-chain settlement layer for the labor-value mint mechanism — `AugPocToken` (ERC-20 + AccessControl + Pausable) and `RoundRegistry` (propose / challenge / execute / cancel lifecycle). No on-chain emission cap is enforced; quality is gated off-chain by the valuation rubric, the token-weighted vote above 0.01 BTC, the new-entrant cooldown, slashing, and the annual audit (white paper §7.7). Foundry, Solidity 0.8.24, OpenZeppelin v5, Arbitrum Sepolia testnet target. See [`contracts/README.md`](contracts/README.md) for status and milestones.
@@ -41,11 +45,14 @@ The live mechanics for issuing AUG-POC tokens to anyone bringing labor value to 
 ### `docs/`
 Cross-cutting documentation: token economic model, valuation engine spec, project architecture.
 
-## Phases
+## Where the project stands
 
-1. **POC Kalshi** *(in progress)* — validate predictive edge. Go/no-go criterion: meta-ensemble IA beats best single model and beats climatology on N>50 events.
-2. **DAO Aratea** — tokenized mutualization pool (Nexus Mutual style), parametric contract issuance via AMM/orderbook, pricing via the prediction engine.
-3. **DePIN data layer** — physical weather stations rewarded in token (WeatherXM partnership or proprietary network).
+1. **Hemp in the Aube, France** *(in progress)*: April to July rainfall, checked against rain gauges, with the price set against the loss per hectare.
+2. **Winter wheat in Kansas, then corn in Iowa** *(test only)*: does rainfall really track losses? Nothing is for sale.
+3. **Mediterranean demonstration season** *(running)*: December 2026 to February 2027, with no real money. Settlement planned for April 2027. The contract is written, not deployed.
+4. **Climate mutual** *(later, not launched)*: members who pool capital and vote on the rules.
+
+Weather forecasting, including the tests against Kalshi prices, has stopped: it did no better than past averages or the market. Details in [`STATUS.md`](STATUS.md).
 
 ## Token model in one sentence
 
