@@ -74,12 +74,28 @@ def test_page_prices_add_up_and_match_the_chosen_source():
     import build_risk_page as page
 
     result = json.loads((rp.OUT_DIR / "RISK_PRICE.json").read_text(encoding="utf-8"))
-    gauges, chirps = page.page_data(result), page.page_data(result, "chirps")
+    gauges, chirps = page.page_data(result, "gauges"), page.page_data(result)
     assert page.TEMPLATE.read_text(encoding="utf-8").count(page.MARKER) == 1
-    for pct, level in gauges["levels"].items():
-        assert level["k"] == sum(mm <= level["mm"] for mm in gauges["rain"])
+    for data, other in ((chirps, gauges), (gauges, chirps)):
+        level = data["level"]
+        assert level["k"] == sum(mm <= level["mm"] for mm in data["rain"])
         assert level["empty"] < level["parts"]["total"] < level["full"]
-        assert level["other"]["total"] == pytest.approx(chirps["levels"][pct]["parts"]["total"])
+        assert level["other"]["total"] == pytest.approx(other["level"]["parts"]["total"])
+
+
+def test_page_shows_chirps_at_thirty_percent_with_honest_payment_record():
+    import json
+
+    import build_risk_page as page
+
+    result = json.loads((rp.OUT_DIR / "RISK_PRICE.json").read_text(encoding="utf-8"))
+    data = page.page_data(result)
+    assert (data["source"], data["level"]["pct"]) == ("chirps", 30)
+    assert data["level"]["mm"] == pytest.approx(0.7 * data["normal"])
+    check = data["check"]
+    assert len(check["paid"]) + len(check["missed"]) == data["level"]["other"]["k"]
+    assert len(check["paid"]) + len(check["extra"]) == data["level"]["k"]
+    assert check["missed"] == [1982, 2010]
 
 
 def test_wheat_link_measures_dry_years():
