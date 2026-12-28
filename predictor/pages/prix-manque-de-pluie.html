@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Prix du manque de pluie</title>
+<meta name="claude:search" content="Un calculateur pour les producteurs de chanvre de l’Aube : combien coûterait une protection contre la sécheresse, et combien on recevrait. On choisit à partir de quand c’est trop sec et la somme voulue. Un champ de chanvre dessiné montre la pluie de chaque année depuis 1981, les années trop sèches en orange. Simulateur de prime, assurance paramétrique sécheresse.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#9fdcff,#0d2a3f);--sun:light-dark(#ffd84a,#f3e7b8);--hill:light-dark(#b5e08a,#12403a);--ink:light-dark(#0c2b1e,#eef7e6);--soft:light-dark(#33564a,#a9c6b6);--card:light-dark(#fff,#123a35);--leaf:light-dark(#0b6b3a,#4fbf76);--dry:light-dark(#d9480f,#ff9a4d);--soil:light-dark(#4a2412,#2a160d);--onsoil:#ffe9cf;--page:light-dark(#fff,#0c211e);--field:light-dark(#0b4a2d,#08302a);--line:light-dark(#0c2b1e30,#eef7e633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soil);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num,.pick b,summary{font-family:Gabarito,Figtree,system-ui,sans-serif}
+h1{font-size:clamp(33px,4.4vw,52px);font-weight:800;line-height:1.04;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,36px);font-weight:800;line-height:1.08;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.sky{background:var(--sky);padding-top:clamp(24px,3.4vw,44px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);grid-template-areas:"say ans" "ask ans";align-items:start;grid-template-rows:auto 1fr}
+.say{grid-area:say}.say p{font-size:19px;line-height:1.4}
+.ask{grid-area:ask;margin-top:8px}
+.ans{grid-area:ans;background:var(--card);border-radius:22px;padding:clamp(20px,2.6vw,34px)}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend,.lab{font-weight:700;padding:0;margin:0 0 7px;display:block}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick label{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;background:var(--card);border-radius:12px;padding:9px 8px;text-align:center;line-height:1.25;font-size:15px;min-height:62px}
+.pick em{font-style:normal}table td{white-space:nowrap}table td:first-child{white-space:normal}.pick b{display:block;font-size:18px}
+.pick input:checked+span{background:var(--ink);color:var(--sky)}
+input:focus-visible,.pick input:focus-visible+span,button:focus-visible,summary:focus-visible{outline:3px solid var(--dry);outline-offset:2px}
+.step{display:flex;gap:8px;align-items:center}
+.step button{width:52px;height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:700 26px/1 Figtree,sans-serif;cursor:pointer}
+.step input{width:150px;height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);text-align:center;font:700 23px Gabarito,sans-serif;appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none}
+.deal{display:grid;gap:16px;margin-bottom:18px}
+.deal div{line-height:1.25}
+.num{display:block;font-weight:800;font-size:clamp(50px,6.4vw,82px);line-height:.98;letter-spacing:-.02em;white-space:nowrap}
+.get .num{color:var(--leaf)}.pay{padding-bottom:16px;border-bottom:2px solid var(--line)}
+.when{font-size:19px;line-height:1.35;font-weight:700}.when b{color:var(--dry)}
+.small{font-size:15px;color:var(--soft);margin:0}
+.land{position:relative;margin-top:22px}
+#field{display:block;width:100%;height:290px;touch-action:pan-y}
+#field text{font:700 14px Figtree,sans-serif}
+.soil{background:var(--soil);color:var(--onsoil);padding-block:14px 22px}
+.soil p{margin:0;max-width:none}
+#tip{font-weight:700}
+.page{background:var(--page);padding-block:clamp(36px,5vw,64px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,6vw,80px)}
+ol{list-style:none;margin:0;padding:0}
+ol li{padding:14px 0;border-top:2px solid var(--line)}ol li:first-child{border:0;padding-top:0}
+ol b{display:block;font-size:19px}
+.bar{margin-bottom:16px}.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.bar i{display:block;height:30px;border-radius:6px;background:var(--ink);margin-top:5px;min-width:3px}.bar.in i{background:var(--leaf)}
+.more{background:var(--field);color:#f1f8ea;padding-block:clamp(36px,5vw,64px);--soft:#b9d6c3;--line:#ffffff33;--ink:#f1f8ea;--leaf:#7fdc9b}
+details{border-top:1px solid var(--line);max-width:860px}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-size:20px;font-weight:700;padding:14px 0;min-height:48px;cursor:pointer}
+details>div{padding:0 0 18px}
+.more .bar{margin-bottom:12px}.more .bar i{height:12px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:9px 6px;border-top:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}thead th{border:0}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:66ch}ol li{margin:0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "ans" "ask";gap:16px}.say p{font-size:18px;margin:0}.ask{margin:4px 0 0}.two{grid-template-columns:minmax(0,1fr)}#field{height:210px}.deal{gap:12px}.pay{padding-bottom:12px}.pick span{font-size:14px;padding:9px 4px}table{font-size:14px}th,td{padding:8px 3px}}
+</style></head><body><main>
+<section class="sky">
+<div class="wrap hero">
+<div class="say"><h1>Combien coûterait une protection contre la sécheresse ?</h1>
+<p>Pour le chanvre, dans l’Aube. Vous payez une somme chaque année. S’il pleut trop peu d’avril à juillet, vous recevez de l’argent.</p></div>
+<div class="ans" aria-live="polite">
+<div class="deal"><div class="pay">Vous payez chaque année<span class="num" id="pay"></span></div>
+<div class="get">Vous recevez, si l’année est <span id="word"></span><span class="num" id="get"></span></div></div>
+<p class="when" id="when"></p><p id="verdict"></p>
+<p class="small">Calcul pour information. Aratea ne vend pas cette protection.</p></div>
+<form class="ask" id="ask">
+<fieldset><legend>À partir de quand est-ce trop sec pour vous ?</legend><div class="pick">
+<label><input type="radio" name="level" id="l10" value="10"><span><b>Un peu sec</b><em class="mm"></em></span></label>
+<label><input type="radio" name="level" id="l20" value="20"><span><b>Sec</b><em class="mm"></em></span></label>
+<label><input type="radio" name="level" id="l30" value="30" checked><span><b>Très sec</b><em class="mm"></em></span></label></div></fieldset>
+<label class="lab" for="amt">Combien voulez-vous recevoir ?</label>
+<div class="step"><button type="button" id="less" aria-label="1 000 € de moins">−</button><input id="amt" type="number" inputmode="numeric" min="1000" max="500000" step="1000" value="10000"><button type="button" id="plus" aria-label="1 000 € de plus">+</button><span>euros</span></div>
+</form></div>
+<div class="land"><svg id="field" role="img" aria-labelledby="legend"></svg></div>
+</section>
+<section class="soil"><div class="wrap"><p id="legend"></p><p id="tip"></p></div></section>
+<section class="page"><div class="wrap two">
+<div><h2>Comment ça marche</h2><ol>
+<li><b>Avant avril, vous payez.</b>La somme est fixée d’avance.</li>
+<li><b>On mesure la pluie d’avril à juillet.</b><span id="how"></span></li>
+<li><b>S’il a trop peu plu, vous êtes payé.</b>Pas d’expert, pas de dossier : seule la pluie compte.</li></ol></div>
+<div><h2>Et sur les dix dernières années ?</h2><div id="ten"></div></div>
+</div></section>
+<section class="more"><div class="wrap"><h2>Pour vérifier</h2>
+<details><summary>Où va l’argent que vous payez ?</summary><div id="parts"></div></details>
+<details><summary>Et si le mois d’avril est déjà passé ?</summary><div id="april"></div></details>
+<details><summary>Ce prix aurait-il tenu dans le passé ?</summary><div id="test"></div></details>
+<details><summary>Le prix est-il le même avec d’autres mesures de pluie ?</summary><div id="other"></div></details>
+<details><summary>Et ailleurs que dans l’Aube ?</summary><div id="else"></div></details>
+<details><summary>Ce que ce prix ne dit pas</summary><div><ul>
+<li>C’est la pluie moyenne de tout le département. Votre champ peut être sec sans que vous soyez payé.</li>
+<li>Seule la pluie compte. La chaleur, le sol et la date des pluies ne sont pas pris en compte.</li>
+<li>46 années, c’est peu pour juger une sécheresse rare. Le prix contient une marge pour cela.</li>
+<li>Le calcul suppose que les prochaines années ressembleront à celles depuis 1981.</li>
+<li>Les frais et la réserve sont nos hypothèses. Un assureur peut en choisir d’autres.</li></ul></div></details>
+<details><summary>La méthode exacte</summary><div>
+<p id="src"></p>
+<p>Trop sec : total d’avril à juillet au moins 10, 20 ou 30 % sous la moyenne depuis 1981.</p>
+<p>Risque : nombre d’années trop sèches divisé par le nombre d’années. Marge d’erreur : écart jusqu’au quantile 75 % de la loi Beta (k + 0,5 ; n − k + 0,5). Frais : 20 % du risque. Réserve : 0,25 × la hausse de l’écart-type du fonds quand on ajoute une protection, avec quatre zones remplies à moitié.</p>
+<p>Avril sec, normal ou pluvieux : quantile 20, 50 ou 80 % des mois d’avril passés, plus la pluie de mai à juillet de chaque année.</p>
+<p>Ailleurs : CHIRPS v3.0, moyenne des terres entre 30° et 45° nord. Ouest : 10° O à 3° E. Centre : 3° E à 20° E. Est : 20° E à 40° E.</p></div></details>
+</div></section></main>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),N=D.years.length,gauges=D.source==='gauges';
+const NAMES={gauges:'12 pluviomètres de Météo-France',chirps:'satellites et stations (CHIRPS)'};
+const WORD={10:'un peu sèche',20:'sèche',30:'très sèche'};
+const euro=v=>(Math.round(v/10)*10).toLocaleString('fr-FR')+'\u00a0€',mm=v=>Math.round(v)+'\u00a0mm';
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a.at(-1);
+const bar=(l,v,w,note,c='')=>`<div class="bar ${c}"><div><span>${l}</span><span>${v}</span></div><i style="width:${w}%"></i>${note?`<p class="small">${note}</p>`:''}</div>`;
+// Fréquence dite simplement : « 1 année sur 7 », ou « 2 années sur 5 » si c'est plus juste.
+function odds(k){const p=k/N;let best=[1,1,9];for(const a of[1,2])for(let b=a+1;b<=(a>1?5:60);b++){const e=Math.abs(a/b-p)/p+(a-1)*.04;if(e<best[2])best=[a,b,e]}return`${best[0]} année${best[0]>1?'s':''} sur ${best[1]}`}
+let L,dryAt,A;
+document.querySelectorAll('.mm').forEach((e,i)=>e.textContent=`moins de ${mm(D.levels[(i+1)*10].mm)}`);
+function plants(){
+  const s=$('field'),W=s.clientWidth,H=s.clientHeight,max=Math.max(...D.rain),side=Math.max(12,(W-1180)/2+16),st=(W-2*side)/N,top=34,y=v=>H-v/max*(H-top);
+  let o=`<circle cx="${W*.9}" cy="${H*.2}" r="${Math.min(H*.19,W*.07)}" fill="var(--sun)"/><path d="M0 ${H*.62}Q${W*.25} ${H*.42} ${W*.55} ${H*.6}T${W} ${H*.5}V${H}H0Z" fill="var(--hill)"/>`;
+  D.rain.forEach((v,i)=>{
+    const dry=v<=L.mm,x=side+st*(i+.5),h=v/max*(H-top),c=dry?'dry':'leaf',n=Math.max(4,Math.round(h/15)),r=Math.min(Math.max(st*.62,7),17);let p='';
+    for(let j=1;j<=n;j++){const t=j/n,py=H-h*(.12+.86*t),l=r*(1.08-.62*t),dy=dry?l*.55:-l*.75;
+      for(const q of[-1,1])p+=`M${x} ${py}Q${x+q*l*.75} ${py-(dry?l*.3:-l*.12)} ${x+q*l} ${py+dy}Q${x+q*l*.2} ${py+dy*(dry?1.1:.95)} ${x} ${py}`}
+    o+=`<g fill="var(--${c})"><rect x="${x-Math.max(.8,st*.05)}" y="${H-h}" width="${Math.max(1.8,st*.12)}" height="${h}"/><path d="${p}"/></g>`});
+  const ly=y(L.mm);
+  o+=`<line x1="0" x2="${W}" y1="${ly}" y2="${ly}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+  s.innerHTML=o;s.dataset.side=side;s.dataset.st=st}
+function draw(){
+  const d=+document.querySelector('[name=level]:checked').value;L=D.levels[d];
+  A=Math.min(5e5,Math.max(1000,+$('amt').value||10000));
+  const P=L.parts,pay=Math.round(P.total*A/10)*10;dryAt=D.years.filter((_,i)=>D.rain[i]<=L.mm);
+  $('pay').textContent=euro(pay);$('get').textContent=euro(A);$('word').textContent=WORD[d];
+  $('when').innerHTML=`C’est arrivé <b>${L.k} fois en ${N} ans</b>, environ ${odds(L.k)}. La dernière fois : ${dryAt.at(-1)}.`;
+  $('verdict').textContent=P.risk>.2?'C’est fréquent. Mettre de l’argent de côté chaque année revient sans doute moins cher.':'Utile si une seule année très sèche peut vous mettre en difficulté.';
+  $('legend').textContent=`Une tige = une année, de ${D.years[0]} à ${D.years.at(-1)}. Plus elle est haute, plus il a plu. En orange, sous les pointillés : trop sec, vous auriez été payé.`;
+  $('tip').textContent=`Années payées : ${list(dryAt)}.`;plants();
+  $('how').textContent=`En temps normal, il tombe ${mm(D.normal)} dans l’Aube. Ici, « trop sec » veut dire moins de ${mm(L.mm)}.`;
+  const last=D.years.slice(-10),hit=last.filter(v=>dryAt.includes(v)),out=pay*10,got=A*hit.length,top=Math.max(out,got);
+  $('ten').innerHTML=bar('Vous auriez payé',euro(out),out/top*100)+bar('Vous auriez reçu',euro(got),got/top*100,'','in')+
+    `<p>De ${last[0]} à ${last[9]}, vous auriez été payé ${hit.length} fois : en ${list(hit)}. `+(out>got?`Au total, cela vous aurait coûté ${euro(out-got)}.`:`Au total, vous auriez gagné ${euro(got-out)}.`)+`</p><p class="small">Calcul au prix d’aujourd’hui. Une protection n’est pas un placement : elle sert à passer une mauvaise année.</p>`;
+  const r=['risk','prudence','fees'].map(k=>Math.round(P[k]*A/10)*10);r.push(pay-r[0]-r[1]-r[2]);
+  $('parts').innerHTML=[['Payer les années trop sèches','Ce que le risque coûte en moyenne.'],['Marge d’erreur',`${N} années ne suffisent pas pour être sûr du risque.`],['Frais','Faire tourner le service.'],['Réserve','Pouvoir payer tout le monde la même année.']].map((t,i)=>bar(t[0],euro(r[i]),r[i]/r[0]*100,t[1])).join('');
+  $('april').innerHTML=`<p>Le prix suit la météo, comme un billet d’avion. Celui qui a déjà payé garde son prix.</p><table><tbody><tr><td>Avant avril</td><td>${euro(pay)}</td></tr>`+[['dry','Après un mois d’avril sec'],['normal','Après un mois d’avril normal'],['wet','Après un mois d’avril pluvieux']].map(([k,t])=>`<tr><td>${t}</td><td>${euro(L.april[k]*A)}</td></tr>`).join('')+`</tbody></table><p class="small">Le prix monte aussi quand beaucoup de monde se protège dans l’Aube : de ${euro(L.empty*A)} pour le premier à ${euro(L.full*A)} quand c’est complet.</p>`;
+  const T=L.test;$('test').innerHTML=`<p>Nous avons refait le calcul pour chaque année depuis 2001, avec seulement ce qu’on savait à l’époque.</p>`+bar('Sur 100 € payés','100\u00a0€',100/Math.max(1,T.back))+bar('Rendus aux agriculteurs',Math.round(T.back*100)+'\u00a0€',T.back/Math.max(1,T.back)*100,'','in')+`<p class="small">Dans l’Aube seule, le fonds aurait perdu de l’argent ${T.losing} années sur ${T.years} : les années de sécheresse, tout le monde est payé en même temps.</p>`;
+  const o=gauges?'chirps':'gauges';
+  $('other').innerHTML=`<table><thead><tr><th>Mesure de la pluie</th><th>Trop sec</th><th>Prix</th></tr></thead><tbody><tr><td>${NAMES[D.source]}, affiché ici</td><td>${L.k} fois</td><td>${euro(pay)}</td></tr><tr><td>${NAMES[o]}</td><td>${L.other.k} fois</td><td>${euro(L.other.total*A)}</td></tr></tbody></table>`;
+  $('else').innerHTML=`<p>Même calcul autour de la Méditerranée, sur des zones bien plus vastes : ${d} % de pluie en moins, ${euro(A)} à recevoir.</p><table><thead><tr><th>Zone</th><th>Hiver</th><th>Printemps</th><th>Été</th><th>Automne</th></tr></thead><tbody>`+[['W','Ouest','Espagne, Maroc'],['C','Centre','Italie, Tunisie'],['E','Est','Grèce, Turquie']].map(([z,n,t])=>`<tr><td>${n}<div class="small">${t}</div></td>`+['DJF','MAM','JJA','SON'].map(s=>`<td>${euro(D.elsewhere[z+'|'+s][d]*A)}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+$('src').textContent=gauges?'Pluie dans l’Aube : moyenne des 12 pluviomètres de Météo-France complets d’avril à juillet depuis 1981 (données climatologiques de base mensuelles, Licence Ouverte).':'Pluie dans l’Aube : CHIRPS v3.0, moyenne du département.';
+const bump=v=>{const e=$('amt');e.value=Math.min(5e5,Math.max(1000,(+e.value||0)+v));e.dispatchEvent(new Event('input',{bubbles:true}))};
+$('less').onclick=()=>bump(-1000);$('plus').onclick=()=>bump(1000);
+$('field').onpointermove=$('field').onpointerdown=e=>{const s=$('field'),i=Math.floor((e.clientX-s.getBoundingClientRect().left-s.dataset.side)/s.dataset.st);
+  if(i>=0&&i<N)$('tip').textContent=`${D.years[i]} : ${mm(D.rain[i])} de pluie d’avril à juillet, ${D.rain[i]<=L.mm?'trop sec, payé':'pas payé'}.`};
+$('field').onpointerleave=()=>$('tip').textContent=`Années payées : ${list(dryAt)}.`;
+document.addEventListener('input',draw);$('ask').addEventListener('submit',e=>e.preventDefault());
+draw();const ro=new ResizeObserver(plants);ro.observe($('field'));
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

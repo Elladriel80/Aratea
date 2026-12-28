@@ -66,3 +66,17 @@ def test_aube_is_priced_on_april_to_july_and_leaves_other_zones_unchanged():
         sum(aube["AUBE", 1981, month] for month in (4, 5, 6, 7)), abs=0.051)
     assert result["gauges"]["cell"]["years"] == cell["years"]
     assert len(result["corr"]["AMJJ"]) == len(result["zones"]) == 4
+
+
+def test_page_prices_add_up_and_match_the_chosen_source():
+    import json
+
+    import build_risk_page as page
+
+    result = json.loads((rp.OUT_DIR / "RISK_PRICE.json").read_text(encoding="utf-8"))
+    gauges, chirps = page.page_data(result), page.page_data(result, "chirps")
+    assert page.TEMPLATE.read_text(encoding="utf-8").count(page.MARKER) == 1
+    for pct, level in gauges["levels"].items():
+        assert level["k"] == sum(mm <= level["mm"] for mm in gauges["rain"])
+        assert level["empty"] < level["parts"]["total"] < level["full"]
+        assert level["other"]["total"] == pytest.approx(chirps["levels"][pct]["parts"]["total"])
