@@ -11,6 +11,10 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Page autonome, construite par predictor/scripts/build_risk_page.py.
+  async rewrites() {
+    return [{ source: "/secheresse", destination: "/secheresse.html" }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

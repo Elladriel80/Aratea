@@ -31,6 +31,7 @@ export default function Nav({
       </a>
       <div className="nav-right">
         <div className="nav-links">
+          <a href="/secheresse">{nav.drought}</a>
           <a href="#mission">{nav.mission}</a>
           <a href="#status">{nav.status}</a>
           <a href="#approach">{nav.approach}</a>
