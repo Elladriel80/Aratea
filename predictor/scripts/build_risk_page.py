@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import crop_prices  # noqa: E402
 from risk_price import (  # noqa: E402
     DROPS, LOCAL_SEASON, LOCAL_ZONE, OTHER_ZONES_FILL, OUT_DIR, SEASONS, ZONES, price)
 
@@ -58,7 +59,13 @@ def page_data(result: dict, source: str = "gauges") -> dict:
                 int(round(d * 100)): price(cases[f"none|{int(round(d * 100))}"]["k"],
                                            cases[f"none|{int(round(d * 100))}"]["n"],
                                            z, corr, OTHER_ZONES_FILL)["total"] for d in DROPS}
-    return {"source": source, "years": shown["cell"]["years"], "rain": shown["cell"]["mm"],
+    rain = dict(zip(shown["cell"]["years"], shown["cell"]["mm"]))
+    crop = [row for row in crop_prices.read() if row["year"] in rain]
+    if [row["year"] for row in crop] != shown["cell"]["years"]:
+        raise ValueError("wheat_annual.csv et la pluie ne couvrent pas les mêmes années")
+    wheat = {"eur": [row["eur"] for row in crop],
+             "link": {pct: crop_prices.link(crop, rain, level["mm"]) for pct, level in levels.items()}}
+    return {"source": source, "wheat": wheat, "years": shown["cell"]["years"], "rain": shown["cell"]["mm"],
             "normal": shown["cell"]["normal"], "levels": levels, "elsewhere": elsewhere}
 
 
