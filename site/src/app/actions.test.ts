@@ -1,5 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
+// Hors d'une requête Next, headers() lève une erreur : on fournit des en-têtes vides.
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+
 import { submitContributor, type ContribState } from "./actions";
 
 /**

@@ -1,0 +1,59 @@
+# World pool simulation
+
+1,000 simulated businesses (500 farms, 250 building sites, 250 campsites) share one
+common pool, replayed on measured rainfall from 2004 to 2025. This is the code behind
+the map on the site home page and the `/simulation` page.
+
+No real money, no real member. The businesses are simulated. Only the rainfall is real.
+
+## Run it
+
+Python 3.11+ with `numpy`, `pandas` and `pytest`, plus Node 20+. From this folder:
+
+```bash
+python -m pytest test_caisse.py       # the two programs agree to the cent
+python etape2_lancer.py data          # main results -> resultats_etape2.csv
+python etape2_region.py data          # same mix in one region
+python etape2_depart.py data          # does the starting year matter?
+```
+
+`data/candidats_evalues.csv` holds every candidate, with the years it was hit. To rebuild
+it from the raw data: `etape1_campings_osm.py`, `etape1_collecte.py`, then
+`etape1_entreprises.py` (also needs `rasterio` and `shapely`). `etape3_site.py` writes
+`site/src/lib/world-pool.json` and `etape3_afrique.py` tests the African threshold; both
+need the monthly rainfall file produced by `etape1_collecte.py`.
+
+The pool rule is written in `REGLE-CAISSE.md` (in French) and coded twice, separately:
+`caisse.py` and `caisse.mjs`.
+
+## What it does not prove
+
+- The first years are fragile, because the pool starts from zero. Without a loan, aid is
+  cut at least once in 24% of the tests, depending on the starting year.
+- The contribution (16% of the guaranteed capital on average) is a simulation result, not
+  a price on offer.
+- No usable rain gauge was found between the Maghreb and South Africa to check the
+  satellite data. The result for tropical Africa stays in doubt.
+- Places, split by continent and business sizes are our choices, not a picture of the real
+  economy. No fees and no fraud are counted.
+
+## Data sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Monthly rainfall, 1981 to 2025 | CHIRPS v3.0, Climate Hazards Center, UC Santa Barbara (FAO copy) | see the CHIRPS site |
+| Rainfed crop area | SPAM 2020 v2.0 Release 2, IFPRI, doi 10.7910/DVN/SWPENT (FAO copy) | CC BY 4.0 on the [FAO record](https://data.fao.org/catalog/iso/3757ea29-7c21-419e-a9d0-46e0b268049e). The Harvard Dataverse page was closed on 28 December 2026: its terms are still to be read |
+| Campsites (`tourism=camp_site`) | © OpenStreetMap contributors, read through [QLever](https://qlever.dev/osm-planet) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| Coastlines, countries, towns | Natural Earth | public domain |
+
+The code is under Apache 2.0, like the rest of the repository. The campsite rows of
+`data/*.csv` and of `site/src/lib/world-pool.json` derive from OpenStreetMap and stay
+under ODbL. No campsite name or address is kept: positions are cells of about 25 km.
+
+QLever query (`https://qlever.dev/api/osm-planet`, TSV, saved as `ql.tsv`):
+
+```sparql
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?o ?w WHERE { ?o osmkey:tourism "camp_site" . ?o geo:hasGeometry/geo:asWKT ?w }
+```

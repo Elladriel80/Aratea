@@ -7,6 +7,11 @@ patterns and versions stay aligned.
 
 ## Dynamic features
 
+- **World pool map** — 1,000 simulated businesses replayed on measured rainfall from
+  2004 to 2025. Click a continent or a point to list the businesses in the area.
+  Data: `src/lib/world-pool.json`, read through `src/lib/pool.ts`. Component:
+  `src/components/WorldPool.tsx`. Rules and limits: `/simulation`. Code and data
+  licences: `../predictor/world_pool/README.md`.
 - **Rain chart** — April to July rainfall in the Aube since 1981, same figures as
   `/secheresse` (a test compares them). Source: `src/lib/aube-rain.json`.
 - **Live on-chain state** — reads the `AUG-POC` token (supply, pause state) via

@@ -27,13 +27,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aratea — Le vrai prix du risque climatique",
+  title: "Aratea : s'entraider face au climat, partout dans le monde",
   description:
-    "Combien coûte vraiment une protection contre la sécheresse ? Aratea le calcule à partir de la pluie déjà tombée et publie tout le calcul. Projet de recherche ouvert, sans argent réel.",
+    "Une caisse commune mondiale face à la sécheresse et aux excès de pluie, testée avec 1 000 entreprises simulées et de la vraie pluie. Projet de recherche ouvert, sans argent réel.",
   metadataBase: new URL("https://aratea.vercel.app"),
   openGraph: {
-    title: "Aratea — Le vrai prix du risque climatique",
-    description: "Le prix d'une protection contre la sécheresse, calculé à partir de la pluie mesurée. Projet de recherche ouvert.",
+    title: "Aratea : s'entraider face au climat, partout dans le monde",
+    description: "Une caisse commune mondiale, testée avec 1 000 entreprises simulées et de la vraie pluie. Projet de recherche ouvert.",
     type: "website",
   },
   icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
