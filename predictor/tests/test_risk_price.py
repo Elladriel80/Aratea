@@ -80,3 +80,14 @@ def test_page_prices_add_up_and_match_the_chosen_source():
         assert level["k"] == sum(mm <= level["mm"] for mm in gauges["rain"])
         assert level["empty"] < level["parts"]["total"] < level["full"]
         assert level["other"]["total"] == pytest.approx(chirps["levels"][pct]["parts"]["total"])
+
+
+def test_wheat_link_measures_dry_years():
+    from crop_prices import link
+
+    rows = [{"year": y, "before": 100.0, "after": 150.0 if y < 5 else 100.0} for y in range(40)]
+    rain = {y: 100.0 if y < 5 else 300.0 for y in range(40)}
+    got = link(rows, rain, 150.0)
+    assert (got["k"], got["n"], got["up"]) == (5, 40, 5)
+    assert abs(got["dry"] - 0.5) < 1e-9 and got["others"] == 0
+    assert got["chance"] < 0.01
