@@ -1,11 +1,20 @@
 import type { ReactNode } from "react";
 
+export interface Track {
+  status: string;
+  active: boolean;
+  title: string;
+  points: string[];
+  limit: string | null;
+}
+
 // English dictionary — source of truth for the Dictionary type.
 // Keep keys hierarchical: pages.<route>.<section>.<key>
 export const en = {
   layout: {
     nav: {
-      predictor: "predictor",
+      tracks: "tracks",
+      predictor: "archive",
       token: "token",
       rounds: "rounds",
       governance: "governance",
@@ -14,6 +23,67 @@ export const en = {
     },
     footer:
       "Read-only view. No wallet, no transactions. Data refreshed on each page load.",
+  },
+
+  tracks: {
+    title: "Where Aratea stands",
+    intro:
+      "Aratea publishes the true price of a weather risk and sets it against the loss per hectare, to help decide whether cover is worth it.",
+    limit_label: "Limit:",
+    updated: "Updated 28 December 2026",
+    items: [
+      {
+        status: "in progress",
+        active: true,
+        title: "France: hemp in the Aube",
+        points: [
+          "April to July rainfall measured by CHIRPS, over 45 seasons (1981 to 2025).",
+          "Checked against Météo-France rain gauges and the European E-OBS grid.",
+          "Price broken down item by item, against the loss per hectare.",
+        ],
+        limit:
+          "Known yields are regional averages. Farm-level figures are missing.",
+      },
+      {
+        status: "in testing",
+        active: true,
+        title: "United States: winter wheat in Kansas",
+        points: [
+          "March to June is ruled out: that rainfall tracks losses poorly.",
+          "In the west, the September to April rule is fixed and followed, as a test only.",
+          "Nothing is proposed in the east, and nothing is for sale.",
+        ],
+        limit:
+          "In 2026 the Kansas harvest is 28% below trend, but the rule would have paid only 7 counties out of 31. Rainfall sees neither frost nor wheat disease.",
+      },
+      {
+        status: "second track",
+        active: true,
+        title: "United States: corn in Iowa",
+        points: ["June to August rainfall, for drought only."],
+        limit:
+          "Too much rain also damages the crop. The result is not confirmed over 1936 to 1980.",
+      },
+      {
+        status: "demonstration",
+        active: true,
+        title: "Mediterranean: one season to test settlement",
+        points: [
+          "December 2026 to February 2027, with no real money.",
+          "Settlement planned for April 2027, on CHIRPS rainfall.",
+        ],
+        limit: "The contract is written, not deployed yet.",
+      },
+      {
+        status: "stopped",
+        active: false,
+        title: "Weather forecasting",
+        points: [
+          "Stopped on 8 December 2026: it did no better than past averages.",
+        ],
+        limit: null,
+      },
+    ] as Track[],
   },
 
   common: {

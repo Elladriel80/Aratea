@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 
-import type { Dictionary } from "./en";
+import type { Dictionary, Track } from "./en";
 
 // French dictionary. Must satisfy the Dictionary type derived from en.tsx.
 export const fr: Dictionary = {
   layout: {
     nav: {
-      predictor: "prédicteur",
+      tracks: "chantiers",
+      predictor: "archives",
       token: "token",
       rounds: "rounds",
       governance: "gouvernance",
@@ -15,6 +16,67 @@ export const fr: Dictionary = {
     },
     footer:
       "Vue lecture seule. Pas de wallet, pas de transactions. Données rafraîchies à chaque chargement.",
+  },
+
+  tracks: {
+    title: "Où en est Aratea",
+    intro:
+      "Aratea publie le vrai prix d’un risque météo et le met en face de la perte par hectare, pour aider à décider si une couverture vaut le coup.",
+    limit_label: "Limite :",
+    updated: "Mis à jour le 28 décembre 2026",
+    items: [
+      {
+        status: "en cours",
+        active: true,
+        title: "France : chanvre dans l’Aube",
+        points: [
+          "Pluie d’avril à juillet mesurée par CHIRPS, sur 45 saisons (1981 à 2025).",
+          "Contrôle avec les pluviomètres de Météo-France et la grille européenne E-OBS.",
+          "Prix détaillé poste par poste, en face de la perte par hectare.",
+        ],
+        limit:
+          "Les rendements connus sont des moyennes régionales. Il manque des chiffres par exploitation.",
+      },
+      {
+        status: "en test",
+        active: true,
+        title: "États-Unis : blé d’hiver au Kansas",
+        points: [
+          "Mars à juin est écarté : cette pluie suit mal les pertes.",
+          "Dans l’ouest, la règle « septembre à avril » est fixée et suivie, en test seulement.",
+          "Rien n’est proposé dans l’est, et rien n’est à vendre.",
+        ],
+        limit:
+          "En 2026, la récolte du Kansas est 28 % sous la tendance, mais la règle n’aurait payé que 7 comtés sur 31. La pluie ne voit ni le gel ni les maladies du blé.",
+      },
+      {
+        status: "deuxième piste",
+        active: true,
+        title: "États-Unis : maïs de l’Iowa",
+        points: ["Pluie de juin à août, pour la sécheresse seulement."],
+        limit:
+          "Trop de pluie abîme aussi la récolte. Le résultat ne se confirme pas sur 1936 à 1980.",
+      },
+      {
+        status: "démonstration",
+        active: true,
+        title: "Méditerranée : une saison pour tester le règlement",
+        points: [
+          "De décembre 2026 à février 2027, sans argent réel.",
+          "Règlement prévu en avril 2027, sur la pluie CHIRPS.",
+        ],
+        limit: "Le contrat est écrit, pas encore déployé.",
+      },
+      {
+        status: "arrêté",
+        active: false,
+        title: "Prévision météo",
+        points: [
+          "Arrêtée le 8 décembre 2026 : elle ne faisait pas mieux que les moyennes du passé.",
+        ],
+        limit: null,
+      },
+    ] as Track[],
   },
 
   common: {

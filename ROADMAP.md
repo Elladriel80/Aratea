@@ -1,6 +1,26 @@
 # Roadmap
 
-*Last updated: 2026-06-26*
+*Last updated: 2026-12-28*
+
+## Active tracks
+
+Aratea publishes the true price of a weather risk and sets it against the real
+loss per hectare, to help decide whether cover is worth it. Nothing is for sale
+and no real money is involved.
+
+| Track | State | What it covers | Known limit |
+|---|---|---|---|
+| France: hemp in the Aube | In progress | CHIRPS rainfall, April to July, 45 seasons, checked against Météo-France and E-OBS. Price broken down item by item, against the loss per hectare. | Yields are regional averages. |
+| United States: winter wheat in Kansas | Test only | March to June is ruled out. In the west, the September to April rule is fixed and followed on coming harvests. Nothing in the east. | In 2026 the Kansas harvest is 28% below trend, but the rule would have paid only 7 counties out of 31: rainfall sees neither frost nor wheat disease. |
+| United States: corn in Iowa | Second track | CHIRPS rainfall, June to August, drought only. | Too much rain also damages the crop. Not confirmed over 1936 to 1980. |
+| Mediterranean demonstration season | Running | December 2026 to February 2027. Settlement planned for April 2027. | The settlement contract is written, not deployed. |
+| Weather forecasting and Kalshi | Stopped 2026-12-08 | See [`STATUS.md`](STATUS.md). | |
+
+---
+
+# Historical plan (June 2026)
+
+*Kept for the record. It is no longer the current plan.*
 
 The phased plan for Aratea. This file frames the journey; [`STATUS.md`](STATUS.md)
 records where we actually are at this moment. Every claim here points
