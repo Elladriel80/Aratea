@@ -14,7 +14,9 @@ pour les pièces on-chain que ce dashboard lit.
 
 ## Ce qu'il affiche
 
-- **Page token** (`/`) : nom, symbol, décimales, total supply, état pause, la
+- **Chantiers** (`/`) : l'état réel des pilotes, avec leurs limites. Textes dans
+  `src/lib/i18n/locales/` (`tracks`), à tenir à jour en français et en anglais.
+- **Page token** (`/token`) : nom, symbol, décimales, total supply, état pause, la
   note de politique d'émission (aucun cap on-chain — la qualité est garantie
   off-chain par le rubric de valuation, le vote pondéré au-delà de 0,01 BTC,
   le cooldown nouveaux entrants, le slashing et l'audit annuel), et les liens

@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Aratea dashboard",
-  description: "On-chain state of the Aratea Phase 1 settlement layer",
+  description: "Aratea: active tracks and on-chain state on the test network",
   robots: { index: false, follow: false },
 };
 
@@ -32,7 +32,7 @@ export default async function RootLayout({
               <span className="text-muted">.</span>
               <span className="text-accent">dashboard</span>
             </Link>
-            <nav className="flex items-center gap-6 text-sm font-mono">
+            <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono">
               <a
                 href="https://aratea.vercel.app"
                 target="_blank"
@@ -42,8 +42,8 @@ export default async function RootLayout({
               >
                 ← site
               </a>
-              <Link href="/predictor" className="hover:text-accent">
-                {dict.layout.nav.predictor}
+              <Link href="/" className="hover:text-accent">
+                {dict.layout.nav.tracks}
               </Link>
               <Link href="/token" className="hover:text-accent">
                 {dict.layout.nav.token}
@@ -56,6 +56,9 @@ export default async function RootLayout({
               </Link>
               <Link href="/insurance" className="hover:text-accent">
                 {dict.layout.nav.insurance}
+              </Link>
+              <Link href="/predictor" className="hover:text-accent text-muted">
+                {dict.layout.nav.predictor}
               </Link>
               <a
                 href="https://github.com/Elladriel80/aratea"

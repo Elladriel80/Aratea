@@ -14,7 +14,9 @@ for the on-chain pieces this dashboard reads.
 
 ## What it shows
 
-- **Token page** (`/`): name, symbol, decimals, total supply, pause state, the
+- **Tracks** (`/`): the real state of the pilots, with their limits. Copy lives in
+  `src/lib/i18n/locales/` (`tracks`); keep French and English in step.
+- **Token page** (`/token`): name, symbol, decimals, total supply, pause state, the
   emission policy note (no on-chain cap — quality is gated off-chain by the
   valuation rubric, the token-weighted vote above 0.01 BTC, the new-entrant
   cooldown, slashing, and the annual audit), and links to the contracts on
