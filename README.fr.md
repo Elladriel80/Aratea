@@ -2,11 +2,15 @@
 
 # Aratea
 
-**Marchés prédictifs météo et mutuelle paramétrique décentralisée, open-source.**
+**Recherche ouverte sur le vrai prix du risque météo, mis en face de la perte réelle par hectare.**
 
-Aratea est en phase initiale. Sa première étape est de valider un edge prédictif sur les marchés météo Kalshi avant de construire l'infrastructure DAO pour la mutuelle paramétrique adossée à un pool de mutualisation.
+Aratea calcule au grand jour ce que coûte un risque météo, poste par poste, et le compare à ce que l'agriculteur perd vraiment. Le but est d'aider à décider si une couverture vaut le coup. Aucun argent réel n'est engagé et rien n'est à vendre.
 
-> **Note importante** — Aratea n'est pas une assurance au sens du Code des assurances ni de Solvency II. C'est une **mutuelle discrétionnaire décentralisée** : les membres mutualisent un pool de capital, et l'exécution des indemnisations relève d'une mécanique paramétrique automatique adossée à des oracles, gouvernée par les holders. Cf. white paper, section 4.
+- **Voir le prix d'une sécheresse** → [aratea.vercel.app/secheresse](https://aratea.vercel.app/secheresse)
+- **Refaire le calcul** → [`predictor/scripts/risk_price.py`](predictor/scripts/risk_price.py)
+- **Chantiers en cours et leurs limites** → [`ROADMAP.md`](ROADMAP.md) (en anglais)
+
+> **Note importante** — Aratea n'est pas une assurance au sens du Code des assurances ni de Solvency II. Le but à long terme, pas encore lancé, est une **mutuelle discrétionnaire décentralisée** : les membres mutualisent un pool de capital, et l'exécution des indemnisations relève d'une mécanique paramétrique automatique adossée à des oracles, gouvernée par les holders. Cf. white paper, section 4.
 >
 > ---
 
@@ -23,14 +27,14 @@ Ce monorepo s'organise en quatre dossiers de premier niveau :
 
 ```
 aratea/
-├── predictor/      ← code de prédiction (Phase 1 : POC Kalshi)
-├── contracts/      ← smart contracts (Phase 2+ : token, gouvernance, mutuelle)
+├── predictor/      ← pluie et prix du risque (et le code de prévision archivé)
+├── contracts/      ← smart contracts, réseau de test seulement
 ├── rounds/         ← mécanique d'émission de tokens (live : mint AUG-POC valeur travail)
 └── docs/           ← documents transverses (modèle token, architecture)
 ```
 
 ### `predictor/`
-Le moteur de prédiction. Actuellement le POC Kalshi : méta-ensemble IA combinant ECMWF, GraphCast, GFS, JMA ; règles de résolution NWS ; analyse microstructure ; infrastructure backtest.
+Données de pluie, indice de sécheresse et prix du risque. Le prix part de la pluie passée (CHIRPS v3.0), pas d'une prévision : la fréquence de la sécheresse, puis la marge d'erreur, les frais et la réserve. Le dossier garde son nom car il contient aussi le code de prévision météo, arrêté le 8 décembre 2026 et conservé en archive.
 
 ### `contracts/`
 Smart contracts Solidity. **Phase 1 en cours** (mai 2026) : couche de règlement on-chain pour la mécanique de mint valeur-travail — `AugPocToken` (ERC-20 + AccessControl + Pausable) et `RoundRegistry` (cycle de vie propose / challenge / execute / cancel). Aucun cap d'émission n'est appliqué on-chain ; la qualité est garantie off-chain par le rubric de valuation, le vote pondéré au-delà de 0,01 BTC, le cooldown nouveaux entrants, le slashing et l'audit annuel (white paper §7.7). Foundry, Solidity 0.8.24, OpenZeppelin v5, cible Arbitrum Sepolia testnet. Voir [`contracts/README.fr.md`](contracts/README.fr.md) pour le statut et les jalons.
@@ -41,11 +45,14 @@ La mécanique vivante d'émission des tokens AUG-POC à toute personne apportant
 ### `docs/`
 Documentation transverse : modèle économique du token, spec du moteur de valuation, architecture projet.
 
-## Phases
+## Où en est le projet
 
-1. **POC Kalshi** *(en cours)* — valider l'edge prédictif. Critère go/no-go : ensemble IA bat le best single model et bat la climato sur N>50 events.
-2. **DAO Aratea** — pool de mutualisation tokenisé façon Nexus Mutual, émission des contrats paramétriques via AMM/orderbook, pricing via le moteur prédictif.
-3. **DePIN data layer** — stations météo physiques rémunérées en token (partenariat WeatherXM ou réseau propre).
+1. **Chanvre dans l'Aube** *(en cours)* : pluie d'avril à juillet, contrôlée avec des pluviomètres, et prix mis en face de la perte par hectare.
+2. **Blé d'hiver au Kansas, puis maïs de l'Iowa** *(en test seulement)* : la pluie suit-elle vraiment les pertes ? Rien n'est à vendre.
+3. **Saison de démonstration en Méditerranée** *(en cours)* : de décembre 2026 à février 2027, sans argent réel. Règlement prévu en avril 2027. Le contrat est écrit, pas déployé.
+4. **Mutuelle climatique** *(plus tard, pas lancée)* : des membres qui mettent leur capital en commun et votent les règles.
+
+La prévision météo, dont les essais face aux prix de Kalshi, est arrêtée : elle ne faisait pas mieux que les moyennes du passé ni que le marché. Détails dans [`STATUS.md`](STATUS.md).
 
 ## Modèle de token en une phrase
 
