@@ -236,6 +236,7 @@ def add_local(result: dict, months: dict, gauges: dict) -> None:
         "corr": zone_correlation(measured, LOCAL_SEASON, zones=zones).tolist(),
         "cell": build_cell(*measured[LOCAL_ZONE, LOCAL_SEASON]),
     }
+    result["gauges"]["backtest"] = backtest(measured, zones, (LOCAL_SEASON,), (LOCAL_ZONE,))
     result["backtest_local"] = backtest(series, zones, (LOCAL_SEASON,), (LOCAL_ZONE,))
 
 
