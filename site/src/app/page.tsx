@@ -70,8 +70,12 @@ export default async function Home() {
             <p className="lede">{dict.hero.lede}</p>
           </Reveal>
           <Reveal delay={180} className="cta-row">
-            <a className="btn btn-primary" href={LINKS.github} target="_blank" rel="noopener noreferrer">
-              {dict.hero.ctaCode} <span className="arr">→</span>
+            {/* Page statique hors du routeur Next : un lien simple, pas <Link>. */}
+            <a className="btn btn-primary" href="/secheresse">
+              {dict.hero.ctaDrought} <span className="arr">→</span>
+            </a>
+            <a className="btn btn-ghost" href={LINKS.github} target="_blank" rel="noopener noreferrer">
+              {dict.hero.ctaCode}
             </a>
             <a className="btn btn-ghost" href={LINKS.dashboard} target="_blank" rel="noopener noreferrer">
               {dict.hero.ctaDashboard}

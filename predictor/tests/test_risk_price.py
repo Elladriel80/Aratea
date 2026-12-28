@@ -91,3 +91,10 @@ def test_wheat_link_measures_dry_years():
     assert (got["k"], got["n"], got["up"]) == (5, 40, 5)
     assert abs(got["dry"] - 0.5) < 1e-9 and got["others"] == 0
     assert got["chance"] < 0.01
+
+
+def test_site_page_is_up_to_date():
+    from build_risk_page import render
+
+    page = ROOT.parent / "site" / "public" / "secheresse.html"
+    assert page.read_text(encoding="utf-8") == render()

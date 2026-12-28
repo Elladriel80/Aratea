@@ -1,6 +1,16 @@
 import { describe, it, expect } from "vitest";
 
+import { existsSync } from "node:fs";
+
 import nextConfig from "./next.config.js";
+
+describe("page sécheresse", () => {
+  it("sert le fichier construit sur /secheresse", async () => {
+    const rules = await nextConfig.rewrites();
+    expect(rules).toContainEqual({ source: "/secheresse", destination: "/secheresse.html" });
+    expect(existsSync(new URL("./public/secheresse.html", import.meta.url))).toBe(true);
+  });
+});
 
 /** Revue 2026-06-10 C4 — en-têtes de sécurité sur toutes les routes (site). */
 describe("security headers", () => {

@@ -4,7 +4,7 @@ Tous les prix sont calculés ici, pour 1 € à recevoir ; la page ne fait que
 multiplier. Le prix affiché pour l'Aube vient des pluviomètres de Météo-France ;
 ``--source chirps`` le remplace par CHIRPS.
 
-Depuis ``predictor/`` : ``python scripts/build_risk_page.py sortie.html``
+Depuis ``predictor/`` : ``python scripts/build_risk_page.py ../site/public/secheresse.html``
 """
 from __future__ import annotations
 
@@ -75,17 +75,21 @@ def rounded(value):
     return round(value, 5) if isinstance(value, float) else value
 
 
+def render(source: str = "gauges") -> str:
+    result = json.loads((OUT_DIR / "RISK_PRICE.json").read_text(encoding="utf-8"))
+    html = TEMPLATE.read_text(encoding="utf-8")
+    if html.count(MARKER) != 1:
+        raise ValueError(f"{TEMPLATE} : marqueur {MARKER} attendu une fois")
+    data = json.dumps(rounded(page_data(result, source)), separators=(",", ":"))
+    return html.replace(MARKER, data)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--source", choices=("gauges", "chirps"), default="gauges")
     args = parser.parse_args()
-    result = json.loads((OUT_DIR / "RISK_PRICE.json").read_text(encoding="utf-8"))
-    html = TEMPLATE.read_text(encoding="utf-8")
-    if html.count(MARKER) != 1:
-        raise ValueError(f"{TEMPLATE} : marqueur {MARKER} attendu une fois")
-    data = json.dumps(rounded(page_data(result, args.source)), separators=(",", ":"))
-    args.output.write_text(html.replace(MARKER, data), encoding="utf-8")
+    args.output.write_text(render(args.source), encoding="utf-8")
     print(f"écrit : {args.output}")
 
 

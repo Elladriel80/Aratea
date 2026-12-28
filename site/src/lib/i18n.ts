@@ -4,12 +4,13 @@ export type Locale = "en" | "fr";
 export const LOCALE_COOKIE = "aratea-locale";
 
 export const fr = {
-  nav: { mission: "la mission", status: "état", approach: "approche", contribute: "contribuer", connect: "Connecter" },
+  nav: { drought: "prix d'une sécheresse", mission: "la mission", status: "état", approach: "approche", contribute: "contribuer", connect: "Connecter" },
   hero: {
     eyebrow: "Recherche ouverte · construit en public",
     titleA: "Prédire le climat,",
     titleB: "mutualiser le risque.",
     lede: "Aratea construit une infrastructure on-chain : un predictor météo open-source, une couche de règlement par contrats, et à terme une mutuelle paramétrique décentralisée. Recherche en cours, en public.",
+    ctaDrought: "Calculer le prix d'une sécheresse",
     ctaCode: "Explorer le code",
     ctaDashboard: "Voir le dashboard",
     chartTitle: "// predictor — score Brier (plus bas = mieux)",
@@ -193,12 +194,13 @@ export const fr = {
 export type Dictionary = typeof fr;
 
 export const en: Dictionary = {
-  nav: { mission: "the mission", status: "status", approach: "approach", contribute: "contribute", connect: "Connect" },
+  nav: { drought: "drought price", mission: "the mission", status: "status", approach: "approach", contribute: "contribute", connect: "Connect" },
   hero: {
     eyebrow: "Open research · built in public",
     titleA: "Predict the weather,",
     titleB: "pool the risk.",
     lede: "Aratea is building on-chain infrastructure: an open-source weather predictor, a contract-based settlement layer, and eventually a decentralized parametric mutual. Research in progress, in the open.",
+    ctaDrought: "Price a drought (in French)",
     ctaCode: "Explore the code",
     ctaDashboard: "Open the dashboard",
     chartTitle: "// predictor — Brier score (lower = better)",
