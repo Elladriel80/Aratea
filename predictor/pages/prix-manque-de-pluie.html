@@ -29,7 +29,7 @@ nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline;
 .steps li{margin:0;border-top:2px solid var(--ink);padding-top:16px;display:grid;grid-template-rows:auto auto 92px auto;gap:12px;align-content:start}
 .big{font-size:clamp(44px,5vw,76px);font-weight:600;letter-spacing:-.06em;line-height:.95;white-space:nowrap}.big small{font-size:.38em;letter-spacing:-.02em;font-weight:500}
 .steps p{color:var(--soft);font-size:16px}.pic{align-self:center;width:100%}
-.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--quiet)}.dots i.on{background:var(--dry)}
+.steps li{container-type:inline-size}.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;max-width:283px}@container(min-width:420px){.dots{grid-template-columns:repeat(23,1fr);max-width:900px}}.dots i{aspect-ratio:1;border-radius:50%;background:var(--quiet)}.dots i.on{background:var(--dry)}
 .gauge{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:64px}.gauge i{border:1.5px solid var(--ink);border-top:0;border-radius:0 0 3px 3px;background:linear-gradient(0deg,var(--wet) 60%,transparent 0)}
 .stack{display:flex;height:40px;gap:2px}.stack i{background:var(--c)}.lab{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:8px;line-height:1.3}
 .back{display:grid;gap:6px;font-size:14px}.back i{display:block;height:22px;margin-top:2px}
