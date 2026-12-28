@@ -7,10 +7,8 @@ patterns and versions stay aligned.
 
 ## Dynamic features
 
-- **Live predictor data** — fetches the dashboard's canonical
-  `predictor_manifest.json` (ISR, hourly revalidate) and renders resolved /
-  open paper bets + paper P&L. Update the predictor → the landing follows, no
-  edits here. Source: `src/lib/manifest.ts`.
+- **Rain chart** — April to July rainfall in the Aube since 1981, same figures as
+  `/secheresse` (a test compares them). Source: `src/lib/aube-rain.json`.
 - **Live on-chain state** — reads the `AUG-POC` token (supply, pause state) via
   viem + a public Arbitrum Sepolia RPC. Shows a "testnet pending" state while
   contract addresses are zero. Source: `src/lib/chain.ts`, `src/lib/contracts.ts`.
@@ -54,7 +52,6 @@ Discord webhook is server-only.
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_MANIFEST_URL` | Predictor manifest source (defaults to the live dashboard). |
 | `NEXT_PUBLIC_RPC_URL` / `NEXT_PUBLIC_CHAIN_ID` | On-chain reads (Arbitrum Sepolia = 421614). |
 | `NEXT_PUBLIC_TOKEN_ADDRESS` / `NEXT_PUBLIC_REGISTRY_ADDRESS` | Contract addresses (zero until testnet deploy). |
 | `NEXT_PUBLIC_EXPLORER_URL` | Block explorer base. |
@@ -171,7 +168,7 @@ src/
     contribuer/    contributor-account page + actions.ts (requestNonce, submitRegistration)
     api/contributor/github/{login,callback}/  OAuth route handlers
   components/      Nav, WalletButton, LocaleToggle, Reveal, ContributeForm, ContributorAccount
-  lib/             i18n, chain, contracts, manifest, links, format
+  lib/             i18n, chain, contracts, rain data, links, format
     server/        SERVER-ONLY: config, crypto, seal, session, oauth, verify, registry, ratelimit (+ *.test.ts)
 middleware.ts      locale cookie
 ```

@@ -5,8 +5,8 @@ import Reveal from "@/components/Reveal";
 import { getDictAndLocale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Roadmap — Aratea",
-  description: "La trajectoire d'Aratea, enchaînée par jalons techniques : predictor, contrats, DAO, mutuelle paramétrique, couche data DePIN.",
+  title: "Feuille de route — Aratea",
+  description: "La trajectoire d'Aratea, chantier par chantier : le chanvre dans l'Aube, le blé du Kansas, une saison de démonstration en Méditerranée.",
 };
 
 export default async function RoadmapPage() {
@@ -34,13 +34,12 @@ export default async function RoadmapPage() {
         <section className="sec" style={{ paddingTop: 0 }}>
           <div className="rm-list">
             {t.phases.map((p, i) => {
-              const current = ["en cours", "current", "preuve ouverte", "proof open", "avancée", "advanced"].includes(p.tag);
               return (
                 <Reveal key={i}>
                   <div className="rm-phase">
                     <div className="rm-when">
                       <span>{p.when}</span>
-                      <span className={current ? "tag wip" : "tag build"}>{p.tag}</span>
+                      <span className={p.current ? "tag wip" : "tag build"}>{p.tag}</span>
                     </div>
                     <div className="rm-body">
                       <h3>{p.h}</h3>
