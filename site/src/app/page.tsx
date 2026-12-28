@@ -4,11 +4,15 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import { getDictAndLocale } from "@/lib/i18n";
-import { fetchManifest } from "@/lib/manifest";
 import { publicClient } from "@/lib/chain";
 import { tokenAddress, augPocTokenAbi, isDeployed } from "@/lib/contracts";
 import { LINKS } from "@/lib/links";
-import { formatInt, formatUsd, formatDate } from "@/lib/format";
+import { formatInt } from "@/lib/format";
+import aube from "@/lib/aube-rain.json";
+
+// Exemple de /secheresse, par hectare : 1,4 t perdue à 180 €, et le prix pour couvrir cette perte.
+const LOSS = 252;
+const COST = 84;
 
 type OnChain = { supply: bigint; decimals: number; paused: boolean };
 
@@ -28,15 +32,16 @@ async function readOnChain(): Promise<OnChain | null> {
 
 export default async function Home() {
   const { dict, locale } = await getDictAndLocale();
-  const [manifest, onchain] = await Promise.all([fetchManifest(), readOnChain()]);
-  const pbs = manifest?.paper_bets_summary;
-  const resolved = pbs?.n_resolved ?? 115;
+  const onchain = await readOnChain();
+  const wettest = Math.max(...aube.rainMm);
+  const euro = (n: number) => (locale === "fr" ? `${n} €` : `€${n}`);
+  const dryYears = aube.rainMm.filter((mm) => mm < aube.dryBelowMm).length;
 
   const linkItems = [
     { lk: "community", v: dict.links.community, href: LINKS.discord, ext: true },
     { lk: "code", v: dict.links.code, href: LINKS.github, ext: true },
     { lk: "state", v: dict.links.state, href: LINKS.dashboard, ext: true },
-    { lk: "trajectory", v: dict.links.trajectory, href: LINKS.roadmap[locale], ext: true },
+    { lk: "trajectory", v: dict.links.trajectory, href: "/roadmap", ext: false },
     { lk: "whitepaper", v: dict.links.whitepaper, href: LINKS.notion[locale], ext: true },
   ];
 
@@ -86,35 +91,47 @@ export default async function Home() {
             <div className="hc-head">
               <span className="hc-title">{dict.hero.chartTitle}</span>
               <span className="hc-legend">
-                <span><i style={{ background: "#5eead4" }} />{dict.hero.chartModel}</span>
-                <span><i style={{ background: "#56b6f7" }} />{dict.hero.chartMarket}</span>
+                <span><i className="dry" />{dict.hero.chartDry}</span>
+                <span><i />{dict.hero.chartOther}</span>
               </span>
             </div>
-            <svg viewBox="0 0 1000 240" preserveAspectRatio="none" width="100%" height="160" role="img" aria-label="Brier score trajectory">
-              <line x1="0" y1="60" x2="1000" y2="60" stroke="rgba(255,255,255,0.05)" />
-              <line x1="0" y1="120" x2="1000" y2="120" stroke="rgba(255,255,255,0.05)" />
-              <line x1="0" y1="180" x2="1000" y2="180" stroke="rgba(255,255,255,0.05)" />
-              <path
-                className="draw"
-                d="M0,70 C150,60 250,150 400,120 C550,95 650,140 800,110 C880,95 950,120 1000,108"
-                fill="none"
-                stroke="#56b6f7"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                style={{ transitionDelay: "0.2s" }}
-              />
-              <path
-                className="draw"
-                d="M0,150 C150,120 250,170 400,135 C550,108 650,150 800,118 C880,104 950,124 1000,112"
-                fill="none"
-                stroke="#5eead4"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
+            <div className="rain" role="img" aria-label={`${dict.hero.chartTitle}. ${dict.hero.chartNote}`}>
+              {aube.rainMm.map((mm, i) => (
+                <span
+                  key={i}
+                  className={mm < aube.dryBelowMm ? "dry" : undefined}
+                  style={{ height: `${(mm / wettest) * 100}%` }}
+                  title={`${aube.firstYear + i} : ${Math.round(mm)} mm`}
+                />
+              ))}
+            </div>
+            <div className="rain-axis" aria-hidden="true">
+              <span>{aube.firstYear}</span>
+              <span>{aube.firstYear + aube.rainMm.length - 1}</span>
+            </div>
             <p className="hc-note">{dict.hero.chartNote}</p>
           </Reveal>
         </header>
+
+        {/* APPROACH */}
+        <section id="approach" className="sec">
+          <Reveal>
+            <div className="sec-label">{dict.approach.label}</div>
+            <h2 className="sec-title">{dict.approach.title}</h2>
+            <p className="sec-intro">{dict.approach.intro}</p>
+            <div className="pillars">
+              <div className="pillar"><div className="step">01</div><h3>{dict.approach.p1H}</h3><p>{dict.approach.p1P}</p></div>
+              <div className="pillar"><div className="step">02</div><h3>{dict.approach.p2H}<span className="badge">{dict.approach.demo}</span></h3><p>{dict.approach.p2P}</p></div>
+              <div className="pillar"><div className="step">03</div><h3>{dict.approach.p3H}<span className="badge">{dict.approach.soon}</span></h3><p>{dict.approach.p3P}</p></div>
+            </div>
+            <div className="stats">
+              <div className="stat"><div className="num">{aube.rainMm.length}</div><div className="lbl">{dict.stats.years}</div></div>
+              <div className="stat"><div className="num">{dryYears}</div><div className="lbl">{dict.stats.dry}</div></div>
+              <div className="stat"><div className="num">{euro(LOSS)}</div><div className="lbl">{dict.stats.loss}</div></div>
+              <div className="stat"><div className="num">{euro(COST)}</div><div className="lbl">{dict.stats.cost}</div></div>
+            </div>
+          </Reveal>
+        </section>
 
         {/* MISSION */}
         <section id="mission" className="sec">
@@ -171,17 +188,15 @@ export default async function Home() {
           </Reveal>
         </section>
 
-        {/* PROJECT + STATS */}
-        <section id="project" className="sec">
+        {/* STATUS */}
+        <section id="status" className="sec">
           <Reveal>
-            <div className="sec-label">{dict.project.label}</div>
-            <h2 className="sec-title">{dict.project.title}</h2>
-            <p className="sec-intro">{dict.project.intro}</p>
-            <div className="stats">
-              <div className="stat"><div className="num">{formatInt(resolved, locale)}</div><div className="lbl">{dict.stats.resolved}</div></div>
-              <div className="stat"><div className="num">0 $</div><div className="lbl">{dict.stats.atRisk}</div></div>
-              <div className="stat"><div className="num">3</div><div className="lbl">{dict.stats.models}</div></div>
-              <div className="stat"><div className="num">100%</div><div className="lbl">{dict.stats.openSource}</div></div>
+            <div className="sec-label">{dict.status.label}</div>
+            <h2 className="sec-title">{dict.status.title}</h2>
+            <div className="grid grid-3">
+              <div className="card"><span className="tag live">{dict.status.priceTag}</span><h3>{dict.status.priceH}</h3><p>{dict.status.priceP}</p></div>
+              <div className="card"><span className="tag wip">{dict.status.usTag}</span><h3>{dict.status.usH}</h3><p>{dict.status.usP}</p></div>
+              <div className="card"><span className="tag build">{dict.status.demoTag}</span><h3>{dict.status.demoH}</h3><p>{dict.status.demoP}</p></div>
             </div>
           </Reveal>
         </section>
@@ -194,29 +209,25 @@ export default async function Home() {
             <div className="live-grid">
               <div className="live-card">
                 <div className="lc-head">
-                  <span className="lc-title">{dict.live.predictorCard}</span>
-                  <span className="tag wip">{dict.live.phase}</span>
+                  <span className="lc-title">{dict.live.seasonCard}</span>
+                  <span className="tag wip">{dict.live.seasonTag}</span>
                 </div>
-                {pbs ? (
-                  <>
-                    <div className="kv"><span className="k">{dict.live.resolved}</span><span className="v">{formatInt(pbs.n_resolved, locale)}</span></div>
-                    <div className="kv"><span className="k">{dict.live.open}</span><span className="v">{formatInt(pbs.n_open, locale)}</span></div>
-                    <div className="kv"><span className="k">{dict.live.pnl}</span><span className="v small">{formatUsd(pbs.pnl_usd_cumulative, locale)}</span></div>
-                  </>
-                ) : (
-                  <p className="live-empty">{dict.live.unavailable}</p>
-                )}
+                <div className="kv"><span className="k">{dict.live.zone}</span><span className="v small">{dict.live.zoneV}</span></div>
+                <div className="kv"><span className="k">{dict.live.period}</span><span className="v small">{dict.live.periodV}</span></div>
+                <div className="kv"><span className="k">{dict.live.subs}</span><span className="v small">{dict.live.subsV}</span></div>
+                <div className="kv"><span className="k">{dict.live.settle}</span><span className="v small">{dict.live.settleV}</span></div>
               </div>
 
               <div className="live-card">
                 <div className="lc-head">
                   <span className="lc-title">{dict.live.onchainCard}</span>
-                  <span className={onchain ? "tag live" : "tag build"}>{onchain ? "AUG-POC" : "testnet"}</span>
+                  <span className={onchain ? "tag live" : "tag build"}>testnet</span>
                 </div>
                 {onchain ? (
                   <>
                     <div className="kv"><span className="k">{dict.live.supply}</span><span className="v">{formatInt(Number(formatUnits(onchain.supply, onchain.decimals)), locale)}</span></div>
                     <div className="kv"><span className="k">{dict.live.state}</span><span className="v small">{onchain.paused ? dict.live.paused : dict.live.active}</span></div>
+                    <div className="kv"><span className="k">{dict.live.network}</span><span className="v small">{dict.live.networkV}</span></div>
                   </>
                 ) : (
                   <p className="live-empty">{dict.live.notDeployed}</p>
@@ -224,37 +235,9 @@ export default async function Home() {
               </div>
             </div>
             <p className="live-foot">
-              {dict.live.source}:{" "}
+              {dict.live.source}{" "}
               <a href={LINKS.dashboard} target="_blank" rel="noopener noreferrer">dashboard</a>
-              {manifest?.generated_at ? ` · ${dict.live.updated} ${formatDate(manifest.generated_at, locale)}` : ""}
             </p>
-          </Reveal>
-        </section>
-
-        {/* STATUS */}
-        <section id="status" className="sec">
-          <Reveal>
-            <div className="sec-label">{dict.status.label}</div>
-            <h2 className="sec-title">{dict.status.title}</h2>
-            <div className="grid grid-3">
-              <div className="card"><span className="tag wip">{dict.status.predictorTag}</span><h3>{dict.status.predictorH}</h3><p>{dict.status.predictorP}</p></div>
-              <div className="card"><span className="tag build">{dict.status.contractsTag}</span><h3>{dict.status.contractsH}</h3><p>{dict.status.contractsP}</p></div>
-              <div className="card"><span className="tag live">{dict.status.dashboardTag}</span><h3>{dict.status.dashboardH}</h3><p>{dict.status.dashboardP}</p></div>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* APPROACH */}
-        <section id="approach" className="sec">
-          <Reveal>
-            <div className="sec-label">{dict.approach.label}</div>
-            <h2 className="sec-title">{dict.approach.title}</h2>
-            <p className="sec-intro">{dict.approach.intro}</p>
-            <div className="pillars">
-              <div className="pillar"><div className="step">01</div><h3>{dict.approach.p1H}</h3><p>{dict.approach.p1P}</p></div>
-              <div className="pillar"><div className="step">02</div><h3>{dict.approach.p2H}</h3><p>{dict.approach.p2P}</p></div>
-              <div className="pillar"><div className="step">03</div><h3>{dict.approach.p3H}<span className="badge">{dict.approach.soon}</span></h3><p>{dict.approach.p3P}</p></div>
-            </div>
           </Reveal>
         </section>
 
@@ -264,10 +247,9 @@ export default async function Home() {
             <div className="sec-label">{dict.roadmap.label}</div>
             <h2 className="sec-title">{dict.roadmap.title}</h2>
             <div className="timeline">
-              <div className="phase is-current"><div className="when">Phase 1</div><div className="what"><h4>{dict.roadmap.p1H}<span className="pill">{dict.roadmap.current}</span></h4><p>{dict.roadmap.p1P}</p></div></div>
-              <div className="phase is-current"><div className="when">Phase 2</div><div className="what"><h4>{dict.roadmap.p2H}<span className="pill">{dict.roadmap.parallel}</span></h4><p>{dict.roadmap.p2P}</p></div></div>
-              <div className="phase"><div className="when">Phase 3</div><div className="what"><h4>{dict.roadmap.p3H}</h4><p>{dict.roadmap.p3P}</p></div></div>
-              <div className="phase"><div className="when">Phase 4</div><div className="what"><h4>{dict.roadmap.p4H}</h4><p>{dict.roadmap.p4P}</p></div></div>
+              {dict.roadmapPage.phases.filter((p) => p.current).map((p) => (
+                <div key={p.when} className="phase is-current"><div className="when">{p.when}</div><div className="what"><h4>{p.h}<span className="pill">{p.tag}</span></h4><p>{p.items[0]}</p></div></div>
+              ))}
             </div>
             <Link className="btn btn-ghost" href="/roadmap" style={{ marginTop: 26 }}>
               {dict.roadmap.cta} <span className="arr">→</span>
@@ -313,7 +295,7 @@ export default async function Home() {
             </div>
             <div className="links">
               {linkItems.map((l) => (
-                <a key={l.lk} className="link-card" href={l.href} target="_blank" rel="noopener noreferrer">
+                <a key={l.lk} className="link-card" href={l.href} {...(l.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   <span className="lk">{`// ${l.lk}`}</span>
                   <span className="lv">{l.v}</span>
                 </a>
@@ -328,7 +310,7 @@ export default async function Home() {
             <div className="foot-meta">
               <div>© 2026 Aratea</div>
               <div>{dict.footer.meta}</div>
-              <div>{dict.footer.updated} 2026-09-12</div>
+              <div>{dict.footer.updated} 2026-12-28</div>
             </div>
           </div>
         </footer>

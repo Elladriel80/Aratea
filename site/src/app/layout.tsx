@@ -27,13 +27,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aratea — Marchés prédictifs météo & mutuelle paramétrique décentralisée",
+  title: "Aratea — Le vrai prix du risque climatique",
   description:
-    "Projet de recherche open-source : un predictor météo, une couche de règlement on-chain, et à terme une mutuelle paramétrique décentralisée. Construit en public.",
+    "Combien coûte vraiment une protection contre la sécheresse ? Aratea le calcule à partir de la pluie déjà tombée et publie tout le calcul. Projet de recherche ouvert, sans argent réel.",
   metadataBase: new URL("https://aratea.vercel.app"),
   openGraph: {
-    title: "Aratea — DAO météo + mutuelle paramétrique décentralisée",
-    description: "Predictor météo, règlement on-chain, mutuelle paramétrique. Recherche en cours, en public.",
+    title: "Aratea — Le vrai prix du risque climatique",
+    description: "Le prix d'une protection contre la sécheresse, calculé à partir de la pluie mesurée. Projet de recherche ouvert.",
     type: "website",
   },
   icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
