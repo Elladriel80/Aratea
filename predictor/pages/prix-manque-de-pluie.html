@@ -1,119 +1,92 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Prix du manque de pluie</title>
-<meta name="claude:search" content="Une aide à la décision pour le chanvre dans l’Aube : faut-il s’assurer contre la sécheresse ? On entre ses hectares, la récolte perdue, son prix et ce qu’on peut encaisser ; la page dit s’il faut se couvrir, pour quelle somme et à quel prix estimé. Un champ dessiné montre la pluie de chaque année depuis 1981 et, sous terre, les pertes avec et sans assurance. Un graphique montre ce que la même récolte perdue aurait coûté aux prix de chaque année.">
+<meta name="claude:search" content="Une aide à la décision pour le chanvre dans l’Aube : faut-il s’assurer contre la sécheresse ? Sur un seul écran, on règle ses hectares, la récolte perdue, son prix et ce qu’on peut encaisser. La page répond oui ou non, avec la somme à assurer et le prix estimé. Un graphique compare les pertes avec et sans assurance depuis 1981, ou aux prix de chaque année.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#9fdcff,#0d2a3f);--sun:light-dark(#ffd84a,#f3e7b8);--hill:light-dark(#b5e08a,#12403a);--ink:light-dark(#0c2b1e,#eef7e6);--soft:light-dark(#33564a,#a9c6b6);--card:light-dark(#fff,#123a35);--leaf:light-dark(#0b6b3a,#4fbf76);--dry:light-dark(#d9480f,#ff9a4d);--soil:light-dark(#4a2412,#2a160d);--onsoil:#ffe9cf;--page:light-dark(#fff,#0c211e);--field:light-dark(#0b4a2d,#08302a);--line:light-dark(#0c2b1e30,#eef7e633)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f0e);--ink:light-dark(#111412,#f0f4f1);--soft:light-dark(#5a625d,#a3ada7);--line:light-dark(#e3e7e4,#2a302c);--field:light-dark(#c3f2d3,#12291d);--fsoft:light-dark(#355343,#a5c8b4);--fline:light-dark(#11141226,#ffffff26);--dry:light-dark(#f04e16,#ff7a45);--bad:light-dark(#c93a08,#ff8a5a);--quiet:light-dark(#cfd6d1,#3a423d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--soil);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num,.pick b,summary{font-family:Gabarito,Figtree,system-ui,sans-serif}
-h1{font-size:clamp(33px,4.4vw,52px);font-weight:800;line-height:1.04;margin:0 0 12px;text-wrap:balance}
-h2{font-size:clamp(27px,3vw,36px);font-weight:800;line-height:1.08;margin:0 0 18px;text-wrap:balance}
-p{margin:0 0 12px;max-width:66ch}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,3vw)}
-.sky{background:var(--sky);padding-top:clamp(24px,3.4vw,44px)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);grid-template-areas:"say ans" "ask ans";align-items:start;grid-template-rows:auto 1fr}
-.say{grid-area:say}.say p{font-size:19px;line-height:1.4}
-.ask{grid-area:ask;margin-top:8px}
-.ans{grid-area:ans;background:var(--card);border-radius:22px;padding:clamp(20px,2.6vw,34px)}
-fieldset{border:0;margin:0 0 16px;padding:0}
-legend,.lab{font-weight:700;padding:0;margin:0 0 7px;display:block}
-.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pick label{position:relative}
-.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.pick span{display:block;background:var(--card);border-radius:12px;padding:9px 8px;text-align:center;line-height:1.25;font-size:15px;min-height:62px}
-.pick em{font-style:normal}table td{white-space:nowrap}table td:first-child{white-space:normal}.pick b{display:block;font-size:18px}
-.pick input:checked+span{background:var(--ink);color:var(--sky)}
-input:focus-visible,.pick input:focus-visible+span,button:focus-visible,summary:focus-visible{outline:3px solid var(--dry);outline-offset:2px}
-.step{display:flex;gap:8px;align-items:center}
-.step button{width:52px;height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:700 26px/1 Figtree,sans-serif;cursor:pointer}
-.step input{width:150px;height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);text-align:center;font:700 23px Gabarito,sans-serif;appearance:textfield}
-.step input::-webkit-inner-spin-button{appearance:none}
-.deal{display:grid;gap:16px;margin-bottom:18px}
-.deal div{line-height:1.25}
-.num{display:block;font-weight:800;font-size:clamp(44px,5vw,64px);line-height:.98;letter-spacing:-.02em;white-space:nowrap}
-.num small{font-size:.42em;letter-spacing:0}.deal p{margin:8px 0 0}.pay{padding-bottom:16px;border-bottom:2px solid var(--line)}
-.when{font-size:19px;line-height:1.35;font-weight:700}.when b{color:var(--dry)}
-.small{font-size:15px;color:var(--soft);margin:0}
-.land{position:relative;margin-top:22px}
-#field{display:block;width:100%;height:290px;touch-action:pan-y}
-#field text{font:700 14px Figtree,sans-serif}
-.soil{background:var(--soil);color:var(--onsoil);padding-block:14px 22px}
-.soil p{margin:0;max-width:none}
-#tip{font-weight:700}
-.page{background:var(--page);padding-block:clamp(36px,5vw,64px)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,6vw,80px)}
-ol{list-style:none;margin:0;padding:0}
-ol li{padding:14px 0;border-top:2px solid var(--line)}ol li:first-child{border:0;padding-top:0}
-ol b{display:block;font-size:19px}
-.bar{margin-bottom:16px}.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:700}
-.bar i{display:block;height:30px;border-radius:6px;background:var(--ink);margin-top:5px;min-width:3px}.bar.in i{background:var(--leaf)}
-.more{background:var(--field);color:#f1f8ea;padding-block:clamp(36px,5vw,64px);--soft:#b9d6c3;--line:#ffffff33;--ink:#f1f8ea;--leaf:#7fdc9b}
-details{border-top:1px solid var(--line);max-width:860px}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font-size:20px;font-weight:700;padding:14px 0;min-height:48px;cursor:pointer}
-details>div{padding:0 0 18px}
-.more .bar{margin-bottom:12px}.more .bar i{height:12px}
-table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:9px 6px;border-top:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}thead th{border:0}
-ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:66ch}ol li{margin:0}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "ans" "ask";gap:16px}.say p{font-size:18px;margin:0}.ask{margin:4px 0 0}.two{grid-template-columns:minmax(0,1fr)}#field{height:210px}.deal{gap:12px}.pay{padding-bottom:12px}.pick span{font-size:14px;padding:9px 4px}table{font-size:14px}th,td{padding:8px 3px}}
-.ans .num{font-size:clamp(40px,4.6vw,60px);white-space:normal;margin-bottom:12px}.lead{font-size:19px;line-height:1.4}
-#cmp{margin:16px 0}#cmp td:nth-child(n+2){font:700 clamp(18px,2vw,23px) Gabarito,sans-serif}.bad{color:var(--dry)}.hint{font-size:15px;color:var(--soft);margin:7px 0 16px}
-.soil h2{margin:34px auto 6px}.roots{display:block;width:100%;height:112px;margin:6px 0 20px}.soil .key{font-size:15px}
-.page .pick span{background:var(--field);color:#f1f8ea}.page .pick input:checked+span{background:var(--dry);color:light-dark(#fff,#2a160d)}:root .page .pick b{color:inherit}
-.nb{white-space:nowrap}h3{font:700 21px/1.2 Gabarito,sans-serif;margin:0 0 8px}a{color:inherit}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trio label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;line-height:1.25}
-.trio input{width:100%;height:52px;border:0;border-radius:12px;background:var(--card);color:var(--ink);text-align:center;font:700 23px Gabarito,sans-serif;appearance:textfield}.trio input::-webkit-inner-spin-button{appearance:none}
-.sum{font-size:19px;font-weight:700;margin:12px 0 0}.crop .hint{margin-top:4px}
-.cost{padding-bottom:0}#bars{display:block;width:100%;height:230px;touch-action:pan-y}#bars text{font:700 15px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--page);stroke-width:5px;stroke-linejoin:round}#bartip{max-width:none;margin:8px 0 28px;min-height:23px}
-.go{min-height:48px;border:0;border-radius:12px;padding:10px 18px;background:var(--field);color:#f1f8ea;font:700 17px Figtree,sans-serif;cursor:pointer}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-columns:minmax(340px,5fr) minmax(0,8fr)}
+h1{font-size:clamp(28px,2.7vw,40px);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.in,.out{padding:clamp(20px,3.2vw,44px);display:flex;flex-direction:column;gap:clamp(16px,2.6vh,28px)}
+.in{background:var(--field);justify-content:space-between}
+.rows{display:grid;gap:clamp(10px,2vh,20px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px}
+.row label{font-weight:500}
+.val{display:flex;align-items:baseline;gap:6px;color:var(--fsoft)}.val span{width:2.3em}
+.val input{width:4em;border:0;border-bottom:1px solid var(--fline);border-radius:0;background:none;color:var(--ink);text-align:right;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 0;appearance:textfield}
+.val input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;background:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--p,0%) 100% no-repeat var(--fline)}
+input[type=range]::-moz-range-track{height:2px;background:var(--fline)}input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--ink)}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:500;padding:0;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--fline);border-radius:999px;padding:3px}
+.seg label{flex:1 0 auto;position:relative;text-align:center}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;line-height:1.4;white-space:nowrap}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.note{font-size:14px;color:var(--fsoft);margin-top:8px}
+#verdict{font-size:clamp(44px,6.2vw,92px);font-weight:600;line-height:.96;letter-spacing:-.05em}
+#why{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:52ch;margin-top:14px;text-wrap:pretty}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.figs div{padding:14px 16px 14px 0}.figs div+div{border-left:1px solid var(--line);padding-left:20px}
+.figs dt{font-size:14px;color:var(--soft)}.figs dd{margin:2px 0 0;font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+dl{margin:0}.bad{color:var(--bad)}
+.graph{flex:1;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.top p{flex:1 1 240px;font-size:15px;line-height:1.4;color:var(--soft)}.top .seg{border-color:var(--line)}
+#chart{display:block;width:100%;flex:1 0 150px;height:150px;touch-action:pan-y}#chart text{font:500 13px Geist,system-ui,sans-serif;fill:var(--soft)}#chart .hot{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#say{font-size:15px;line-height:1.45;max-width:78ch;min-height:66px}
+#say button,.foot button{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}.foot button{color:var(--ink);min-height:32px}
+dialog{width:min(760px,calc(100vw - 24px));max-height:88dvh;border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.head{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:20px 24px 12px}.head h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.03em}
+.head button{border:1px solid var(--line);border-radius:999px;background:none;min-height:44px;padding:0 18px;font-weight:500;cursor:pointer}
+.body{padding:0 24px 24px}.body p{margin:0 0 10px}
+details{border-top:1px solid var(--line)}summary{padding:13px 0;font-weight:500;font-size:17px;cursor:pointer}details>div{padding-bottom:14px}
+.bar{margin-bottom:12px}.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:500}.bar i{display:block;height:8px;border-radius:2px;background:var(--ink);margin:5px 0;min-width:2px}.bar.in i{background:var(--dry)}.bar.in{padding:0;background:none;display:block}
+.small{font-size:14px;color:var(--soft)}a{color:inherit}ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:10px}th,td{padding:8px 6px 8px 0;border-top:1px solid var(--line);text-align:right;font-weight:400}th:first-child,td:first-child{text-align:left}thead th{border:0;color:var(--soft)}
+@media(max-width:820px){#chart{flex-basis:200px}main{grid-template-columns:minmax(0,1fr)}.in,.out{padding:20px 16px 24px;gap:18px}.rows{gap:4px}.figs div{padding:12px 6px 12px 0}.figs div+div{padding-left:10px}.figs dt{font-size:13px;line-height:1.3}.top .seg{width:100%}.seg span{padding-inline:8px}table{font-size:13px}}
+@media(min-width:560px) and (max-width:820px){.rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}#chart{flex-basis:170px}#say{min-height:44px}}
+@media(max-width:480px){.figs dt{min-height:34px}}
 </style></head><body><main>
-<section class="sky">
-<div class="wrap hero">
-<div class="say"><h1>Sécheresse : <span class="nb">faut-il</span> s’assurer ?</h1>
-<p>Pour le chanvre, dans l’Aube. Comparez ce qu’une année <span class="word"></span> vous fait perdre, au prix actuel de la récolte, avec ce que vous pouvez encaisser.</p></div>
-<div class="ans" aria-live="polite">
-<div class="num" id="verdict"></div><p class="lead" id="why"></p>
-<table id="cmp"><thead><tr><th></th><th>Sans assurance</th><th>Avec</th></tr></thead><tbody>
-<tr><td>Année <span class="word"></span></td><td class="bad" id="badS"></td><td id="badA"></td></tr>
-<tr><td>Autres années</td><td>0&nbsp;€</td><td id="okA"></td></tr></tbody></table>
-<p id="avg"></p>
-<p class="small">Prix estimé par Aratea, qui ne vend pas d’assurance.</p></div>
-<form class="ask" id="ask">
-<fieldset class="crop"><legend>Une année <span class="word"></span>, que perdez-vous ?</legend>
-<div class="trio"><label>Hectares de chanvre<input id="ha" type="number" inputmode="decimal" min="0" max="5000" step="any" value="20"></label>
-<label>Tonnes perdues par hectare<input id="tons" type="number" inputmode="decimal" min="0" max="20" step="any" value="1.5"></label>
-<label>Prix de la tonne, en euros<input id="price" type="number" inputmode="decimal" min="0" max="5000" step="any" value="180"></label></div>
-<p class="sum" id="sum"></p><p class="hint" id="freq"></p></fieldset>
-<label class="lab" for="cush">Quelle perte pouvez-vous encaisser dans l’année ?</label>
-<div class="step"><button type="button" data-for="cush" data-by="-500" aria-label="500 € de moins">−</button><input id="cush" type="number" inputmode="numeric" min="0" max="1000000" step="any" value="2000"><button type="button" data-for="cush" data-by="500" aria-label="500 € de plus">+</button><span>euros</span></div>
-<p class="hint">Sans emprunter ni repousser une dépense importante. Tous les nombres affichés au départ sont des exemples.</p>
-</form></div>
-<div class="land"><svg id="field" role="img" aria-labelledby="legend"></svg></div>
-</section>
-<section class="soil"><div class="wrap"><p id="legend"></p><p id="tip"></p></div>
-<div class="wrap"><h2>Ce que vous perdez, année par année</h2><p id="rowS"></p></div><svg class="roots" id="rootS" role="img" aria-labelledby="rowS"></svg>
-<div id="with"><div class="wrap"><p id="rowA"></p></div><svg class="roots" id="rootA" role="img" aria-labelledby="rowA"></svg></div>
-<div class="wrap"><p class="key">En pointillé : ce que vous pouvez encaisser.</p></div></section>
-<section class="page cost"><div class="wrap"><h2>La même sécheresse coûte plus cher quand les prix montent</h2>
-<p id="barsay"></p></div><svg id="bars" role="img" aria-labelledby="barsay"></svg>
-<div class="wrap"><p class="hint" id="bartip"></p><div class="two">
-<div><h3>Si les prix remontent</h3><p id="high"></p><button type="button" class="go" id="goHigh"></button></div>
-<div><h3>Une sécheresse fait-elle monter les prix ?</h3><p id="link"></p></div></div></div></section>
-<section class="page"><div class="wrap two">
-<div><h2>D’où vient le prix</h2><ol>
-<li><b>La pluie mesurée</b><span id="rain"></span></li>
-<li><b>Les années <span class="words"></span></b><span id="count"></span></li>
-<li><b>Le coût</b><span id="cost"></span></li></ol></div>
-<div><h2>Vos pertes commencent plus tôt ?</h2><p>Choisissez la pluie d’avril à juillet en dessous de laquelle vous perdez de l’argent. Le résultat en haut de page change avec ce choix.</p>
-<fieldset form="ask"><legend>Vous perdez de l’argent à partir de</legend><div class="pick">
-<label><input type="radio" name="level" id="l10" value="10"><span><b>Un peu sec</b><em class="mm"></em></span></label>
-<label><input type="radio" name="level" id="l20" value="20"><span><b>Sec</b><em class="mm"></em></span></label>
-<label><input type="radio" name="level" id="l30" value="30" checked><span><b>Très sec</b><em class="mm"></em></span></label></div></fieldset><p id="lvl"></p></div>
-</div></section>
-<section class="more"><div class="wrap"><h2>Le détail du calcul</h2>
+<form class="in" id="ask">
+<h1>Faut-il assurer mon chanvre contre la sécheresse ?</h1>
+<div class="rows">
+<div class="row"><label for="ha">Surface dans l’Aube</label><span class="val"><input id="ha" type="number" inputmode="decimal" min="0" step="any" value="20"><span>ha</span></span><input type="range" data-for="ha" aria-label="Surface dans l’Aube" min="0" max="150" step="1" value="20"></div>
+<div class="row"><label for="tons">Récolte perdue, année <span class="word"></span></label><span class="val"><input id="tons" type="number" inputmode="decimal" min="0" step="any" value="1.5"><span>t/ha</span></span><input type="range" data-for="tons" aria-label="Récolte perdue par hectare" min="0" max="6" step="0.1" value="1.5"></div>
+<div class="row"><label for="price">Prix de la récolte</label><span class="val"><input id="price" type="number" inputmode="decimal" min="0" step="any" value="180"><span>€/t</span></span><input type="range" data-for="price" aria-label="Prix de la récolte" min="0" max="800" step="5" value="180"></div>
+<div class="row"><label for="cush">Perte que je peux encaisser</label><span class="val"><input id="cush" type="number" inputmode="decimal" min="0" step="any" value="2000"><span>€</span></span><input type="range" data-for="cush" aria-label="Perte que je peux encaisser" min="0" max="20000" step="100" value="2000"></div>
+</div>
+<fieldset><legend>Pluie d’avril à juillet sous laquelle je perds</legend><div class="seg">
+<label><input type="radio" name="level" id="l10" value="10"><span class="mm"></span></label>
+<label><input type="radio" name="level" id="l20" value="20"><span class="mm"></span></label>
+<label><input type="radio" name="level" id="l30" value="30" checked><span class="mm"></span></label></div>
+<p class="note" id="freq"></p></fieldset>
+</form>
+<section class="out">
+<div aria-live="polite"><div id="verdict"></div><p id="why"></p></div>
+<dl class="figs"><div><dt>Prix de l’assurance, par an</dt><dd id="fPrem"></dd></div><div><dt>Pire année sans assurance</dt><dd class="bad" id="fWithout"></dd></div><div><dt>Pire année avec, prix compris</dt><dd id="fWith"></dd></div></dl>
+<div class="graph"><div class="top"><p id="title"></p><div class="seg" role="radiogroup" aria-label="Graphique affiché">
+<label><input type="radio" name="view" id="vloss" value="loss" checked><span>Vos pertes</span></label>
+<label><input type="radio" name="view" id="vprice" value="price"><span>Selon les prix</span></label></div></div>
+<svg id="chart" role="img" aria-labelledby="title"></svg><p id="say"></p></div>
+<div class="foot"><span>Exemple à régler. Prix estimé par Aratea, qui ne vend pas d’assurance.</span><button type="button" id="open">Voir le calcul</button></div>
+</section></main>
+<dialog id="how" aria-labelledby="howt"><div class="head"><h2 id="howt">Le calcul</h2><button type="button" id="close">Fermer</button></div><div class="body">
+<details open><summary>D’où vient le prix ?</summary><div><p id="rain"></p><p id="cost"></p></div></details>
+<details><summary>Une sécheresse fait-elle monter les prix ?</summary><div><p id="link"></p></div></details>
 <details><summary>De quoi le prix est-il fait ?</summary><div id="parts"></div></details>
 <details><summary>Que devient le prix une fois avril passé ?</summary><div id="april"></div></details>
 <details><summary>Ce calcul aurait-il été juste dans le passé ?</summary><div id="test"></div></details>
@@ -137,7 +110,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:66ch}ol li{margin:0
 <p id="stat"></p>
 <p>Avril sec, normal ou pluvieux : quantile 20, 50 ou 80 % des mois d’avril passés, plus la pluie de mai à juillet de chaque année.</p>
 <p>Ailleurs : CHIRPS v3.0, moyenne des terres entre 30° et 45° nord. Ouest : 10° O à 3° E. Centre : 3° E à 20° E. Est : 20° E à 40° E.</p></div></details>
-</div></section></main>
+</div></dialog>
 <script>{
 const D=/*DATA*/null;
 const $=i=>document.getElementById(i),N=D.years.length,gauges=D.source==='gauges';
@@ -150,94 +123,66 @@ const bar=(l,v,w,note,c='')=>`<div class="bar ${c}"><div><span>${l}</span><span>
 function odds(k){const p=k/N;let best=[1,1,9];for(const a of[1,2])for(let b=a+1;b<=(a>1?5:60);b++){const e=Math.abs(a/b-p)/p+(a-1)*.04;if(e<best[2])best=[a,b,e]}return`${best[0]} année${best[0]>1?'s':''} sur ${best[1]}`}
 const amount=id=>Math.min(1e6,Math.max(0,+$(id).value||0));
 function plan(loss,cush,p){const need=cush<loss,ideal=Math.ceil(Math.max(0,loss-cush)/(1-p)/100)*100;return{need,ideal,ok:need&&p*ideal<=cush+10}}
-let L,dryAt,A,tipText,loss,prem,pays,cush;
-document.querySelectorAll('.mm').forEach((e,i)=>e.textContent=`moins de ${mm(D.levels[(i+1)*10].mm)}`);
-function plants(){
-  const s=$('field'),W=s.clientWidth,H=s.clientHeight,max=Math.max(...D.rain),side=Math.max(12,(W-1180)/2+16),st=(W-2*side)/N,top=34,y=v=>H-v/max*(H-top);
-  let o=`<circle cx="${W*.9}" cy="${H*.2}" r="${Math.min(H*.19,W*.07)}" fill="var(--sun)"/><path d="M0 ${H*.62}Q${W*.25} ${H*.42} ${W*.55} ${H*.6}T${W} ${H*.5}V${H}H0Z" fill="var(--hill)"/>`;
-  D.rain.forEach((v,i)=>{
-    const dry=v<=L.mm,x=side+st*(i+.5),h=v/max*(H-top),c=dry?'dry':'leaf',n=Math.max(4,Math.round(h/15)),r=Math.min(Math.max(st*.62,7),17);let p='';
-    for(let j=1;j<=n;j++){const t=j/n,py=H-h*(.12+.86*t),l=r*(1.08-.62*t),dy=dry?l*.55:-l*.75;
-      for(const q of[-1,1])p+=`M${x} ${py}Q${x+q*l*.75} ${py-(dry?l*.3:-l*.12)} ${x+q*l} ${py+dy}Q${x+q*l*.2} ${py+dy*(dry?1.1:.95)} ${x} ${py}`}
-    o+=`<g fill="var(--${c})"><rect x="${x-Math.max(.8,st*.05)}" y="${H-h}" width="${Math.max(1.8,st*.12)}" height="${h}"/><path d="${p}"/></g>`});
-  const ly=y(L.mm);
-  o+=`<line x1="0" x2="${W}" y1="${ly}" y2="${ly}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
-  s.innerHTML=o;s.dataset.side=side;s.dataset.st=st}
-// Pertes sous terre, une barre par année, alignées sur les tiges du champ.
-function roots(id,dryLoss,okLoss){
-  const s=$(id),W=s.clientWidth,H=s.clientHeight,side=+$('field').dataset.side,st=+$('field').dataset.st,top=Math.max(loss,dryLoss,cush,1),y=v=>v/top*(H-6);
-  s.innerHTML=D.rain.map((v,i)=>{const dry=v<=L.mm,h=y(dry?dryLoss:okLoss);return`<rect x="${side+st*(i+.14)}" y="0" width="${st*.72}" height="${Math.max(h,0)}" fill="${dry?'#ff8a3d':'#c99a72'}"/>`}).join('')+
-    `<path d="M0 1H${W}" stroke="#ffe9cf" stroke-width="2"/><path d="M0 ${y(cush)}H${W}" stroke="#ffe9cf" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`}
-// La récolte perdue, au prix de chaque année : le blé sert de repère, l'année en cours vaut 1.
-const last=N-1,wheat=D.wheat.eur,top=wheat.indexOf(Math.max(...wheat)),low=wheat.indexOf(Math.min(...wheat)),at=i=>amount('ha')*amount('tons')*now*wheat[i]/wheat[last];
-const pct=v=>`${v<0?'baissé':'augmenté'} de ${Math.abs(Math.round(v*100))} %`;
-let barText,now=amount('price');  // now : prix saisi, gardé quand on essaie celui d'une autre année
-function bars(){
-  const s=$('bars'),W=s.clientWidth,H=s.clientHeight,side=+$('field').dataset.side,st=+$('field').dataset.st,h=i=>wheat[i]/wheat[top]*(H-58),label=[low,top,last];
-  s.innerHTML=wheat.map((_,i)=>`<rect x="${side+st*(i+.14)}" y="${H-26-h(i)}" width="${st*.72}" height="${h(i)}" rx="${Math.min(3,st*.2)}" fill="var(--${D.rain[i]<=L.mm?'dry':'leaf'})"/>`).join('')+
-    label.map(i=>`<text x="${Math.min(W-side,side+st*(i+.5))}" y="${H-34-h(i)}" text-anchor="${i>N-4?'end':'middle'}">${euro(at(i))}</text>`).join('')+
-    [0,9,19,29,39].map(i=>`<text x="${side+st*(i+.5)}" y="${H-6}" text-anchor="middle">${D.years[i]}</text>`).join('')}
-function prices(d,p){
-  const hi=at(top),q=plan(hi,cush,p),k=D.wheat.link[d],y=D.years;
-  $('barsay').textContent=`Chaque barre montre ce que votre récolte perdue aurait valu cette année-là. Au plus bas, en ${y[low]} : ${euro(at(low))}. Au plus haut, en ${y[top]} : ${euro(hi)}. En orange, les années ${WORDS[d]}.`;
-  $('bartip').textContent=barText='Le prix du chanvre n’est pas publié année par année. Nous supposons ici qu’il a suivi celui du blé.';
-  $('high').textContent=`Au prix de ${y[top]}, la même sécheresse vous coûterait ${euro(hi)} au lieu de ${euro(at(last))}. `+(!q.need?'Vous pourriez encore l’encaisser sans assurance.':q.ok?`Il faudrait assurer ${euro(q.ideal)}, pour ${euro(p*q.ideal)} par an.`:'L’assurance coûterait alors plus que ce que vous pouvez encaisser.');
-  $('goHigh').textContent=amount('price')===now?`Calculer avec le prix de ${y[top]}`:`Revenir au prix de ${now.toLocaleString('fr-FR')} €`;
-  $('link').textContent=`Pas assez régulièrement pour compter dessus. De l’hiver à l’automne, le prix du blé a ${pct(k.dry)} en moyenne les années ${WORDS[d]} dans l’Aube, et ${pct(k.others)} les autres années. Mais il n’a monté que ${k.up} fois sur ${k.k}. Notre calcul ne prévoit donc aucune hausse des prix pour compenser la perte.`;
-  $('stat').textContent=`Sécheresse et prix : variation du blé entre janvier-mars et août-octobre, sur ${k.n} ans. Un écart au moins aussi grand entre années sèches et autres années apparaît par hasard dans ${Math.round(k.chance*100)} % des tirages.`}
-function paint(){plants();bars();roots('rootS',loss,0);if(!$('with').hidden)roots('rootA',Math.max(0,loss-pays+prem),prem)}
-function draw(){
-  const d=+document.querySelector('[name=level]:checked').value;L=D.levels[d];
-  const P=L.parts,p=P.total;
-  loss=Math.min(1e7,amount('ha')*amount('tons')*amount('price'));cush=amount('cush');dryAt=D.years.filter((_,i)=>D.rain[i]<=L.mm);
-  // Somme à assurer pour que la perte d'une année sèche, prime comprise, ne dépasse pas ce qu'on peut encaisser.
-  const {need,ideal,ok}=plan(loss,cush,p);
-  pays=need?ideal:0;prem=Math.round(p*pays/10)*10;A=pays||Math.max(loss,1000);
-  const pay=Math.round(p*A/10)*10,left=Math.max(0,loss-pays+prem),gap=Math.min(...dryAt.slice(1).map((v,i)=>v-dryAt[i]));
-  document.querySelectorAll('.word').forEach(e=>e.textContent=WORD[d]);document.querySelectorAll('.words').forEach(e=>e.textContent=WORDS[d]);
-  $('sum').textContent=`Soit ${euro(loss)} de récolte perdue.`;prices(d,p);
-  $('freq').textContent=`Moins de ${mm(L.mm)} d’avril à juillet. C’est arrivé ${L.k} fois en ${N} ans, environ ${odds(L.k)}.`;
-  $('cmp').hidden=$('with').hidden=!need;
-  if(!need){
-    $('verdict').textContent='Non, pas besoin';
-    $('why').textContent=loss?`Une année ${WORD[d]} vous coûte ${euro(loss)}, et vous pouvez l’encaisser.`:`Une année ${WORD[d]} ne vous fait rien perdre.`;
-    $('avg').textContent=!loss?'':`À vérifier : votre réserve doit être reconstituée avant la suivante. Depuis ${D.years[0]}, l’écart le plus court a été de ${gap} an${gap>1?'s':''}.`;
-  }else if(ok){
-    $('verdict').textContent=`Oui, pour ${euro(pays)}`;
-    $('why').textContent=`Une année ${WORD[d]} vous coûte ${euro(loss-cush)} de plus que ce que vous pouvez encaisser. Assurer ${euro(pays)} comble ce manque, pour environ ${euro(prem)} par an.`;
-    $('avg').textContent=`Votre pire année passe de −${euro(loss)} à −${euro(left)}. Cette stabilité vous coûte ${euro(prem-P.risk*pays)} par an en moyenne, une fois déduit ce que l’assurance vous verse.`;
+const last=N-1,wheat=D.wheat.eur,top=wheat.indexOf(Math.max(...wheat)),low=wheat.indexOf(Math.min(...wheat));
+const pct=v=>`${v<0?'baissé':'augmenté'} de ${Math.abs(Math.round(v*100))} %`,key=c=>`<span class="key" style="background:var(--${c})"></span>`;
+let L,d,p,loss,cush,need,ok,pays,prem,left,text,now=amount('price');  // now : prix saisi, gardé quand on essaie celui d'une autre année
+const at=i=>amount('ha')*amount('tons')*now*wheat[i]/wheat[last],view=()=>document.querySelector('[name=view]:checked').value;
+document.querySelectorAll('.mm').forEach((e,i)=>e.textContent=mm(D.levels[(i+1)*10].mm));
+// Un seul graphique, deux lectures : pertes avec et sans assurance, ou récolte perdue au prix de chaque année.
+function chart(){
+  const s=$('chart'),W=s.clientWidth,H=s.clientHeight,st=W/N,base=H-22,prices=view()==='price',max=Math.max(1,prices?at(top):Math.max(loss,left,prem),cush),y=v=>v/max*(base-24);
+  const rect=(i,a,b,c)=>b>a?`<rect x="${st*(i+.12)}" width="${st*.76}" y="${base-y(b)}" height="${Math.max(1,y(b)-y(a))}" fill="var(--${c})"/>`:'';
+  let o=D.rain.map((v,i)=>{const dry=v<=L.mm;return prices?rect(i,0,at(i),dry?'dry':'quiet'):dry?(ok?rect(i,0,left,'ink')+rect(i,left,loss,'dry'):rect(i,0,loss,'dry')):ok?rect(i,0,prem,'ink'):''}).join('');
+  o+=`<path d="M0 ${base}H${W}" stroke="var(--ink)"/><path d="M0 ${base-y(cush)}H${W}" stroke="var(--ink)" stroke-dasharray="3 4"/>`;
+  if(prices)for(const i of[top,last])o+=`<text class="hot" x="${Math.min(W,st*(i+.5))}" y="${base-y(at(i))-7}" text-anchor="${i>N-4?'end':'middle'}">${euro(at(i))}</text>`;
+  s.innerHTML=o+(W<500?[0,9,19,29,last]:[0,9,19,29,39,last]).map(i=>`<text x="${i===last?W:i?st*(i+.5):0}" y="${H-4}" text-anchor="${i===last?'end':i?'middle':'start'}">${D.years[i]}</text>`).join('')}
+function say(){
+  const line=`En pointillé : ce que vous pouvez encaisser, ${euro(cush)}.`,y=D.years,hi=at(top),q=plan(hi,cush,p);
+  if(view()==='price'){
+    $('title').textContent=`Ce que la même sécheresse aurait coûté chaque année. ${line}`;
+    text=`${key('dry')}Années ${WORDS[d]}. Au prix de ${y[top]}, vous perdriez ${euro(hi)}`+(!q.need?', que vous pouvez encaisser. ':q.ok?` : il faudrait assurer ${euro(q.ideal)}, pour ${euro(p*q.ideal)} par an. `:' : l’assurance serait trop chère pour vous. ')+
+      `<button type="button" id="goHigh">${amount('price')===now?`Essayer ce prix`:`Revenir à ${now.toLocaleString('fr-FR')} €`}</button><br><span class="small">Prix du chanvre non publiés : ils sont supposés suivre ceux du blé.</span>`;
   }else{
-    const most=cush/p;
-    $('verdict').textContent='Pas à ce prix';
-    $('why').textContent=`Pour ramener votre perte à ${euro(cush)}, il faudrait payer ${euro(prem)} chaque année. C’est plus que ce que vous pouvez encaisser.`;
-    $('avg').textContent=cush?`En payant ${euro(cush)} par an, le maximum pour vous, une année ${WORD[d]} vous coûterait encore ${euro(loss-most+cush)}.`:'Sans aucune marge, vous ne pouvez pas non plus payer une assurance chaque année.';
+    $('title').textContent=`Ce que vous perdez chaque année. ${line}`;
+    text=ok?`${key('ink')}Avec assurance : une petite somme chaque année. &nbsp; ${key('dry')}Sans assurance : ce qui s’ajoute les années ${WORDS[d]}.`:!loss?'':`${key('dry')}Sans assurance : ${euro(loss)} perdus chaque année ${WORD[d]}, ${L.k} fois en ${N} ans.`;
   }
-  $('badS').textContent='−'+euro(loss);$('badA').textContent=(left?'−':'')+euro(left);$('okA').textContent='−'+euro(prem);
-  $('rowS').innerHTML=`<b>Sans assurance :</b> rien la plupart du temps, puis −${euro(loss)} d’un coup, ${L.k} fois en ${N} ans.`;
-  $('rowA').innerHTML=`<b>Avec ${euro(pays)} assurés :</b> −${euro(prem)} presque tous les ans, et −${euro(left)} les années ${WORDS[d]}.`;
-  $('legend').textContent=`Chaque tige est une année, de ${D.years[0]} à ${D.years.at(-1)}. Sa hauteur montre la pluie d’avril à juillet. En orange, sous les pointillés : moins de ${mm(L.mm)}.`;
-  tipText=`Années ${WORDS[d]} : ${list(dryAt)}.`;$('tip').textContent=tipText;paint();
-  $('rain').textContent=`${gauges?'Moyenne de 12 pluviomètres de Météo-France':'Moyenne du département, par satellites et stations'}. D’avril à juillet, il tombe en moyenne ${mm(D.normal)} dans l’Aube.`;
-  $('count').textContent=`Il est tombé moins de ${mm(L.mm)}, soit ${d} % sous la moyenne, ${L.k} années sur ${N}.`;
-  $('cost').textContent=`Verser ${euro(A)} ces années-là coûte ${euro(P.risk*A)} par an en moyenne. Avec les frais, une marge d’erreur et une réserve, le prix estimé est de ${euro(pay)}.`;
-  $('lvl').textContent=`Ce niveau est atteint environ ${odds(L.k)}. Assurer 1 000 € coûterait environ ${euro(p*1000)} par an.`;
+  $('say').innerHTML=text}
+function draw(){
+  d=+document.querySelector('[name=level]:checked').value;L=D.levels[d];
+  const P=L.parts;p=P.total;
+  loss=Math.min(1e7,amount('ha')*amount('tons')*amount('price'));cush=amount('cush');
+  // Somme à assurer pour que la perte d'une année sèche, prime comprise, ne dépasse pas ce qu'on peut encaisser.
+  const q=plan(loss,cush,p);({need,ok}=q);pays=need?q.ideal:0;prem=Math.round(p*pays/10)*10;left=Math.max(0,loss-pays+prem);
+  const A=pays||Math.max(loss,1000),pay=Math.round(p*A/10)*10;
+  document.querySelectorAll('.word').forEach(e=>e.textContent=WORD[d]);
+  document.querySelectorAll('[type=range]').forEach(e=>{e.value=amount(e.dataset.for);e.style.setProperty('--p',e.value/e.max*100+'%')});
+  $('freq').textContent=`Arrivé ${L.k} fois en ${N} ans, environ ${odds(L.k)}.`;
+  $('verdict').textContent=!need?'Non':ok?'Oui':'Pas à ce prix';
+  $('why').textContent=!loss?`Une année ${WORD[d]} ne vous fait rien perdre.`:!need?`Une année ${WORD[d]} vous coûte ${euro(loss)}, et vous pouvez l’encaisser.`:
+    ok?`Assurez ${euro(pays)}. Une année ${WORD[d]}, votre perte passe de ${euro(loss)} à ${euro(left)}, ce que vous pouvez encaisser.`:
+    `Pour ramener votre perte à ${euro(cush)}, il faudrait payer ${euro(prem)} chaque année. C’est plus que ce que vous pouvez encaisser.`;
+  $('fPrem').textContent=need?euro(prem):'–';$('fWithout').textContent=(loss?'−':'')+euro(loss);$('fWith').textContent=need?(left?'−':'')+euro(left):'–';
+  $('rain').textContent=`${gauges?'Moyenne de 12 pluviomètres de Météo-France':'Moyenne du département, par satellites et stations'}. D’avril à juillet, il tombe en moyenne ${mm(D.normal)} dans l’Aube. Il est tombé moins de ${mm(L.mm)}, soit ${d} % sous la moyenne, ${L.k} années sur ${N} : ${list(D.years.filter((_,i)=>D.rain[i]<=L.mm))}.`;
+  $('cost').textContent=`Verser ${euro(A)} ces années-là coûte ${euro(P.risk*A)} par an en moyenne. Avec les frais, une marge d’erreur et une réserve, le prix estimé est de ${euro(pay)}. La stabilité coûte donc ${euro(pay-P.risk*A)} par an en moyenne.`;
+  const k=D.wheat.link[d];
+  $('link').textContent=`Pas assez régulièrement pour compter dessus. De l’hiver à l’automne, le prix du blé a ${pct(k.dry)} en moyenne les années ${WORDS[d]} dans l’Aube, et ${pct(k.others)} les autres années. Mais il n’a monté que ${k.up} fois sur ${k.k}. Le calcul ne prévoit donc aucune hausse des prix pour compenser la perte.`;
+  $('stat').textContent=`Sécheresse et prix : variation du blé entre janvier-mars et août-octobre, sur ${k.n} ans. Un écart au moins aussi grand entre années sèches et autres années apparaît par hasard dans ${Math.round(k.chance*100)} % des tirages.`;
   const r=['risk','prudence','fees'].map(k=>Math.round(P[k]*A/10)*10);r.push(pay-r[0]-r[1]-r[2]);
   $('parts').innerHTML=[['Le risque','Ce que coûtent les années trop sèches, en moyenne.'],['Marge d’erreur',`${N} années ne suffisent pas pour être sûr du risque.`],['Frais','Ce que coûte la gestion.'],['Réserve','De quoi payer tous les assurés la même année.']].map((t,i)=>bar(t[0],euro(r[i]),r[i]/r[0]*100,t[1])).join('');
   $('april').innerHTML=`<p>Une fois la pluie d’avril connue, le risque change, et le prix aussi.</p><table><tbody><tr><td>Avant avril</td><td>${euro(pay)}</td></tr>`+[['dry','Après un mois d’avril sec'],['normal','Après un mois d’avril normal'],['wet','Après un mois d’avril pluvieux']].map(([k,t])=>`<tr><td>${t}</td><td>${euro(L.april[k]*A)}</td></tr>`).join('')+`</tbody></table><p class="small">Le prix dépend aussi du nombre d’assurés dans l’Aube, car ils seraient tous payés la même année : de ${euro(L.empty*A)} pour le premier à ${euro(L.full*A)} pour le dernier.</p>`;
   const T=L.test;$('test').innerHTML=`<p>Nous avons refait le calcul pour chaque année depuis 2001, avec seulement ce qu’on savait à l’époque.</p>`+bar('Sur 100 € payés','100\u00a0€',100/Math.max(1,T.back))+bar('Reversés aux assurés',Math.round(T.back*100)+'\u00a0€',T.back/Math.max(1,T.back)*100,'','in')+`<p class="small">Dans l’Aube seule, l’assureur aurait perdu de l’argent ${T.losing} années sur ${T.years} : les années sèches.</p>`;
   const o=gauges?'chirps':'gauges';
   $('other').innerHTML=`<table><thead><tr><th>Mesure de la pluie</th><th>Trop sec</th><th>Prix</th></tr></thead><tbody><tr><td>${NAMES[D.source]}, affiché ici</td><td>${L.k} fois</td><td>${euro(pay)}</td></tr><tr><td>${NAMES[o]}</td><td>${L.other.k} fois</td><td>${euro(L.other.total*A)}</td></tr></tbody></table>`;
-  $('else').innerHTML=`<p>Même calcul autour de la Méditerranée, sur des zones bien plus vastes : ${d} % de pluie en moins, ${euro(A)} versés.</p><table><thead><tr><th>Zone</th><th>Hiver</th><th>Printemps</th><th>Été</th><th>Automne</th></tr></thead><tbody>`+[['W','Ouest','Espagne, Maroc'],['C','Centre','Italie, Tunisie'],['E','Est','Grèce, Turquie']].map(([z,n,t])=>`<tr><td>${n}<div class="small">${t}</div></td>`+['DJF','MAM','JJA','SON'].map(s=>`<td>${euro(D.elsewhere[z+'|'+s][d]*A)}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+  $('else').innerHTML=`<p>Même calcul autour de la Méditerranée, sur des zones bien plus vastes : ${d} % de pluie en moins, ${euro(A)} versés.</p><table><thead><tr><th>Zone</th><th>Hiver</th><th>Printemps</th><th>Été</th><th>Automne</th></tr></thead><tbody>`+[['W','Ouest','Espagne, Maroc'],['C','Centre','Italie, Tunisie'],['E','Est','Grèce, Turquie']].map(([z,n,t])=>`<tr><td>${n}<div class="small">${t}</div></td>`+['DJF','MAM','JJA','SON'].map(s=>`<td>${euro(D.elsewhere[z+'|'+s][d]*A)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+  say();chart()}
 $('src').textContent=gauges?'Pluie dans l’Aube : moyenne des 12 pluviomètres de Météo-France complets d’avril à juillet depuis 1981 (données climatologiques de base mensuelles, Licence Ouverte).':'Pluie dans l’Aube : CHIRPS v3.0, moyenne du département.';
-document.querySelectorAll('[data-for]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.for);e.value=Math.min(1e6,Math.max(0,(+e.value||0)+ +b.dataset.by));e.dispatchEvent(new Event('input',{bubbles:true}))});
-$('field').onpointermove=$('field').onpointerdown=e=>{const s=$('field'),i=Math.floor((e.clientX-s.getBoundingClientRect().left-s.dataset.side)/s.dataset.st);
-  if(i>=0&&i<N)$('tip').textContent=`${D.years[i]} : ${mm(D.rain[i])} de pluie d’avril à juillet, ${D.rain[i]<=L.mm?'sous le seuil':'au-dessus du seuil'}.`};
-$('field').onpointerleave=()=>$('tip').textContent=tipText;
-$('goHigh').onclick=()=>{$('price').value=amount('price')===now?+(now*wheat[top]/wheat[last]).toFixed(1):now;draw();$('ask').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('bars').onpointermove=$('bars').onpointerdown=e=>{const s=$('field'),i=Math.floor((e.clientX-$('bars').getBoundingClientRect().left-s.dataset.side)/s.dataset.st);
-  if(i>=0&&i<N)$('bartip').textContent=`${D.years[i]} : ${euro(at(i))} pour la même récolte perdue, avec ${mm(D.rain[i])} de pluie d’avril à juillet.`};
-$('bars').onpointerleave=()=>$('bartip').textContent=barText;
-document.addEventListener('input',e=>{if(e.target.id==='price')now=amount('price');draw()});$('ask').addEventListener('submit',e=>e.preventDefault());
-draw();const ro=new ResizeObserver(paint);ro.observe($('field'));
+document.addEventListener('input',e=>{const t=e.target;if(t.type==='range')$(t.dataset.for).value=t.value;if(t.id==='price'||t.dataset.for==='price')now=amount('price');draw()});
+$('say').onclick=e=>{if(e.target.id!=='goHigh')return;$('price').value=amount('price')===now?+(now*wheat[top]/wheat[last]).toFixed(1):now;draw();$('goHigh').focus()};
+$('chart').onpointermove=$('chart').onpointerdown=e=>{const r=$('chart').getBoundingClientRect(),i=Math.min(last,Math.max(0,Math.floor((e.clientX-r.left)/r.width*N))),dry=D.rain[i]<=L.mm;
+  $('say').textContent=`${D.years[i]} : ${mm(D.rain[i])} de pluie d’avril à juillet. `+(view()==='price'?`La même récolte perdue aurait coûté ${euro(at(i))}.`:dry?`Perte de ${euro(loss)} sans assurance${ok?`, ${euro(left)} avec`:''}.`:`Aucune perte${ok?`, mais ${euro(prem)} d’assurance à payer`:''}.`)};
+$('chart').onpointerleave=()=>$('say').innerHTML=text;
+$('open').onclick=()=>$('how').showModal();$('close').onclick=()=>$('how').close();$('how').onclick=e=>{if(e.target===$('how'))$('how').close()};
+$('ask').addEventListener('submit',e=>e.preventDefault());
+draw();const ro=new ResizeObserver(chart);ro.observe($('chart'));
 }</script>
 </body></html>
