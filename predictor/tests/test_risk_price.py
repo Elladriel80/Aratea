@@ -1,0 +1,68 @@
+"""Tests du prix estimé (scripts/risk_price.py). Aucun réseau."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import risk_price as rp  # noqa: E402
+
+INDEPENDENT = np.eye(3)
+
+
+def test_beta_cdf_known_values():
+    assert rp.beta_cdf(0.3, 1, 1) == pytest.approx(0.3)
+    assert rp.beta_cdf(0.5, 4.5, 4.5) == pytest.approx(0.5)
+    # Beta(2, 3) : F(x) = 6x² - 8x³ + 3x⁴
+    assert rp.beta_cdf(0.4, 2, 3) == pytest.approx(6 * 0.16 - 8 * 0.064 + 3 * 0.0256)
+
+
+def test_prudence_shrinks_with_more_years():
+    assert rp.prudent_probability(9, 45) - 0.2 > rp.prudent_probability(90, 450) - 0.2 > 0
+
+
+def test_event_never_seen_is_not_free():
+    assert rp.price(0, 45, 0, INDEPENDENT, 0.5)["total"] > 0
+
+
+def test_price_rises_as_zone_fills_and_parts_add_up():
+    totals = []
+    for fill in (0.0, 0.25, 0.5, 0.75, 1.0):
+        quote = rp.price(9, 45, 0, INDEPENDENT, fill)
+        assert quote["total"] == pytest.approx(
+            sum(v for name, v in quote.items() if name != "total"))
+        totals.append(quote["total"])
+    assert totals == sorted(totals) and totals[0] < totals[-1]
+
+
+def test_same_risk_everywhere_costs_full_capital():
+    assert rp.capital_load(0, 0.4, np.ones((3, 3)), 0.1) == pytest.approx(rp.LAMBDA * 0.4)
+
+
+def test_dry_first_month_costs_more_than_wet():
+    result = rp.build(rp.load_months(rp.OUT_DIR / "chirps_med_monthly_v3.csv"))
+    for cell in result["cells"].values():
+        for drop in (10, 20, 30):
+            hits = [cell["cases"][f"{state}|{drop}"]["k"] for state in ("dry", "normal", "wet")]
+            assert hits == sorted(hits, reverse=True)
+
+
+def test_aube_is_priced_on_april_to_july_and_leaves_other_zones_unchanged():
+    months = rp.load_months(rp.OUT_DIR / "chirps_med_monthly_v3.csv")
+    aube = rp.load_months(rp.OUT_DIR / "aube_monthly_v3.csv")
+    gauges = rp.load_months(rp.OUT_DIR / "aube_meteofrance_monthly.csv")
+    before, result = rp.build(months), rp.build(months)
+    rp.add_local(result, {**months, **aube}, gauges)
+    for key, cell in before["cells"].items():
+        assert result["cells"][key] == cell
+    assert result["backtest"] == before["backtest"]
+    cell = result["cells"]["AUBE|AMJJ"]
+    assert cell["years"] == list(range(1981, cell["years"][-1] + 1))
+    assert cell["mm"][0] == pytest.approx(
+        sum(aube["AUBE", 1981, month] for month in (4, 5, 6, 7)), abs=0.051)
+    assert result["gauges"]["cell"]["years"] == cell["years"]
+    assert len(result["corr"]["AMJJ"]) == len(result["zones"]) == 4
