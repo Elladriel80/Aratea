@@ -29,9 +29,12 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Page autonome, construite par predictor/scripts/build_risk_page.py.
+  // Pages autonomes en français. La première est construite par predictor/scripts/build_risk_page.py.
   async rewrites() {
-    return [{ source: "/secheresse", destination: "/secheresse.html" }];
+    return [
+      { source: "/secheresse", destination: "/secheresse.html" },
+      { source: "/campings-artisans", destination: "/campings-artisans.html" },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -23,6 +23,7 @@ export default function Page({ dict, locale, children }: { dict: Dictionary; loc
         <footer>
           <div className="foot-links">
             <Link href="/roadmap">{dict.footer.roadmap}</Link>
+            {locale === "fr" && <a href="/campings-artisans">Campings et artisans</a>}
             <Link href="/hiver">{dict.footer.winter}</Link>
             <a href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={LINKS.discord} target="_blank" rel="noopener noreferrer">Discord</a>
