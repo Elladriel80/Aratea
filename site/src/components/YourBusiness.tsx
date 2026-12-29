@@ -5,13 +5,13 @@ import { useState } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { averages, fill, money, type Kind } from "@/lib/pool";
 
-const AMOUNTS = [10_000, 50_000, 100_000];
+const AMOUNTS = [1_000, 10_000, 50_000];
 
 /** « Et la vôtre ? » : moyennes des entreprises simulées du même métier et du même continent. */
 export default function YourBusiness({ t, locale }: { t: Dictionary["you"]; locale: Locale }) {
   const [kind, setKind] = useState<Kind>(0);
   const [region, setRegion] = useState(2);
-  const [amount, setAmount] = useState(50_000);
+  const [amount, setAmount] = useState(10_000);
   const a = averages(kind, region);
   const round = (n: number) => money(Math.round(n / 100) * 100, locale);
 

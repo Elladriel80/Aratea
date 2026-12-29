@@ -16,7 +16,7 @@ def tirer(f, plan, graine):
 
 
 if __name__ == "__main__":
-    ev = pd.read_csv(Path(sys.argv[1]) / "candidats_evalues.csv", dtype={"touche": str}, keep_default_na=False)
+    ev = pd.read_csv(Path(sys.argv[1]) / "candidats_evalues.csv", dtype={"touche": str, "touche_avant": str}, keep_default_na=False)
     bons = ev[ev.ecarte == ""].drop_duplicates(["branche", "i", "j"])
     REGIONS = {"Ouest de l'Europe": ouest, "Afrique": lambda f: f[f.continent == "Africa"], "Monde": lambda f: f}
 

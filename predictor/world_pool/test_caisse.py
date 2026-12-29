@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 from caisse import cotisation, simuler
+from prix import frequence, trou
 
 ICI = Path(__file__).parent
 
@@ -19,9 +20,9 @@ def hasard(graine):
     r = random.Random(graine)
     n = r.randint(1, 22)
     risque = r.choice([0.05, 0.2, 0.6])
-    return dict(reglages=dict(prudence=r.choice([0, 100, 300]), taux=r.choice([0, 50, 73]), plafond_emprunt=r.choice([0, 200, 1000])),
+    return dict(reglages=dict(taux=r.choice([0, 50, 73]), plafond_emprunt=r.choice([0, 200, 1000])),
                 annees=list(range(2004, 2004 + n)),
-                membres=[dict(capital=r.randint(1, 50_000_000), touchees_avant=r.randint(0, 7), annees_avant=23,
+                membres=[dict(capital=r.randint(1, 50_000_000), frequence=r.randint(0, 400_000),
                               touche="".join("1" if r.random() < risque else "0" for _ in range(n))) for _ in range(r.randint(1, 60))])
 
 
@@ -51,10 +52,23 @@ def test_membres_avant_preteurs():
 
 def test_caisse_insuffisante_partagee_au_prorata():
     # 550 000 en caisse pour 1 100 000 demandés : chacun reçoit 50 %.
-    m = [dict(capital=100_000_000, touchees_avant=1, annees_avant=2, touche="1"), dict(capital=10_000_000, touchees_avant=1, annees_avant=2, touche="1")]
-    r = simuler(dict(reglages=dict(prudence=0, taux=0, plafond_emprunt=0), annees=[1], membres=m))
+    m = [dict(capital=100_000_000, frequence=500_000, touche="1"), dict(capital=10_000_000, frequence=500_000, touche="1")]
+    r = simuler(dict(reglages=dict(taux=0, plafond_emprunt=0), annees=[1], membres=m))
     assert r["annees"][0]["verse"] == 55_000_000 and r["annees"][0]["caisse"] == 0
 
 
 def test_cotisation_a_la_main():
-    assert cotisation(dict(capital=1_000_000, touchees_avant=0, annees_avant=23), 300) == 56522  # 10 000 x 1/23 x 1,3 = 565,217...
+    assert cotisation(dict(capital=1_000_000, frequence=195_123)) == 195123
+    assert cotisation(dict(capital=1_001, frequence=28_567)) == 29  # 28,595... arrondi au-dessus
+
+
+def test_prudence_toujours_au_dessus_du_risque_et_baisse_avec_les_annees():
+    marges = [frequence(k) / 1e6 - k / 22 for k in range(8)]
+    assert all(m > 0 for m in marges)
+    assert all(frequence(k) < frequence(k + 1) for k in range(8))
+    assert frequence(6, n=44) / 1e6 - 6 / 44 < frequence(3, n=22) / 1e6 - 3 / 22
+
+
+def test_trou_a_la_main():
+    assert trou([5, -8, 2, -4, 20]) == 10  # de 5 à -5
+    assert trou([1, 2, 3]) == 0
