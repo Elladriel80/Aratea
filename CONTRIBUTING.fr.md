@@ -4,6 +4,16 @@
 
 Aratea récompense la valeur travail apportée au projet, sous toute forme : code, donnée, recherche, design, documentation, capital. Le système est **fact-only** : seul ce qui est commité dans Git compte.
 
+## Qui publie les changements
+
+Tout le monde peut participer à Aratea. Vous pouvez proposer une idée, signaler un problème ou préparer une modification sur votre propre copie du projet, puis nous la soumettre.
+
+Aujourd'hui, seul le responsable du projet valide et publie les changements. Aucune proposition n'est intégrée sans son accord.
+
+Chaque changement passe par une proposition relue. Les contrôles automatiques de la partie blockchain se lancent dès que cette partie est modifiée.
+
+Plus tard, des contributeurs réguliers de confiance pourront recevoir le droit de publier. Une relecture obligatoire pourra alors être mise en place.
+
 ## Pas de plateformes de bounty tierces
 
 Aratea possède son propre mécanisme de compensation de la valeur travail à travers les sessions mensuelles de mint du projet (voir [`docs/bounty-mechanism.md`](docs/bounty-mechanism.md) et [`rounds/HOURLY_RATES.md`](rounds/HOURLY_RATES.md)). Ce mécanisme est **interne au projet** et entièrement décrit dans ce dépôt.
