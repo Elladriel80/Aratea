@@ -47,8 +47,8 @@ describe("world pool simulation", () => {
     const pct = Math.round(CONTRIBUTION_PCT);
     const worst = Math.min(...YEARS.map((y) => y.paid));
     expect(FIRMS).toHaveLength(1000);
-    expect(fr.world.facts[0].value).toBe(`52 % → ${worst} %`);
-    expect(en.world.facts[0].value).toBe(`52% → ${worst}%`);
+    expect(fr.world.facts[0].value).toBe(`51 % → ${worst} %`);
+    expect(en.world.facts[0].value).toBe(`51% → ${worst}%`);
     expect(fr.world.facts[1].value).toBe(`${pct} %`);
     expect(en.world.facts[1].value).toBe(`${pct}%`);
   });
@@ -85,7 +85,7 @@ describe("world pool simulation", () => {
     expect(JSON.stringify(en.world.facts)).toMatch(/not a price on offer.*Africa/);
     expect(fr.world.facts[0].label).toMatch(/Sans emprunt, les premières années/);
     expect(en.world.facts[0].label).toMatch(/Without a loan, the first years/);
-    expect(fr.world.limits.join()).toContain("répartition par continent");
+    expect(fr.world.limits.join()).toContain("Banque mondiale, 2019");
     expect(fr.hero.lede).toContain("dans la limite de l'argent en caisse");
     expect(en.hero.lede).toContain("within the limit of the money in the pool");
   });

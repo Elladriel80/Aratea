@@ -8,6 +8,7 @@ Règles :
 - camping : pluie de la haute saison, 30 % au-dessus. Juin à août (nord), décembre à février (sud),
   les 3 mois les plus secs sous les tropiques ;
 - normale, mois et fréquence : seulement 1982 à 2003. Une saison porte l'année où elle finit ;
+- capital : tirage provisoire, remplacé par etape1_capital.py selon le métier et le pays ;
 - lieux écartés : trop secs pour que la règle ait un sens, ou touchés plus d'une année sur trois.
 """
 import sys
