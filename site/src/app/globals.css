@@ -419,3 +419,25 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 0 64
 
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: rgba(94, 234, 212, 0.25); }
+
+/* Articles */
+.article { max-width: 760px; }
+.article section, .article figure { margin: 0 0 44px; }
+.article figure { padding-top: 24px; }
+.winters-head strong { white-space: nowrap; }
+.article h2 { font-family: var(--font-fraunces), serif; font-weight: 500; font-size: 26px; line-height: 1.25; margin: 0 0 14px; }
+.article section p, .article section li { color: var(--fg-dim); font-size: 17px; line-height: 1.65; margin: 0 0 14px; }
+.article section ul { padding-left: 20px; list-style: disc; }
+.article section a { color: var(--teal); }
+.article strong { color: var(--fg); font-weight: 600; }
+.winters { margin-top: 22px; }
+.winters-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.winters ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; list-style: none; padding: 0; margin: 0; }
+.winters li { display: grid; place-items: center; height: 40px; border: 1px solid var(--fg-faint); border-radius: 5px;
+  font-size: 13px; color: var(--fg-dim); }
+.winters li.ok { background: var(--teal); border-color: var(--teal); color: #04231f; font-weight: 600; }
+.winters-key { display: flex; align-items: center; gap: 8px; color: var(--fg-dim); font-size: 14px; }
+.winters-key i { width: 16px; height: 14px; border: 1px solid var(--fg-faint); border-radius: 3px; }
+.winters-key i.ok { background: var(--teal); border-color: var(--teal); }
+.winters-key i:not(.ok) { margin-left: 14px; }
+@media (max-width: 600px) { .winters ul { grid-template-columns: repeat(6, 1fr); } }

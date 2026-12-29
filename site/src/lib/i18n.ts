@@ -279,7 +279,7 @@ export const fr = {
   },
   footer: {
     note: "Aratea n'est pas une assurance au sens du Code des assurances ni de Solvabilité II. C'est un projet de recherche, pré-DAO. Pas de promesse de rendement, pas de spéculation.",
-    roadmap: "Feuille de route", whitepaper: "Livre blanc", meta: "build solo · pré-DAO · contributions ouvertes", updated: "mis à jour",
+    roadmap: "Feuille de route", winter: "Pourquoi pas de prévision", whitepaper: "Livre blanc", meta: "build solo · pré-DAO · contributions ouvertes", updated: "mis à jour",
   },
   wallet: { connect: "Connecter le wallet", connecting: "Connexion…", wrongNet: "Mauvais réseau", switch: "Passer sur Arbitrum Sepolia", disconnect: "Déconnecter", noWallet: "Aucun wallet détecté" },
 };
@@ -562,7 +562,7 @@ export const en: Dictionary = {
   },
   footer: {
     note: "Aratea is not insurance under the French Insurance Code or Solvency II. It is a research project, pre-DAO. No yield promise, no speculation.",
-    roadmap: "Roadmap", whitepaper: "White paper", meta: "solo build · pre-DAO · open contributions", updated: "updated",
+    roadmap: "Roadmap", winter: "Why no forecasts", whitepaper: "White paper", meta: "solo build · pre-DAO · open contributions", updated: "updated",
   },
   wallet: { connect: "Connect wallet", connecting: "Connecting…", wrongNet: "Wrong network", switch: "Switch to Arbitrum Sepolia", disconnect: "Disconnect", noWallet: "No wallet detected" },
 };
