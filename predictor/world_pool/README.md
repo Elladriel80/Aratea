@@ -19,7 +19,7 @@ python etape2_depart.py data          # does the starting year matter?
 
 `data/candidats_evalues.csv` holds every candidate, with the years it was hit. To rebuild
 it from the raw data: `etape1_campings_osm.py`, `etape1_collecte.py`, then
-`etape1_entreprises.py` (also needs `rasterio` and `shapely`). `etape3_site.py` writes
+`etape1_entreprises.py` and `etape1_capital.py` (also need `rasterio`, `shapely` and `pyshp`). `etape3_site.py` writes
 `site/src/lib/world-pool.json` and `etape3_afrique.py` tests the African threshold; both
 need the monthly rainfall file produced by `etape1_collecte.py`.
 
@@ -29,13 +29,15 @@ The pool rule is written in `REGLE-CAISSE.md` (in French) and coded twice, separ
 ## What it does not prove
 
 - The first years are fragile, because the pool starts from zero. Without a loan, aid is
-  cut at least once in 24% of the tests, depending on the starting year.
-- The contribution (16% of the guaranteed capital on average) is a simulation result, not
-  a price on offer.
+  cut at least once in 34% of the tests, depending on the starting year.
+- The contribution (23% of the guaranteed capital on average) is a simulation result, not
+  a price on offer. It is built item by item in `prix.py`, with no fixed margin.
 - No usable rain gauge was found between the Maghreb and South Africa to check the
   satellite data. The result for tropical Africa stays in doubt.
-- Places, split by continent and business sizes are our choices, not a picture of the real
-  economy. No fees and no fraud are counted.
+- The guaranteed amount follows the value one working person produces in each country (see
+  `etape1_capital.py`). Places, split by continent and people per business are our choices,
+  the same everywhere. Fees (20% of the risk) are an assumption, and
+  no fraud is counted.
 
 ## Data sources and licences
 
@@ -44,6 +46,7 @@ The pool rule is written in `REGLE-CAISSE.md` (in French) and coded twice, separ
 | Monthly rainfall, 1981 to 2025 | CHIRPS v3.0, Climate Hazards Center, UC Santa Barbara (FAO copy) | see the CHIRPS site |
 | Rainfed crop area | SPAM 2020 v2.0 Release 2, International Food Policy Research Institute (IFPRI), doi 10.7910/DVN/SWPENT (FAO copy) | Not settled, see below |
 | Campsites (`tourism=camp_site`) | © OpenStreetMap contributors, read through [QLever](https://qlever.dev/osm-planet) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| Value produced per person at work, 2019 | World Bank, World Development Indicators, our calculation (`etape1_valeur_pays.py`) | CC BY 4.0 |
 | Coastlines, countries, towns | Natural Earth | public domain |
 
 The code is under Apache 2.0, like the rest of the repository. The data keep the licences

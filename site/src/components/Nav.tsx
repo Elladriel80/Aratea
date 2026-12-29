@@ -34,7 +34,8 @@ export default function Nav({
   return (
     <nav className={scrolled ? "nav nav-scrolled" : "nav"}>
       <Link className="brand" href="/" aria-label={`Aratea, ${nav.home}`}>
-        <span className="mark">A</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="mark" src="/logo.svg" alt="" width={30} height={30} />
         <span className="name">Aratea</span>
       </Link>
       <div className="nav-links">

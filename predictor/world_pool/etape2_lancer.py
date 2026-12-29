@@ -13,13 +13,14 @@ import pandas as pd
 
 from caisse import simuler
 from etape1_entreprises import APRES, choisir
+from prix import frequence
 
 ICI = Path(__file__).parent
 
 
-def entree(f, prudence=300, plafond=0, taux=50):
-    return dict(reglages=dict(prudence=prudence, taux=taux, plafond_emprunt=plafond), annees=APRES.tolist(),
-                membres=[dict(capital=int(c) * 100, touchees_avant=int(n), annees_avant=22, touche=t)
+def entree(f, prudence=0.75, plafond=0, taux=50):
+    return dict(reglages=dict(taux=taux, plafond_emprunt=plafond), annees=APRES.tolist(),
+                membres=[dict(capital=int(c) * 100, frequence=frequence(int(n), prudence), touche=t)
                          for c, n, t in zip(f.capital, f.touchees_avant, f.touche)])
 
 
@@ -47,18 +48,18 @@ CAS = {"Ouest de l'Europe, agriculture": lambda f: agri(ouest(f)), "Ouest de l'E
 
 if __name__ == "__main__":
     d = Path(sys.argv[1])
-    ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str}, keep_default_na=False)
+    ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str, "touche_avant": str}, keep_default_na=False)
     officiel, tirages = choisir(ev), [choisir(ev, g) for g in range(1, 41)]
     lignes, compares = [], 0
     for nom, filtre in CAS.items():
-        for prudence, plafond in ((300, 0), (300, 200), (200, 0), (100, 0)):
+        for prudence, plafond in ((0.75, 0), (0.75, 200), (0.65, 0), (0.55, 0)):
             e = entree(filtre(officiel), prudence, plafond)
             r = simuler(e)
             assert r == en_js(e), "les deux programmes diffèrent"
             compares += 1
             t = pd.DataFrame([resume(simuler(entree(filtre(x), prudence, plafond))) for x in tirages])
             o = resume(r)
-            lignes.append(dict(cas=nom, prudence=prudence / 10, emprunt=plafond / 10, membres=len(e["membres"]), **o,
+            lignes.append(dict(cas=nom, prudence=round(100 * prudence), emprunt=plafond / 10, membres=len(e["membres"]), **o,
                                pire_40_min=t.pire.min(), pire_40_milieu=t.pire.median(), reduites_40=t.reduites.median(), jamais_reduite_40=(t.reduites == 0).sum()))
     s = pd.DataFrame(lignes).round(3)
     s.to_csv(ICI / "resultats_etape2.csv", index=False)
