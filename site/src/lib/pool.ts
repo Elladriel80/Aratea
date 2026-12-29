@@ -8,9 +8,9 @@ export type Firm = {
   lon: number;
   lat: number;
   kind: Kind;
-  /** Capital garanti, en euros. */
+  /** Capital garanti, en dollars. */
   cover: number;
-  /** Cotisation annuelle, en euros. */
+  /** Cotisation annuelle, en dollars. */
   dues: number;
   /** Rang dans `world.regions` du dictionnaire. */
   region: number;
@@ -61,7 +61,7 @@ export function place(f: Firm, locale: Locale): string {
 
 export function money(n: number, locale: Locale): string {
   const s = Math.round(n).toLocaleString(locale === "fr" ? "fr-FR" : "en-GB").replace(/\u202f/g, "\u00a0");
-  return locale === "fr" ? `${s}\u00a0€` : `€${s}`;
+  return locale === "fr" ? `${s}\u00a0$` : `$${s}`;
 }
 
 export const fill = (text: string, values: Record<string, string | number>) =>
@@ -69,7 +69,7 @@ export const fill = (text: string, values: Record<string, string | number>) =>
 
 export const received = (f: Firm) => f.hits.reduce((sum, hit, y) => sum + (hit ? (f.cover * YEARS[y].paid) / 100 : 0), 0);
 
-/** Moyennes d'un groupe : cotisation pour 100 € garantis, et part des années touchées. */
+/** Moyennes d'un groupe : cotisation pour 100 $ garantis, et part des années touchées. */
 export function averages(kind: Kind, region: number) {
   const group = FIRMS.filter((f) => f.kind === kind && f.region === region);
   const mean = (g: (f: Firm) => number) => group.reduce((s, f) => s + g(f), 0) / group.length;

@@ -1,6 +1,6 @@
 """Construit la page « Prix du manque de pluie » à partir de RISK_PRICE.json.
 
-Tous les prix sont calculés ici, pour 1 € à recevoir ; la page ne fait que
+Tous les prix sont calculés ici, pour 1 $ à recevoir ; la page ne fait que
 multiplier. Le prix affiché pour l'Aube vient de CHIRPS, la mesure qui déclenche
 le paiement ; ``--source gauges`` le remplace par les pluviomètres de Météo-France.
 Un seul seuil est affiché : ``DROP`` de pluie en moins que d'habitude.
