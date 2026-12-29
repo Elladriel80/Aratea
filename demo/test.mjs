@@ -1,15 +1,14 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { parseEther } from "viem";
 import { hardhat } from "viem/chains";
 
 import { compile } from "./chain.mjs";
-import { check, connect, play } from "./robot.mjs";
+import { check, connect, loadClients, play } from "./robot.mjs";
 
 const rpc = "http://127.0.0.1:8549";
-const data = JSON.parse(readFileSync(new URL("data/clients-10.json", import.meta.url), "utf8"));
+const data = loadClients();
 // Clé de test créée pour ce fichier, sans valeur.
 const key = `0x${"11".repeat(32)}`;
 const net = connect({ key, seed: "une phrase de test sans aucune valeur", rpc, chain: hardhat });
@@ -55,7 +54,14 @@ test("joue 5 années, puis reprend et finit, avec les comptes de la simulation",
   await refused(start.pool, "join", [[]]); // inscriptions fermées
   await refused(start.pool, "collectDues", [10n], "0x000000000000000000000000000000000000dEaD"); // inconnu
 
+  // Un arrêt au milieu d'une étape : le robot repart du bon client.
+  const { request } = await net.pub.simulateContract({ account: net.account, address: start.pool, abi: P.abi, functionName: "collectDues", args: [40n] });
+  await net.pub.waitForTransactionReceipt({ hash: await net.wallet.writeContract(request) });
+
   const end = await play(net, data, quiet);
+  const gas = [...start.journal, ...end.journal].map((j) => Number(j.gas));
+  const total = gas.reduce((a, b) => a + b);
+  console.log(`Gaz : ${total} en ${gas.length} opérations, la plus grosse ${Math.max(...gas)}.`);
   assert.equal(end.pool, start.pool);
   assert.equal(end.checkedYears, 22);
   assert.equal((await read(end.pool, "totalDues")) - (await read(end.pool, "totalAid")), BigInt(data.expected.at(-1).pool));
