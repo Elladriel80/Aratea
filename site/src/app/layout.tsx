@@ -1,30 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
 import { getLocale } from "@/lib/i18n";
+import "./fonts.css";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  // The size-adjusted Arial fallback can ghost-paint next to Inter and
-  // make the last letter of a word look doubled (discordd, statusus).
-  adjustFontFallback: false,
-});
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  weight: ["400", "500", "600"],
-  adjustFontFallback: false,
-});
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500"],
-  adjustFontFallback: false,
-});
 
 export const metadata: Metadata = {
   title: "Aratea : s'entraider face au climat, partout dans le monde",
@@ -46,8 +23,12 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${inter.variable} ${fraunces.variable} ${mono.variable}`}>
-      <body className={inter.className}>{children}</body>
+    <html lang={locale}>
+      <head>
+        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
