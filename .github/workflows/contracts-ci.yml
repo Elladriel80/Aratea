@@ -62,7 +62,10 @@ jobs:
           CHANGED="$(git diff --name-only --no-renames "${BASE_SHA}...${HEAD_SHA}")"
           printf '%s\n' "${CHANGED}"
 
-          if printf '%s\n' "${CHANGED}" | grep -Eq '^(contracts/|\.github/workflows/contracts-ci\.yml$)'; then
+          # Pathspecs avoid a pipe into grep. Under pipefail, grep -Eq can
+          # close the pipe early and make a matching file list look like a miss.
+          CONTRACT_CHANGED="$(git diff --name-only --no-renames "${BASE_SHA}...${HEAD_SHA}" -- contracts .github/workflows/contracts-ci.yml)"
+          if [ -n "${CONTRACT_CHANGED}" ]; then
             echo "contracts=true" >> "${GITHUB_OUTPUT}"
           else
             echo "contracts=false" >> "${GITHUB_OUTPUT}"
