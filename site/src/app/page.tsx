@@ -74,6 +74,24 @@ export default async function Home() {
         </Reveal>
       </section>
 
+      {/* LEARN */}
+      <section id="learn" className="sec">
+        <Reveal>
+          <div className="sec-label">{dict.learn.label}</div>
+          <h2 className="sec-title">{dict.learn.title}</h2>
+          <p className="sec-intro">{dict.learn.intro}</p>
+          <div className="grid grid-3">
+            {dict.learn.steps.map((s) => (
+              <div className="card" key={s.h}>
+                <h3>{s.h}</h3>
+                <p>{s.p}</p>
+              </div>
+            ))}
+          </div>
+          <p className="src-note">{dict.learn.note}</p>
+        </Reveal>
+      </section>
+
       {/* YOU */}
       <section id="you" className="sec">
         <Reveal>
