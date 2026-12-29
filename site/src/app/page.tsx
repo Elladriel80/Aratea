@@ -8,9 +8,9 @@ import aube from "@/lib/aube-rain.json";
 import { getDictAndLocale } from "@/lib/i18n";
 import { COLLECTED, FIRMS, YEARS, fill, money, place, received } from "@/lib/pool";
 
-// Exemple de /secheresse, par hectare : 1,4 t perdue à 180 €, et le prix pour couvrir cette perte.
-const LOSS = 252;
-const COST = 84;
+// Exemple de /secheresse, par hectare : 1,4 t perdue à 192 $, et le prix pour couvrir cette perte.
+const LOSS = 269;
+const COST = 90;
 
 // Trois entreprises simulées racontées sur la page, dans l'ordre de `story.cases`.
 const CASES = [304, 643, 829];

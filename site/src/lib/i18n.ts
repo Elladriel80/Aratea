@@ -56,7 +56,7 @@ export const fr = {
       "Les lieux, la répartition par continent et la taille des entreprises sont nos choix, pas une photo de l'économie réelle.",
       "Aucun frais ni aucune fraude ne sont comptés, et une entreprise touchée par la météo n'a pas forcément perdu d'argent.",
     ],
-    sources: "Pluie : CHIRPS v3. Champs : positions tirées au sort d'après SPAM 2020 (IFPRI), qui n'est pas responsable de cette analyse. Villes et côtes : Natural Earth. Campings : © les contributeurs d'OpenStreetMap. Positions arrondies à environ 25 km.",
+    sources: "Pluie : CHIRPS v3. Champs : positions tirées au sort d'après SPAM 2020 (IFPRI), qui n'est pas responsable de cette analyse. Villes et côtes : Natural Earth. Campings : © les contributeurs d'OpenStreetMap. Positions arrondies à environ 25 km. Montants simulés en dollars américains, sans conversion.",
   },
   story: {
     label: "leur histoire",
@@ -191,7 +191,7 @@ export const fr = {
     ],
     note: "Pas de levée de fonds, pas de date promise au-delà de la saison de démonstration. L'état à jour est dans le dépôt GitHub.",
   },
-  stats: { years: "années de pluie mesurées dans l'Aube", dry: "années très sèches sur cette période", loss: "perdus par hectare une année très sèche (exemple : 1,4 t à 180 €)", cost: "par hectare et par an pour couvrir cette perte" },
+  stats: { years: "années de pluie mesurées dans l'Aube", dry: "années très sèches sur cette période", loss: "perdus par hectare une année très sèche (exemple : 1,4 t à 192 $)", cost: "par hectare et par an pour couvrir cette perte" },
   status: {
     label: "où en est le projet",
     title: "Du monde entier au champ, quatre essais.",
@@ -268,6 +268,7 @@ export const fr = {
       "no-nonce": "Aucune demande en cours. Régénère le message.",
       "bad-signature": "Signature illisible ou invalide.",
       "address-mismatch": "La signature ne correspond pas à l'adresse connectée.",
+      "already-registered": "Ce compte est déjà inscrit avec cette adresse. Il n'y a rien à faire.",
       "pr-failed": "La création de la PR a échoué. Réessaie plus tard.",
       oauth_state: "Connexion GitHub invalide (lien expiré ou rejoué). Réessaie.",
       oauth_failed: "La connexion GitHub a échoué. Réessaie.",
@@ -338,7 +339,7 @@ export const en: Dictionary = {
       "The places, the split by continent and the size of the businesses are our choices, not a picture of the real economy.",
       "No fees and no fraud are counted, and a business hit by the weather has not necessarily lost money.",
     ],
-    sources: "Rainfall: CHIRPS v3. Fields: positions drawn at random from SPAM 2020 (IFPRI), which is not responsible for this analysis. Cities and coastlines: Natural Earth. Campsites: © OpenStreetMap contributors. Positions rounded to about 25 km.",
+    sources: "Rainfall: CHIRPS v3. Fields: positions drawn at random from SPAM 2020 (IFPRI), which is not responsible for this analysis. Cities and coastlines: Natural Earth. Campsites: © OpenStreetMap contributors. Positions rounded to about 25 km. Simulated amounts in US dollars, not converted.",
   },
   story: {
     label: "their story",
@@ -473,7 +474,7 @@ export const en: Dictionary = {
     ],
     note: "No fundraising, no promised date beyond the demonstration season. The current state is in the GitHub repository.",
   },
-  stats: { years: "years of rain measured in the Aube", dry: "very dry years over that period", loss: "lost per hectare in a very dry year (example: 1.4 t at €180)", cost: "per hectare per year to cover that loss" },
+  stats: { years: "years of rain measured in the Aube", dry: "very dry years over that period", loss: "lost per hectare in a very dry year (example: 1.4 t at $192)", cost: "per hectare per year to cover that loss" },
   status: {
     label: "where the project stands",
     title: "From the whole world to one field, four trials.",
@@ -550,6 +551,7 @@ export const en: Dictionary = {
       "no-nonce": "No pending request. Generate the message again.",
       "bad-signature": "Unreadable or invalid signature.",
       "address-mismatch": "The signature does not match the connected address.",
+      "already-registered": "This account is already registered with this address. Nothing to do.",
       "pr-failed": "Opening the PR failed. Try again later.",
       oauth_state: "Invalid GitHub sign-in (expired or replayed link). Try again.",
       oauth_failed: "GitHub sign-in failed. Try again.",

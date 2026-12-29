@@ -88,7 +88,7 @@ if __name__ == "__main__":
     sortie = dict(
         contributionPct=round(100 * resume(r)["cotisation"], 1), collected=round(r["recettes"] / 100), years=annees,
         countries=noms_pays, towns=noms_villes,
-        # lon, lat, activité (0 champ, 1 chantier, 2 camping), capital garanti €, cotisation €, continent, pays, ville, km,
+        # lon, lat, activité (0 champ, 1 chantier, 2 camping), capital garanti $, cotisation $, continent, pays, ville, km,
         # mois de début (1 à 12), pluie habituelle mm, années touchées (binaire, 2004 en premier), écart de pluie par année %
         firms=lignes,
         land=trace([p for p, _ in pays], 0.12, 0.12),

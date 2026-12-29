@@ -1,7 +1,11 @@
 # Security audit 2026-05-11 — action handoff
 
+> **Document archivé (29 décembre 2026).** Les rotations ci-dessous ont été faites le 12 mai 2026, voir [`SECURITY-rotation-log.md`](SECURITY-rotation-log.md). Aucun ancien secret listé ici n'est encore valable.
+>
+> *Archived. The rotations below were done on 12 May 2026, see the rotation log.*
+
 Ce document accompagne le PR `security/audit-2026-05-11`. Il liste **ce
-qui a été corrigé en code** et **ce qui te reste à faire manuellement**
+qui a été corrigé en code** et **ce qui restait à faire manuellement** en mai 2026
 (rotations + paramètres GitHub).
 
 ---
@@ -24,37 +28,35 @@ qui a été corrigé en code** et **ce qui te reste à faire manuellement**
 
 ---
 
-## 🔴 À faire AUJOURD'HUI (rotations)
+## ✅ Rotations, faites le 12 mai 2026
 
 L'audit recommande la rotation **inconditionnelle**, même si l'historique git est propre, parce que les `.env` sont restés sur disque sur une machine syncée GitHub Desktop. Le PR ne peut PAS tourner ces secrets à ta place — c'est manuel.
 
 Procédure détaillée : [`docs/SECURITY-rotation-procedure.md`](SECURITY-rotation-procedure.md). Résumé exécutif ci-dessous.
 
-- [ ] **Pinata** :
-  - [ ] Activer 2FA sur le compte (le JWT actuel a `mfa_enabled: false`).
-  - [ ] Générer une nouvelle scoped key avec permissions limitées
+- [x] **Pinata** :
+  - [x] Activer 2FA sur le compte (l'ancien JWT avait `mfa_enabled: false`).
+  - [x] Générer une nouvelle scoped key avec permissions limitées
         (`pinFileToIPFS` + `pinList` uniquement, **pas** `unpin`).
-  - [ ] Expiration à 90 jours.
-  - [ ] Update `contracts/.env` local + repo secret `PINATA_JWT` si présent.
-  - [ ] Révoquer l'ancien JWT depuis le dashboard Pinata.
-- [ ] **Discord** : reset des 3 webhooks
+  - [x] Expiration à 90 jours.
+  - [x] Update `contracts/.env` local + repo secret `PINATA_JWT` si présent.
+  - [x] Révoquer l'ancien JWT depuis le dashboard Pinata.
+- [x] **Discord** : reset des 3 webhooks
       (`DISCORD_WEBHOOK_BUILD_LOG`, `DISCORD_WEBHOOK_PREDICTIONS`,
       `DISCORD_WEBHOOK_PNL_TRACKER`) **et** du repo secret
       `DISCORD_WEBHOOK_URL` côté CI.
-- [ ] **Etherscan V2** : régénérer la clé (`<ancienne clé, révoquée le 2026-05-12>`) depuis [etherscan.io/myapikey](https://etherscan.io/myapikey). Optionnel : utiliser deux clés distinctes pour Etherscan et Arbiscan (P3-2).
+- [x] **Etherscan V2** : régénérer la clé (`<ancienne clé, révoquée le 2026-05-12>`) depuis [etherscan.io/myapikey](https://etherscan.io/myapikey). Optionnel : utiliser deux clés distinctes pour Etherscan et Arbiscan (P3-2).
 
 ---
 
-## 🟠 À faire CETTE SEMAINE
+## Réglages
 
-### GitHub Security settings (5 min, gratuit)
+### Réglages de sécurité GitHub (état lu le 29 décembre 2026)
 
-`Settings → Code security and analysis` :
-- [ ] **Secret scanning** : ON
-- [ ] **Push protection** : ON (bloque les futurs commits avec secret reconnu)
-- [ ] **Dependabot alerts** : ON
-- [ ] **Dependabot security updates** : ON
-- [ ] **CodeQL** : will run automatically once `.github/workflows/codeql.yml` lands sur main.
+- [x] **Secret scanning** : activé
+- [x] **Push protection** : activée (bloque les commits avec un secret reconnu)
+- [x] **Dependabot** : mises à jour hebdomadaires, réglées dans `.github/dependabot.yml`.
+- [x] **CodeQL** : `.github/workflows/codeql.yml` est sur `main`.
 
 Référence : I-2 dans l'audit.
 
@@ -62,7 +64,7 @@ Référence : I-2 dans l'audit.
 
 ```bash
 pip install pre-commit
-cd "C:\Users\Jean-Sébastien\Documents\Claude\Projects\Assurance décentralisée (1)\aratea"
+cd aratea
 pre-commit install
 ```
 
@@ -78,7 +80,7 @@ Si tu fais ça, il faudra adapter le chargement dans `contracts/script/*.s.sol` 
 
 ## 🟡 À faire CE MOIS
 
-- [ ] **Branch protection sur `main`** (I-3) : `Settings → Branches → Add rule for main`. Cocher *Require pull request before merging*, *Require status checks*, *Require signed commits*. Une fois activé, force-pushes et merges direct sont bloqués.
+- [x] **Protection de `main`** (I-3) : active, lue le 29 décembre 2026. Pull request obligatoire, suppression et force-push bloqués, historique linéaire, deux contrôles obligatoires (« Build, format-check, test, coverage » et « Slither static analysis »). Les commits signés ne sont pas exigés.
 - [ ] **Vérifier `predictor/.env.example`** (P3-4) — confirmer que l'avertissement « Never commit this file with real values » est explicite. Ajouter si manquant.
 - [ ] **Sequencing de la rotation Pinata** : caler un rappel calendar trimestriel pour rotation routinière.
 
@@ -96,13 +98,7 @@ Si tu fais ça, il faudra adapter le chargement dans `contracts/script/*.s.sol` 
 
 Une fois ce PR mergé et les actions manuelles effectuées :
 
-```bash
-# Sanity check : les anciens secrets sont bien morts
-curl -X POST -H "Content-Type: application/json" \
-  -d '{"content":"rotation test"}' \
-  "https://discord.com/api/webhooks/1503063500061413617/m9mVtGKA..."
-# Doit retourner 404 ou 401 (webhook invalide) — sinon la rotation n'est pas faite.
-```
+Les anciens webhooks Discord ont été supprimés puis recréés le 12 mai 2026, ce qui les rend inutilisables (voir le journal des rotations).
 
 ```bash
 # Sanity check : le pre-commit attrape bien un faux secret
