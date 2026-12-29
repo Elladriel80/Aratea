@@ -21,9 +21,8 @@ Prochaines étapes, dans cet ordre :
 
 1. Indice et tarif CHIRPS pour la Méditerranée
    (`predictor/scripts/med_index_pricing.py`, pas encore dans ce dépôt).
-2. Spec de règlement on-chain : écrite
-   ([`docs/SETTLEMENT-SPEC.fr.md`](docs/SETTLEMENT-SPEC.fr.md)).
-   Le contrat de démonstration est dans `contracts/` et n'est pas déployé.
+2. Règlement on-chain : l'essai sur la Méditerranée est retiré. La
+   démonstration de la caisse commune est dans `demo/`.
 3. Saison de démonstration DJF 2026-27. Souscription papier close le
    30 novembre 2026. Règlement en avril 2027 sur le CHIRPS v3.0 final.
    Testnet uniquement. Zéro argent réel.
@@ -50,9 +49,8 @@ Next steps, in this order:
 
 1. CHIRPS index and price for the Mediterranean
    (`predictor/scripts/med_index_pricing.py`, not in this repo yet).
-2. On-chain settlement spec: written
-   ([`docs/SETTLEMENT-SPEC.md`](docs/SETTLEMENT-SPEC.md)).
-   The demonstration contract is in `contracts/` and is not deployed.
+2. On-chain settlement: the Mediterranean trial is removed. The shared
+   pool demonstration is in `demo/`.
 3. DJF 2026-27 demonstration season. Paper subscription closed on
    30 November 2026. Settlement in April 2027 on CHIRPS v3.0 final.
    Testnet only. Zero real money.
