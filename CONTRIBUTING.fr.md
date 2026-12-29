@@ -2,6 +2,12 @@
 
 > [Read in English](CONTRIBUTING.md)
 
+## Qui publie les changements
+Tout le monde peut participer à Aratea. Vous pouvez proposer une idée, signaler un problème ou préparer une modification sur votre propre copie du projet, puis nous la soumettre.
+Aujourd'hui, seul le responsable du projet valide et publie les changements. Aucune proposition n'est intégrée sans son accord.
+Chaque changement passe par une proposition relue. Les contrôles automatiques de la partie blockchain se lancent dès que cette partie est modifiée.
+Plus tard, des contributeurs réguliers de confiance pourront recevoir le droit de publier. Une relecture obligatoire pourra alors être mise en place.
+
 Aratea récompense la valeur travail apportée au projet, sous toute forme : code, donnée, recherche, design, documentation, capital. Le système est **fact-only** : seul ce qui est commité dans Git compte.
 
 ## Pas de plateformes de bounty tierces

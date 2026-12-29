@@ -7,9 +7,7 @@ on:
       - 'contracts/**'
       - '.github/workflows/contracts-ci.yml'
   pull_request:
-    paths:
-      - 'contracts/**'
-      - '.github/workflows/contracts-ci.yml'
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,41 +17,121 @@ defaults:
     working-directory: contracts
 
 jobs:
+  detect-contract-changes:
+    name: Detect contract changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      contracts: ${{ steps.detect.outputs.contracts }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+
+      - name: Detect contract changes
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          # Push events already use path filters, so the full checks must run.
+          if [ "${EVENT_NAME}" != "pull_request" ]; then
+            echo "contracts=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          if [ -z "${BASE_SHA}" ] || [ -z "${HEAD_SHA}" ]; then
+            echo "Missing pull request SHAs; refusing to skip contract checks." >&2
+            exit 1
+          fi
+
+          if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "${BASE_SHA}"
+          fi
+          if ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "${HEAD_SHA}"
+          fi
+
+          CHANGED="$(git diff --name-only --no-renames "${BASE_SHA}...${HEAD_SHA}")"
+          printf '%s\n' "${CHANGED}"
+
+          if printf '%s\n' "${CHANGED}" | grep -Eq '^(contracts/|\.github/workflows/contracts-ci\.yml$)'; then
+            echo "contracts=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "contracts=false" >> "${GITHUB_OUTPUT}"
+          fi
+
   build-and-test:
     name: Build, format-check, test, coverage
+    needs: detect-contract-changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Decide whether contract checks must run
+        id: gate
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DETECT_RESULT: ${{ needs.detect-contract-changes.result }}
+          CONTRACTS: ${{ needs.detect-contract-changes.outputs.contracts }}
+        run: |
+          set -euo pipefail
+          # Skip only when detection succeeded and reported no contract changes.
+          # Any other outcome runs the full checks so a detection failure cannot
+          # silently skip them.
+          if [ "${EVENT_NAME}" = "pull_request" ] && [ "${DETECT_RESULT}" = "success" ] && [ "${CONTRACTS}" = "false" ]; then
+            echo "run=false" >> "${GITHUB_OUTPUT}"
+            echo "No changes under contracts/ or contracts-ci.yml. Skipping Foundry checks."
+          else
+            echo "run=true" >> "${GITHUB_OUTPUT}"
+            echo "Running full contract checks."
+          fi
+
       - name: Checkout
+        if: steps.gate.outputs.run == 'true'
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           submodules: recursive
 
       - name: Install Foundry
+        if: steps.gate.outputs.run == 'true'
         uses: foundry-rs/foundry-toolchain@908c540300062bd5a7e473851cdb4282204cee09 # v1.9.1
         with:
           version: v1.7.1 # pinné — "stable" dérive et casse forge fmt --check (cf. runs #55-#63)
 
       - name: Install dependencies (forge install)
+        if: steps.gate.outputs.run == 'true'
         run: |
           forge install --no-git foundry-rs/forge-std@v1.9.4
           forge install --no-git OpenZeppelin/openzeppelin-contracts@v5.1.0
 
       - name: Format check
+        if: steps.gate.outputs.run == 'true'
         run: forge fmt --check
 
       - name: Build
+        if: steps.gate.outputs.run == 'true'
         run: forge build --sizes
 
       - name: Run tests
+        if: steps.gate.outputs.run == 'true'
         run: forge test -vvv
 
       - name: Coverage report
+        if: steps.gate.outputs.run == 'true'
         run: forge coverage --report summary --report lcov
         continue-on-error: true
 
       - name: Upload coverage artifact
-        if: always()
+        if: always() && steps.gate.outputs.run == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: coverage-lcov
@@ -62,25 +140,50 @@ jobs:
 
   static-analysis:
     name: Slither static analysis
+    needs: detect-contract-changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Decide whether contract checks must run
+        id: gate
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DETECT_RESULT: ${{ needs.detect-contract-changes.result }}
+          CONTRACTS: ${{ needs.detect-contract-changes.outputs.contracts }}
+        run: |
+          set -euo pipefail
+          # Skip only when detection succeeded and reported no contract changes.
+          # Any other outcome runs the full checks so a detection failure cannot
+          # silently skip them.
+          if [ "${EVENT_NAME}" = "pull_request" ] && [ "${DETECT_RESULT}" = "success" ] && [ "${CONTRACTS}" = "false" ]; then
+            echo "run=false" >> "${GITHUB_OUTPUT}"
+            echo "No changes under contracts/ or contracts-ci.yml. Skipping Slither."
+          else
+            echo "run=true" >> "${GITHUB_OUTPUT}"
+            echo "Running full Slither analysis."
+          fi
+
       - name: Checkout
+        if: steps.gate.outputs.run == 'true'
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           submodules: recursive
 
       - name: Install Foundry
+        if: steps.gate.outputs.run == 'true'
         uses: foundry-rs/foundry-toolchain@908c540300062bd5a7e473851cdb4282204cee09 # v1.9.1
         with:
           version: v1.7.1 # pinné — "stable" dérive et casse forge fmt --check (cf. runs #55-#63)
 
       - name: Install dependencies (forge install)
+        if: steps.gate.outputs.run == 'true'
         run: |
           forge install --no-git foundry-rs/forge-std@v1.9.4
           forge install --no-git OpenZeppelin/openzeppelin-contracts@v5.1.0
 
       - name: Run Slither
+        if: steps.gate.outputs.run == 'true'
         uses: crytic/slither-action@f197989dea5b53e986d0f88c60a034ddd77ec9a8 # v0.4.0
         id: slither
-       

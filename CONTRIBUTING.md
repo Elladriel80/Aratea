@@ -2,6 +2,12 @@
 
 > [Lire en français](CONTRIBUTING.fr.md)
 
+## Who publishes changes
+Anyone can take part in Aratea. You can suggest an idea, report a problem, or prepare a change on your own copy of the project and submit it to us.
+Today, only the project maintainer approves and publishes changes. No proposal is included without their agreement.
+Every change goes through a reviewed proposal. The automatic checks for the blockchain part run whenever that part is changed.
+Later on, trusted regular contributors may be given the right to publish. A mandatory review may then be put in place.
+
 Aratea rewards labor value brought to the project, in any form: code, data, research, design, documentation, capital. The system is **fact-only**: only what is committed to Git counts.
 
 ## No third-party bounty platforms
