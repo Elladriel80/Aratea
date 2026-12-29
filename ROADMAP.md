@@ -102,8 +102,7 @@ Module-level checkpoints, observable in the repo:
   diagnosis report. See [`predictor/docs/rapport-split-temporel-2026-05-14.md`](predictor/docs/rapport-split-temporel-2026-05-14.md).
 - **Daily autonomous routine** — finalize settled runs, capture
   qualifying J+1 events, rebuild dashboard manifest, commit + push.
-  The 18:00 UTC schedule is paused since 8 December 2026 (manual
-  `workflow_dispatch` only). See [`.github/workflows/daily-trading.yml`](.github/workflows/daily-trading.yml) +
+  The 18:00 UTC schedule is paused since 8 December 2026 and its robot was removed on 29 December 2026. See
   [`predictor/scripts/daily_auto.py`](predictor/scripts/daily_auto.py).
 
 ### In flight

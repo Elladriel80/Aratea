@@ -26,7 +26,7 @@ import { writeFileSync, existsSync, readFileSync, appendFileSync } from 'node:fs
 const TAG = process.env.GIT_TAG;
 const REPO_URL = process.env.REPO_URL || '';
 const PROJECT_NAME = process.env.PROJECT_NAME || 'Aratea';
-const PROJECT_TAGLINE = process.env.PROJECT_TAGLINE || 'Decentralized prediction markets for weather risk';
+const PROJECT_TAGLINE = process.env.PROJECT_TAGLINE || 'An international mutual against weather risks. In testing, no real money';
 
 if (!TAG) {
   console.error('GIT_TAG environment variable is required.');

@@ -12,10 +12,9 @@ délai d'un mois ou plus, donc la fenêtre de souscription ferme un mois
 avant le début de saison. Cela protège de l'antisélection.
 
 Le prédicteur Kalshi est en pause. Kalshi était un terrain d'entraînement.
-Le champion est le prix du marché. Rien à gagner à continuer. Le cron
-de `.github/workflows/daily-trading.yml` est retiré. Un lancement manuel
-(`workflow_dispatch`) reste possible. Aucun code ni aucune donnée n'a été
-supprimé. Aucun argent réel. Ce n'est pas une assurance régulée : c'est
+Le champion est le prix du marché. Rien à gagner à continuer. Les robots
+`daily-trading` et `station-truth` sont retirés le 29 décembre 2026. Les
+résultats passés restent dans `predictor/runs`. Aucun argent réel. Ce n'est pas une assurance régulée : c'est
 un projet personnel de R&D vers une mutuelle climatique paramétrique.
 
 Prochaines étapes, dans cet ordre :
@@ -42,8 +41,8 @@ the season starts. That protects against adverse selection.
 
 The Kalshi predictor is paused. Kalshi was a training ground. The
 champion is the market price. There is nothing to gain by continuing.
-The cron in `.github/workflows/daily-trading.yml` is removed. A manual
-`workflow_dispatch` remains possible. No code and no data were deleted.
+The `daily-trading` and `station-truth` robots were removed on
+29 December 2026. Past results stay in `predictor/runs`.
 No real money. This is not regulated insurance: it is a personal R&D
 project toward a parametric climate mutual.
 
@@ -336,7 +335,6 @@ Stack: Next.js 15 + React 19, TypeScript strict, viem 2.x, Tailwind. No backend,
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
-| `daily-trading.yml` | manual `workflow_dispatch` only (cron paused 2026-12-08) | Predictor + Kalshi paper bets, on demand |
 | `contracts-ci.yml` | push/PR on `contracts/**` | forge build + test + coverage + Slither |
 | `dashboard-ci.yml` | push/PR on `dashboard/**` | typecheck + Next.js build |
 | `security-scan.yml` | push/PR | gitleaks secret scan, SHA-pinned (PR #161) |
