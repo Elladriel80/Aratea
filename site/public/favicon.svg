@@ -1,16 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aratea">
-  <rect width="64" height="64" rx="12" fill="#0a0e0a"/>
-  <!-- Shield outline -->
-  <path d="M32 8 L52 14 L52 30 C52 44 42 52 32 56 C22 52 12 44 12 30 L12 14 Z"
-        fill="none" stroke="#4ade80" stroke-width="3" stroke-linejoin="round"/>
-  <!-- Rising chart line -->
-  <path d="M17 40 L24 33 L31 28 L40 19"
-        fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Arrow head -->
-  <path d="M34 19 L40 19 L40 25"
-        fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Three interlocked rings (mutualization) -->
-  <circle cx="23" cy="46" r="4" fill="none" stroke="#4ade80" stroke-width="2"/>
-  <circle cx="32" cy="48" r="4" fill="none" stroke="#4ade80" stroke-width="2"/>
-  <circle cx="41" cy="46" r="4" fill="none" stroke="#4ade80" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Aratea, Globe protégé</title>
+  <defs>
+    <linearGradient id="p2f-globe" x1="34" y1="28" x2="90" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0e2c5e"/>
+    </linearGradient>
+    <linearGradient id="p2f-crest" x1="20" y1="10" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="46%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1b4fb0"/>
+    </linearGradient>
+    <linearGradient id="p2f-orbit" x1="15" y1="42" x2="95" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="35%" stop-color="#56b6f7"/>
+      <stop offset="100%" stop-color="#153e82"/>
+    </linearGradient>
+    <clipPath id="p2f-clip">
+      <circle cx="62" cy="57" r="26.5"/>
+    </clipPath>
+    <mask id="p2f-gmask">
+      <rect x="0" y="0" width="128" height="128" fill="white"/>
+      <path d="M 27 50 C 44 69, 68 74, 88 68" stroke="black" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#0a0e13" stroke="#1f2c3a" stroke-width="2"/>
+  <g transform="translate(10 10) scale(0.84375)">
+    <g mask="url(#p2f-gmask)">
+      <circle cx="62" cy="57" r="26.5" fill="url(#p2f-globe)"/>
+      <g clip-path="url(#p2f-clip)" transform="rotate(-12 62 57)">
+        <path d="M 30 43 C 48 34, 76 34, 94 44 L 94 53 C 76 43.5, 48 43.5, 30 52 Z" fill="#5eead4"/>
+      </g>
+    </g>
+    <path d="M 21 35
+             C 34 14, 59 7.5, 87 13.5
+             C 104 17.5, 114 28, 114 45
+             C 114 78, 95 105, 64 121
+             C 62 122, 61 119, 63 117
+             C 84 99, 96 75, 96 48
+             C 96 34, 86 25, 70 23.5
+             C 51 22, 35 28, 23.5 39
+             C 21.5 41, 19.5 37.5, 21 35 Z"
+          fill="url(#p2f-crest)"/>
+    <path d="M 14.5 49
+             C 13.5 79.5, 31.5 104.5, 57.5 118
+             C 59.5 119, 61 116.5, 59 114.5
+             C 41 99, 31 80.5, 31 61.5
+             C 45.5 76, 68.5 81, 91.5 70.5
+             C 94 69.3, 93 66.5, 90 67.2
+             C 68.5 72, 46 64.5, 29.5 46
+             C 23.5 39.5, 15 41, 14.5 49 Z"
+          fill="url(#p2f-orbit)"/>
+  </g>
 </svg>
