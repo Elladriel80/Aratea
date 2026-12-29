@@ -1,0 +1,196 @@
+// Robot de la démonstration : il signe pour des clients simulés et joue les années, sur un réseau de test.
+//
+//   node robot.mjs check   lit le tarif du réseau et le solde, n'envoie rien
+//   node robot.mjs play    crée la caisse si besoin, puis joue toutes les années restantes
+//
+// Le robot peut être relancé : il reprend là où la caisse en est sur la blockchain.
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import {
+  createPublicClient,
+  createWalletClient,
+  encodePacked,
+  formatEther,
+  getContractAddress,
+  http,
+  keccak256,
+  parseEventLogs,
+  parseSignature,
+  toHex,
+} from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { arbitrumSepolia, hardhat } from "viem/chains";
+
+import { compile } from "./chain.mjs";
+
+const FOREVER = 2n ** 256n - 1n;
+const GAS_NEEDED = 15_000_000n; // mesuré à 14,3 millions avec 10 clients
+const STEPS = ["collectDues", "postRain", "payAid"];
+const field = ([name, type]) => ({ name, type });
+const AGREEMENT = {
+  Agreement: [
+    ["id", "uint256"], ["wallet", "address"], ["kind", "uint8"],
+    ["normal", "uint32"], ["cover", "uint64"], ["dues", "uint64"],
+  ].map(field),
+};
+const PERMIT = {
+  Permit: [
+    ["owner", "address"], ["spender", "address"], ["value", "uint256"], ["nonce", "uint256"], ["deadline", "uint256"],
+  ].map(field),
+};
+
+/** Une clé par client simulé, tirée de la phrase secrète. */
+export const clientKey = (seed, i) => keccak256(encodePacked(["bytes32", "uint256"], [keccak256(toHex(seed)), BigInt(i)]));
+
+export function connect({ key, seed, rpc, chain }) {
+  if (!/^0x[0-9a-f]{64}$/i.test(key)) throw new Error("La clé du portefeuille de démonstration n'a pas la bonne forme.");
+  if (seed.trim().length < 20) throw new Error("La phrase des clients simulés est trop courte : 20 caractères au moins.");
+  const transport = http(rpc, { timeout: 60_000 });
+  const account = privateKeyToAccount(key);
+  return {
+    account,
+    seed: seed.trim(),
+    chain,
+    pub: createPublicClient({ chain, transport, pollingInterval: chain.id === hardhat.id ? 20 : 1_000 }),
+    wallet: createWalletClient({ chain, transport, account }),
+  };
+}
+
+export async function check({ pub, account }) {
+  const [price, balance] = await Promise.all([pub.getGasPrice(), pub.getBalance({ address: account.address })]);
+  // Le double de la mesure, pour couvrir les hausses et les frais d'envoi des données.
+  const wanted = price * GAS_NEEDED * 2n;
+  return { address: account.address, gasPriceGwei: Number(price) / 1e9, balance, wanted, enough: balance >= wanted };
+}
+
+export async function play(net, data, { firstNonce = 0n, years = Infinity, log = console.log } = {}) {
+  const { pub, wallet, account, seed, chain } = net;
+  if ((await pub.getChainId()) !== chain.id) throw new Error("Ce n'est pas le réseau de test attendu.");
+  const { usd: U, pool: P } = compile();
+  const journal = [];
+  const at = (nonce) => getContractAddress({ from: account.address, nonce });
+  const usd = at(firstNonce);
+  const pool = at(firstNonce + 1n);
+  const exists = async (address) => Boolean(await pub.getCode({ address }));
+  const read = (functionName, args = [], address = pool, abi = P.abi) =>
+    pub.readContract({ address, abi, functionName, args });
+
+  async function done(hash, label) {
+    const receipt = await pub.waitForTransactionReceipt({ hash });
+    if (receipt.status !== "success") throw new Error(`Opération refusée : ${label} (${hash})`);
+    const events = parseEventLogs({ abi: P.abi, logs: receipt.logs.filter((l) => l.address.toLowerCase() === pool.toLowerCase()) });
+    journal.push({ label, tx: hash, block: receipt.blockNumber, gas: receipt.gasUsed, events: events.map((e) => ({ name: e.eventName, ...e.args })) });
+    log(`${label} : ${hash}`);
+  }
+  async function send(functionName, args, label, address = pool, abi = P.abi) {
+    const { request } = await pub.simulateContract({ account, address, abi, functionName, args });
+    await done(await wallet.writeContract(request), label);
+  }
+
+  // 1. Les deux contrats. Leur adresse dépend du portefeuille : on les retrouve sans rien noter ailleurs.
+  const params = [
+    [usd, U, [account.address], "Faux dollar créé"],
+    [pool, P, [usd, account.address, data.firstYear, data.lastYear], "Caisse créée"],
+  ];
+  for (const [k, [address, c, args, label]] of params.entries()) {
+    if (await exists(address)) continue;
+    const nonce = await pub.getTransactionCount({ address: account.address });
+    if (BigInt(nonce) !== firstNonce + BigInt(k)) {
+      throw new Error("Ce portefeuille a déjà servi à autre chose. Il en faut un neuf, réservé à la démonstration.");
+    }
+    await done(await wallet.deployContract({ ...c, args }), label);
+  }
+
+  // 2. Les clients simulés signent leur contrat et l'autorisation de prélever les cotisations.
+  const { clients } = data;
+  const seasons = BigInt(data.lastYear - data.firstYear + 1);
+  const people = clients.map((_, i) => privateKeyToAccount(clientKey(seed, i)));
+  if (!(await read("closed"))) {
+    if ((await read("balanceOf", [people[0].address], usd, U.abi)) === 0n) {
+      const amounts = clients.map((c) => BigInt(c.dues) * seasons);
+      await send("mintBatch", [people.map((p) => p.address), amounts], "Faux dollars distribués", usd, U.abi);
+    }
+    if ((await read("memberCount")) === 0n) {
+      const domain = { version: "1", chainId: chain.id };
+      const list = await Promise.all(
+        clients.map(async (c, i) => {
+          const m = { wallet: people[i].address, kind: c.kind, normal: c.normal, cover: BigInt(c.cover), dues: BigInt(c.dues) };
+          const agreement = await people[i].signTypedData({
+            domain: { ...domain, name: "Aratea Mutual Demo", verifyingContract: pool },
+            types: AGREEMENT, primaryType: "Agreement", message: { id: BigInt(i), ...m },
+          });
+          const { r, s, v } = parseSignature(await people[i].signTypedData({
+            domain: { ...domain, name: "Aratea Demo Dollar", verifyingContract: usd },
+            types: PERMIT, primaryType: "Permit",
+            message: { owner: people[i].address, spender: pool, value: m.dues * seasons, nonce: 0n, deadline: FOREVER },
+          }));
+          return { m, agreement, v: Number(v), r, s };
+        }),
+      );
+      await send("join", [list], `${clients.length} contrats signés`);
+    }
+    await send("close", [], "Inscriptions fermées");
+  }
+
+  // 3. Les années, dans l'ordre : cotisations, pluie, aides. Le contrat dit où il en est.
+  let played = 0;
+  while (played < years) {
+    const year = Number(await read("year"));
+    if (year > data.lastYear) break;
+    for (let step = Number(await read("step")); step < 3; step++) {
+      const rain = clients.map((c) => c.rain[year - data.firstYear]);
+      const args = step === 1 ? [rain] : [BigInt(clients.length)];
+      await send(STEPS[step], args, `${year}, ${["cotisations", "pluie", "aides"][step]}`);
+    }
+    played++;
+  }
+
+  // 4. Les comptes de la blockchain doivent être ceux de la simulation, au centime près.
+  const closed = await pub.getContractEvents({ address: pool, abi: P.abi, eventName: "YearClosed", fromBlock: await firstBlock(pub, journal, pool) });
+  for (const { args } of closed) {
+    const x = data.expected.find((e) => e.year === args.year);
+    if (Number(args.demand) !== x.need || Number(args.paid) !== x.paid || Number(args.pool) !== x.pool) {
+      throw new Error(`Écart avec la simulation en ${args.year}.`);
+    }
+  }
+  return { chainId: chain.id, usd, pool, wallets: people.map((p) => p.address), checkedYears: closed.length, journal };
+}
+
+/** Bloc de création de la caisse, par dichotomie, pour relire ses opérations après une reprise. */
+async function firstBlock(pub, journal, pool) {
+  const mine = journal.find((j) => j.label === "Caisse créée");
+  if (mine) return mine.block;
+  let [low, high] = [0n, await pub.getBlockNumber()];
+  while (low < high) {
+    const mid = (low + high) / 2n;
+    if (await pub.getCode({ address: pool, blockNumber: mid })) high = mid;
+    else low = mid + 1n;
+  }
+  return low;
+}
+
+async function main() {
+  const { DEMO_ROBOT_KEY: key = "", DEMO_CLIENTS_SEED: seed = "", RPC_ARBITRUM_SEPOLIA: rpc } = process.env;
+  const net = connect({ key: key.trim(), seed, rpc: rpc || undefined, chain: arbitrumSepolia });
+  const state = await check(net);
+  console.log(`Portefeuille de démonstration : ${state.address}`);
+  console.log(`Tarif du réseau : ${state.gasPriceGwei} gwei`);
+  console.log(`Solde : ${formatEther(state.balance)} ETH de test. Conseillé pour 10 clients : ${formatEther(state.wanted)}.`);
+  if (process.argv[2] !== "play") return console.log(state.enough ? "Tout est prêt. Rien n'a été envoyé." : "Solde trop bas. Rien n'a été envoyé.");
+  // Une démonstration déjà commencée a besoin de moins : on la laisse finir.
+  const started = await net.pub.getCode({ address: getContractAddress({ from: state.address, nonce: 1n }) });
+  if (!state.enough && !started) throw new Error("Solde trop bas : rien n'a été envoyé.");
+  const data = JSON.parse(readFileSync(new URL("data/clients-10.json", import.meta.url), "utf8"));
+  const result = await play(net, data);
+  writeFileSync("journal.json", JSON.stringify(result, (_, v) => (typeof v === "bigint" ? v.toString() : v)));
+  console.log(`Fini. ${result.checkedYears} années, comptes identiques à la simulation.`);
+  console.log(`Caisse : ${arbitrumSepolia.blockExplorers.default.url}/address/${result.pool}`);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((error) => {
+    // Message court seulement : l'erreur complète peut contenir l'adresse du nœud.
+    console.error(error.shortMessage ?? error.message);
+    process.exit(1);
+  });
+}
