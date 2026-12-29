@@ -57,7 +57,7 @@ def capitaux(cand, codes, valeurs):
 
 if __name__ == "__main__":
     d = Path(sys.argv[1])
-    ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str}, keep_default_na=False)
+    ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str, "touche_avant": str}, keep_default_na=False)
     codes = codes_pays(ev, sys.argv[2])
     ev["capital"] = capitaux(ev, codes, pd.read_csv(ICI / "data" / "valeur_par_personne.csv", index_col="code"))
     ev.to_csv(d / "candidats_evalues.csv", index=False)

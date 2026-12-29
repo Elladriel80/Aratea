@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import aube from "./aube-rain.json";
 import { en, fr } from "./i18n";
+import data from "./world-pool.json";
 import { FIRMS, YEARS, CONTRIBUTION_PCT, place } from "./pool";
 
 describe("homepage copy — 28 Dec 2026 truth", () => {
@@ -47,10 +48,15 @@ describe("world pool simulation", () => {
     const pct = Math.round(CONTRIBUTION_PCT);
     const worst = Math.min(...YEARS.map((y) => y.paid));
     expect(FIRMS).toHaveLength(1000);
-    expect(fr.world.facts[0].value).toBe(`51 % → ${worst} %`);
-    expect(en.world.facts[0].value).toBe(`51% → ${worst}%`);
+    expect(fr.world.facts[0].value).toBe(`55 % → ${worst} %`);
+    expect(en.world.facts[0].value).toBe(`55% → ${worst}%`);
     expect(fr.world.facts[1].value).toBe(`${pct} %`);
     expect(en.world.facts[1].value).toBe(`${pct}%`);
+    const fr1 = (n: number) => String(n).replace(".", ",");
+    const [risk, prudence, fees, reserve] = data.price;
+    expect(fr.world.facts[1].label).toContain(`risque ${fr1(risk)}, prudence ${fr1(prudence)}, frais ${fr1(fees)}, réserve ${fr1(reserve)}`);
+    expect(en.world.facts[1].label).toContain(`risk ${risk}, prudence ${prudence}, fees ${fees}, reserve ${reserve}`);
+    expect(risk + prudence + fees + reserve).toBeCloseTo(CONTRIBUTION_PCT, 0);
   });
 
   it("colours as many businesses as it counts, every year", () => {

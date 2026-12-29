@@ -29,14 +29,15 @@ The pool rule is written in `REGLE-CAISSE.md` (in French) and coded twice, separ
 ## What it does not prove
 
 - The first years are fragile, because the pool starts from zero. Without a loan, aid is
-  cut at least once in 53% of the tests, depending on the starting year.
-- The contribution (19% of the guaranteed capital on average) is a simulation result, not
-  a price on offer.
+  cut at least once in 34% of the tests, depending on the starting year.
+- The contribution (23% of the guaranteed capital on average) is a simulation result, not
+  a price on offer. It is built item by item in `prix.py`, with no fixed margin.
 - No usable rain gauge was found between the Maghreb and South Africa to check the
   satellite data. The result for tropical Africa stays in doubt.
 - The guaranteed amount follows the value one working person produces in each country (see
   `etape1_capital.py`). Places, split by continent and people per business are our choices,
-  the same everywhere. No fees and no fraud are counted.
+  the same everywhere. Fees (20% of the risk) are an assumption, and
+  no fraud is counted.
 
 ## Data sources and licences
 
