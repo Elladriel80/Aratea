@@ -57,9 +57,6 @@ export default async function RootLayout({
               <Link href="/insurance" className="hover:text-accent">
                 {dict.layout.nav.insurance}
               </Link>
-              <Link href="/predictor" className="hover:text-accent text-muted">
-                {dict.layout.nav.predictor}
-              </Link>
               <a
                 href="https://github.com/Elladriel80/aratea"
                 target="_blank"

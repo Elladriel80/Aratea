@@ -65,7 +65,7 @@ de données, c'est l'absence de signal.
 
 ## 4. Conséquence sur la gate Phase B (G1)
 
-La gate d'activation Phase B (cf. `predictor/PHASE_B_SCAFFOLDING.md`, condition G1 :
+La gate d'activation Phase B (cf. `docs/archive/PHASE_B_SCAFFOLDING.md`, condition G1 :
 `edge_confirmed=true` à BSS > 0,05 sur N ≥ 200) **reste non franchie** au 2026-06-02 :
 la climatologie seule donne un BSS négatif. Aucun fichier ne se crée sous
 `predictor/src/seasonal/` tant que G1 n'est pas validée par un prédicteur à edge positif.
