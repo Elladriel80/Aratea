@@ -38,6 +38,11 @@ then rebuild from `predictor/`:
 python scripts/build_risk_page.py ../site/public/secheresse.html
 ```
 
+## Wet season page — `/campings-artisans`
+
+`public/campings-artisans.html`, in French only: wet seasons since 1982 in ten French
+towns. Figures: `../predictor/world_pool/france_saisons_humides.py`.
+
 ## Run
 
 ```bash

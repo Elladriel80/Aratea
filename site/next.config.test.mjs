@@ -1,14 +1,25 @@
 import { describe, it, expect } from "vitest";
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import nextConfig from "./next.config.js";
 
-describe("page sécheresse", () => {
-  it("sert le fichier construit sur /secheresse", async () => {
+describe("pages autonomes", () => {
+  it.each(["secheresse", "campings-artisans"])("sert le fichier sur /%s", async (page) => {
     const rules = await nextConfig.rewrites();
-    expect(rules).toContainEqual({ source: "/secheresse", destination: "/secheresse.html" });
-    expect(existsSync(new URL("./public/secheresse.html", import.meta.url))).toBe(true);
+    expect(rules).toContainEqual({ source: `/${page}`, destination: `/${page}.html` });
+    expect(existsSync(new URL(`./public/${page}.html`, import.meta.url))).toBe(true);
+  });
+
+  it("compte autant d'années en couleur que le texte en annonce", () => {
+    const html = readFileSync(new URL("./public/campings-artisans.html", import.meta.url), "utf8");
+    const towns = JSON.parse(/const D=(\[.*?\]);let/s.exec(html)[1]);
+    expect(towns).toHaveLength(10);
+    for (const t of towns.flatMap((x) => [x.camping, x.chantier])) {
+      expect(t.annees.filter((y) => y < 2004)).toHaveLength(t.avant);
+      expect(t.annees.filter((y) => y >= 2004)).toHaveLength(t.apres);
+      expect(t.k44).toBe(t.avant + t.apres);
+    }
   });
 });
 
