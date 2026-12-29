@@ -12,19 +12,17 @@ délai d'un mois ou plus, donc la fenêtre de souscription ferme un mois
 avant le début de saison. Cela protège de l'antisélection.
 
 Le prédicteur Kalshi est en pause. Kalshi était un terrain d'entraînement.
-Le champion est le prix du marché. Rien à gagner à continuer. Le cron
-de `.github/workflows/daily-trading.yml` est retiré. Un lancement manuel
-(`workflow_dispatch`) reste possible. Aucun code ni aucune donnée n'a été
-supprimé. Aucun argent réel. Ce n'est pas une assurance régulée : c'est
+Le champion est le prix du marché. Rien à gagner à continuer. Les robots
+`daily-trading` et `station-truth` sont retirés le 29 décembre 2026. Les
+résultats passés restent dans `predictor/runs`. Aucun argent réel. Ce n'est pas une assurance régulée : c'est
 un projet personnel de R&D vers une mutuelle climatique paramétrique.
 
 Prochaines étapes, dans cet ordre :
 
 1. Indice et tarif CHIRPS pour la Méditerranée
    (`predictor/scripts/med_index_pricing.py`, pas encore dans ce dépôt).
-2. Spec de règlement on-chain : écrite
-   ([`docs/SETTLEMENT-SPEC.fr.md`](docs/SETTLEMENT-SPEC.fr.md)).
-   Le contrat de démonstration est dans `contracts/` et n'est pas déployé.
+2. Règlement on-chain : l'essai sur la Méditerranée est retiré. La
+   démonstration de la caisse commune est dans `demo/`.
 3. Saison de démonstration DJF 2026-27. Souscription papier close le
    30 novembre 2026. Règlement en avril 2027 sur le CHIRPS v3.0 final.
    Testnet uniquement. Zéro argent réel.
@@ -42,8 +40,8 @@ the season starts. That protects against adverse selection.
 
 The Kalshi predictor is paused. Kalshi was a training ground. The
 champion is the market price. There is nothing to gain by continuing.
-The cron in `.github/workflows/daily-trading.yml` is removed. A manual
-`workflow_dispatch` remains possible. No code and no data were deleted.
+The `daily-trading` and `station-truth` robots were removed on
+29 December 2026. Past results stay in `predictor/runs`.
 No real money. This is not regulated insurance: it is a personal R&D
 project toward a parametric climate mutual.
 
@@ -51,9 +49,8 @@ Next steps, in this order:
 
 1. CHIRPS index and price for the Mediterranean
    (`predictor/scripts/med_index_pricing.py`, not in this repo yet).
-2. On-chain settlement spec: written
-   ([`docs/SETTLEMENT-SPEC.md`](docs/SETTLEMENT-SPEC.md)).
-   The demonstration contract is in `contracts/` and is not deployed.
+2. On-chain settlement: the Mediterranean trial is removed. The shared
+   pool demonstration is in `demo/`.
 3. DJF 2026-27 demonstration season. Paper subscription closed on
    30 November 2026. Settlement in April 2027 on CHIRPS v3.0 final.
    Testnet only. Zero real money.
@@ -336,7 +333,6 @@ Stack: Next.js 15 + React 19, TypeScript strict, viem 2.x, Tailwind. No backend,
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
-| `daily-trading.yml` | manual `workflow_dispatch` only (cron paused 2026-12-08) | Predictor + Kalshi paper bets, on demand |
 | `contracts-ci.yml` | push/PR on `contracts/**` | forge build + test + coverage + Slither |
 | `dashboard-ci.yml` | push/PR on `dashboard/**` | typecheck + Next.js build |
 | `security-scan.yml` | push/PR | gitleaks secret scan, SHA-pinned (PR #161) |

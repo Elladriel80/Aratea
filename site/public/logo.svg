@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Aratea, Globe protégé</title>
+  <defs>
+    <linearGradient id="p2-globe" x1="34" y1="28" x2="90" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2260c4"/>
+      <stop offset="100%" stop-color="#0c2654"/>
+    </linearGradient>
+    <linearGradient id="p2-band1" x1="34" y1="36" x2="90" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="p2-crest" x1="20" y1="10" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="46%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1b4fb0"/>
+    </linearGradient>
+    <linearGradient id="p2-orbit" x1="15" y1="42" x2="95" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="32%" stop-color="#56b6f7"/>
+      <stop offset="72%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#133a7a"/>
+    </linearGradient>
+    <clipPath id="p2-clip">
+      <circle cx="62" cy="57" r="27"/>
+    </clipPath>
+    <mask id="p2-gmask">
+      <rect x="0" y="0" width="128" height="128" fill="white"/>
+      <!-- Clean transparent separation gap where the front orbital ribbon crosses over the globe -->
+      <path d="M 27 50 C 44 69, 68 74, 88 68" stroke="black" stroke-width="11.5" stroke-linecap="round"/>
+      <!-- Meridian negative-space cut rotated with globe -->
+      <g transform="rotate(-12 62 57)">
+        <path d="M 58 26 C 47.5 45, 47.5 69, 58 88 L 63.2 88 C 53.5 69, 53.5 45, 63.2 26 Z" fill="black"/>
+      </g>
+    </mask>
+  </defs>
+    <!-- Inner Stylized Globe with transparent meridian & orbital crossover mask -->
+    <g mask="url(#p2-gmask)">
+      <circle cx="62" cy="57" r="27" fill="url(#p2-globe)"/>
+      <g clip-path="url(#p2-clip)" transform="rotate(-12 62 57)">
+        <path d="M 30 45 C 48 36, 76 36, 94 46 L 94 53 C 76 43.5, 48 43.5, 30 52 Z"
+              fill="url(#p2-band1)" opacity="0.96"/>
+        <path d="M 30 62.5 C 48 54.5, 76 54.5, 94 64 L 94 70.5 C 76 62, 48 62, 30 69.5 Z"
+              fill="#56b6f7" opacity="0.75"/>
+      </g>
+    </g>
+
+    <!-- Sweeping Upper-Right Protective Mantle / Storm Front forming asymmetric shield & crisp tip -->
+    <path d="M 22 35
+             C 34 14.5, 59 8, 86 14
+             C 103 18, 113 28, 113 45
+             C 113 77, 95 104, 64 120
+             C 62 121, 61 118.5, 63 116.5
+             C 84 99, 96 75, 96 48
+             C 96 34, 86 25, 70 23.5
+             C 51 22, 35 28, 24 39
+             C 22 41, 20.5 37.5, 22 35 Z"
+          fill="url(#p2-crest)"/>
+
+    <!-- Counter-sweeping Lower-Left Orbital Shield Band hugging the globe with sleek tapered front tip -->
+    <path d="M 15.5 49
+             C 14.5 79, 32 103.5, 57.5 117
+             C 59.5 118, 61 115.5, 59 113.5
+             C 41 98, 31 80, 31 61.5
+             C 45.5 75.5, 68.5 80.5, 91.5 70
+             C 94 68.8, 93 66.2, 90 66.8
+             C 68.5 71.5, 46 64, 29.5 46
+             C 23.5 39.5, 16 41, 15.5 49 Z"
+          fill="url(#p2-orbit)"/>
+</svg>

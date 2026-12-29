@@ -38,7 +38,7 @@ __Docs__
 
 [release notes](<https://github.com/aratea/aratea/releases/tag/v0.1.0>) · [diff](<https://github.com/aratea/aratea/compare/v0.0.5...v0.1.0>)
 
-_Decentralized prediction markets for weather risk._
+_An international mutual against weather risks. In testing, no real money._
 ```
 
 ### X (≤280 chars)
@@ -69,7 +69,7 @@ __Known limits__
 
 [release notes](<https://github.com/aratea/aratea/releases/tag/v0.1.0-alpha>)
 
-_Decentralized prediction markets for weather risk._
+_An international mutual against weather risks. In testing, no real money._
 ```
 
 ### X
@@ -100,7 +100,7 @@ The predictor is good enough to be the price-taker for a small live pool. Phase 
 
 Full numbers and raw ledger in the repo: [POC report](<https://github.com/aratea/aratea/blob/main/aratea/predictor/reports/2026-05-poc.md>)
 
-_Decentralized prediction markets for weather risk._
+_An international mutual against weather risks. In testing, no real money._
 ```
 
 ### X
@@ -129,7 +129,7 @@ __Next__
 
 PR: <https://github.com/aratea/aratea/pull/42>
 
-_Decentralized prediction markets for weather risk._
+_An international mutual against weather risks. In testing, no real money._
 ```
 
 ### X
@@ -159,7 +159,7 @@ __What we're doing__
 
 Sorry for the noise. The fix and the corrected report will land within 48h.
 
-_Decentralized prediction markets for weather risk._
+_An international mutual against weather risks. In testing, no real money._
 ```
 
 ### X
@@ -193,7 +193,7 @@ __Discord & docs__
 
 What's next: finish the Discord, run the Phase 1 paper backtest end-to-end.
 
-_Decentralized prediction markets for weather risk._
+_An international mutual against weather risks. In testing, no real money._
 ```
 
 ### X

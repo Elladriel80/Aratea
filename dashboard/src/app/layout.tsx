@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Aratea dashboard",
   description: "Aratea: active tracks and on-chain state on the test network",
   robots: { index: false, follow: false },
+  icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
 };
 
 export default async function RootLayout({
@@ -26,11 +27,15 @@ export default async function RootLayout({
           <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
             <Link
               href="/"
-              className="font-mono text-lg font-semibold tracking-tight"
+              className="flex items-center gap-2 font-mono text-lg font-semibold tracking-tight"
             >
-              aratea
-              <span className="text-muted">.</span>
-              <span className="text-accent">dashboard</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="" width={28} height={28} />
+              <span>
+                aratea
+                <span className="text-muted">.</span>
+                <span className="text-accent">dashboard</span>
+              </span>
             </Link>
             <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono">
               <a

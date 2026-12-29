@@ -14,7 +14,7 @@ name: Announce Release
 #
 # Optional repository variables (vars):
 #   PROJECT_NAME                 - Display name (default: "Aratea")
-#   PROJECT_TAGLINE              - Short tagline (default: "Decentralized prediction markets for weather risk")
+#   PROJECT_TAGLINE              - Short tagline (default: "An international mutual against weather risks. In testing, no real money")
 #   ANNOUNCE_DRY_RUN             - "true" to skip actual posting (still prints messages to logs)
 #   ANNOUNCE_DISABLE_X           - "true" to skip X posting (Discord still runs)
 #   ANNOUNCE_DISABLE_DISCORD     - "true" to skip Discord posting (X still runs)
@@ -95,7 +95,7 @@ jobs:
           GIT_TAG: ${{ steps.resolve.outputs.tag }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           PROJECT_NAME: ${{ vars.PROJECT_NAME || 'Aratea' }}
-          PROJECT_TAGLINE: ${{ vars.PROJECT_TAGLINE || 'Decentralized prediction markets for weather risk' }}
+          PROJECT_TAGLINE: ${{ vars.PROJECT_TAGLINE || 'An international mutual against weather risks. In testing, no real money' }}
         run: node .github/scripts/build-announcement.mjs
 
       - name: Post to Discord

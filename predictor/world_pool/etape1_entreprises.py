@@ -8,6 +8,7 @@ Règles :
 - camping : pluie de la haute saison, 30 % au-dessus. Juin à août (nord), décembre à février (sud),
   les 3 mois les plus secs sous les tropiques ;
 - normale, mois et fréquence : seulement 1982 à 2003. Une saison porte l'année où elle finit ;
+- capital : tirage provisoire, remplacé par etape1_capital.py selon le métier et le pays ;
 - lieux écartés : trop secs pour que la règle ait un sens, ou touchés plus d'une année sur trois.
 """
 import sys
@@ -61,8 +62,8 @@ def evaluer(cand, donnees):
                 motif = "trop sec"
             elif t[:len(AVANT)].mean() > 1 / 3:
                 motif = "touché trop souvent"
-        lignes.append((debut + 1, normale, int(round(capital[n], -3)), touche[:len(AVANT)].count("1"), touche[len(AVANT):], motif))
-    return pd.concat([cand.reset_index(drop=True), pd.DataFrame(lignes, columns=["mois_debut", "normale_mm", "capital", "touchees_avant", "touche", "ecarte"])], axis=1)
+        lignes.append((debut + 1, normale, int(round(capital[n], -3)), touche[:len(AVANT)].count("1"), touche[:len(AVANT)], touche[len(AVANT):], motif))
+    return pd.concat([cand.reset_index(drop=True), pd.DataFrame(lignes, columns=["mois_debut", "normale_mm", "capital", "touchees_avant", "touche_avant", "touche", "ecarte"])], axis=1)
 
 
 def choisir(ev, graine=None):

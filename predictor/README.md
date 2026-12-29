@@ -1,13 +1,11 @@
 # Aratea Weather Predictor — Kalshi POC
 
 > **Pause, 8 décembre 2026.** Le prédicteur Kalshi ne tourne plus tout seul.
-> Le cron de `.github/workflows/daily-trading.yml` est retiré. Un lancement
-> manuel (`workflow_dispatch`) reste possible. Le code et les données restent.
+> Son robot est retiré du dépôt depuis le 29 décembre 2026. Le code et les données restent.
 > Le champion est le prix du marché.
 >
 > *Paused, 8 December 2026. The Kalshi predictor no longer runs on a schedule.
-> The cron in `.github/workflows/daily-trading.yml` is removed. A manual
-> `workflow_dispatch` is still possible. Code and data stay. The champion is
+> Its robot was removed on 29 December 2026. Code and data stay. The champion is
 > the market price.*
 
 Moteur prédictif d'Aratea — testé en paper-trading sur les contrats Kalshi snow/rain, avant tout déploiement réel. Cette POC a servi de terrain d'entraînement. Elle ne motive plus la suite du projet : la valeur d'Aratea est un indice CHIRPS transparent et un règlement on-chain.
@@ -93,12 +91,10 @@ python scripts/score_forward.py
 ### Entrypoints du workflow vs ad-hoc / Workflow vs ad-hoc entrypoints
 
 *FR : La séquence ci-dessus est la marche à suivre pour une exploration manuelle.
-Depuis le 8 décembre 2026, il n'y a plus de run quotidien. Le workflow
-`.github/workflows/daily-trading.yml` ne part que si quelqu'un le lance à la main.*
+Depuis le 8 décembre 2026, il n'y a plus de run quotidien.*
 
 *EN : The sequence above is the manual walkthrough. Since 8 December 2026 there
-is no daily run. `.github/workflows/daily-trading.yml` starts only when someone
-dispatches it by hand.*
+is no daily run.*
 
 **Entrypoints du workflow (cron en pause) / Workflow entrypoints (schedule paused) :**
 

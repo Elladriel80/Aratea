@@ -1,11 +1,17 @@
-# Règle de la caisse, version 1
+# Règle de la caisse, version 2
 
 Règle suivie par les deux programmes, `caisse.py` et `caisse.mjs`. Ils sont écrits séparément et doivent donner le même résultat au centime.
 
 Tout est compté en centimes entiers. Les taux sont en pour mille.
 
-**Avant la saison**, pour chaque entreprise :
-cotisation = capital garanti x fréquence passée x (1 + prudence), arrondie au centime supérieur. La fréquence passée vaut au moins une année touchée sur la période.
+**Avant la saison**, le prix de chaque entreprise a quatre postes, sans marge fixe (`prix.py`) :
+
+- **risque** : capital garanti x années touchées / années observées ;
+- **prudence** : on remplace cette fréquence par une valeur plus haute, avec 3 chances sur 4 que la vraie fréquence soit en dessous. Elle baisse quand on a plus d'années ;
+- **frais** : 20 % du risque, une hypothèse. Ils n'entrent pas dans la caisse ;
+- **réserve** : 5 % par an du capital nécessaire, c'est-à-dire du pire trou que la caisse aurait connu sur les années observées. Elle n'entre pas dans la caisse.
+
+Ce qui entre dans la caisse : capital garanti x fréquence prudente (en millionièmes, arrondie au-dessus), arrondi au centime supérieur.
 
 **Chaque année, dans cet ordre :**
 

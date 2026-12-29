@@ -13,9 +13,10 @@ import shapefile
 import shapely
 from shapely.geometry import Point, shape
 
-from caisse import cotisation, simuler
+from caisse import simuler
 from etape1_entreprises import AVANT, choisir, saison
-from etape2_lancer import entree, resume
+from etape2_lancer import entree
+from prix import postes
 
 BRANCHES = ["agricole", "chantier", "camping"]
 DUREE = {"agricole": 4, "chantier": 3, "camping": 3}
@@ -41,10 +42,12 @@ def trace(formes, tolerance, surface):
 
 if __name__ == "__main__":
     d = Path(sys.argv[1])
-    ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str}, keep_default_na=False)
+    ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str, "touche_avant": str}, keep_default_na=False)
     f = choisir(ev)
     e = entree(f)
     r = simuler(e)
+    parts = postes(f)[:4]  # risque, prudence, frais, réserve
+    du = sum(parts)  # ce que paie chaque entreprise ; seuls le risque et la prudence entrent dans la caisse
 
     D = dict(np.load(d / "pluie_mensuelle.npz"))
     rang = {tuple(c): n for n, c in enumerate(D["cases"])}
@@ -76,7 +79,7 @@ if __name__ == "__main__":
         v = int(np.argmin(km))
         ville = (villes[v]["NAME_FR"] or villes[v]["NAME"], villes[v]["NAME_EN"] or villes[v]["NAME"])
         noms = tuple(COURTS.get(q[c], q[c]) for c in ("NAME_FR", "NAME_EN"))
-        lignes.append([round(x.lon, 2), round(x.lat, 2), BRANCHES.index(x.branche), int(x.capital), round(cotisation(e["membres"][k], 300) / 100),
+        lignes.append([round(x.lon, 2), round(x.lat, 2), BRANCHES.index(x.branche), int(x.capital), round(du.iloc[k]),
                        CONTINENTS.index(x.continent), numero(noms_pays, noms), numero(noms_villes, ville),
                        int(km[v]) if np.isfinite(km[v]) else -1, int(x.mois_debut), round(x.normale_mm), x.touche, ecarts[k]])
 
@@ -86,7 +89,9 @@ if __name__ == "__main__":
         sec = int((t.branche == "agricole").sum())
         annees.append(dict(year=a["annee"], dry=sec, wet=len(t) - sec, paid=round(100 * a["verse"] / a["demande"], 1), aid=round(a["verse"] / 100)))
     sortie = dict(
-        contributionPct=round(100 * resume(r)["cotisation"], 1), collected=round(r["recettes"] / 100), years=annees,
+        contributionPct=round(100 * du.sum() / f.capital.sum(), 1), collected=round(du.sum()),
+        # risque, prudence, frais, réserve, pour 100 $ garantis
+        price=[round(100 * p.sum() / f.capital.sum(), 1) for p in parts], years=annees,
         countries=noms_pays, towns=noms_villes,
         # lon, lat, activité (0 champ, 1 chantier, 2 camping), capital garanti $, cotisation $, continent, pays, ville, km,
         # mois de début (1 à 12), pluie habituelle mm, années touchées (binaire, 2004 en premier), écart de pluie par année %
