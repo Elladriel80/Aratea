@@ -34,6 +34,32 @@ updates:
     commit-message:
       prefix: "deps(dashboard)"
 
+  # JavaScript / Next.js — public site
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "deps"
+      - "site"
+    commit-message:
+      prefix: "deps(site)"
+
+  # TypeScript — oracle keeper
+  - package-ecosystem: "npm"
+    directory: "/oracle-poc/keeper"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "deps"
+      - "keeper"
+    commit-message:
+      prefix: "deps(keeper)"
+
   # GitHub Actions — pin third-party actions, catch supply-chain bumps
   - package-ecosystem: "github-actions"
     directory: "/"
