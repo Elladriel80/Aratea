@@ -30,7 +30,7 @@ import { writeFileSync, appendFileSync, existsSync, readFileSync } from 'node:fs
 const PROJECT_NAME = process.env.PROJECT_NAME || 'Aratea';
 const PROJECT_TAGLINE =
   process.env.PROJECT_TAGLINE ||
-  'Marchés prédictifs décentralisés pour le risque météo';
+  'Mutuelle internationale contre les risques météo. En test, sans argent réel';
 // SECURITY: clamp the lookback to a sane range. RECAP_LOOKBACK_DAYS can
 // originate from a workflow_dispatch input; parseInt drops trailing junk
 // but we still want to reject NaN and any value outside [1, 365] so the
@@ -118,10 +118,11 @@ if (commits.length === 0) {
 
 // Map file path → module label (FR). First match wins.
 const MODULE_RULES = [
-  [/^predictor\//, 'Predictor'],
+  [/^predictor\//, 'Pluie et prix'],
   [/^contracts\/(?!lib\/)/, 'Contracts'],          // exclude vendored lib/
   [/^contracts\/lib\//, null],                      // ignore — vendored deps
   [/^contracts\//, 'Contracts'],
+  [/^demo\//, 'Démonstration'],
   [/^site\//, 'Site'],
   [/^docs\//, 'Docs'],
   [/^rounds\//, 'Rounds'],
@@ -214,12 +215,19 @@ out.push(
   `### \`${PROJECT_NAME}\` — semaine du ${frDate(start)} au ${frDateLong(now)}`
 );
 out.push('');
-out.push('Récap de ce qui a bougé sur le repo cette semaine.');
+// Message à la une : un texte écrit à la main, posté une seule fois, la semaine où il est ajouté ou modifié.
+const NOTE = '.github/recap-note.fr.md';
+if (existsSync(NOTE) && commits.some(c => c.files.includes(NOTE))) {
+  out.push(readFileSync(NOTE, 'utf8').trim());
+  out.push('');
+}
+out.push('**Ce qui a bougé cette semaine**');
 out.push('');
 
 // Display order — predictable, important modules first
 const ORDER = [
-  'Predictor',
+  'Pluie et prix',
+  'Démonstration',
   'Contracts',
   'Rounds',
   'Site',
