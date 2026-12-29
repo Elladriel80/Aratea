@@ -45,7 +45,7 @@ the normal PR process described below.
    - **`contracts/`** — Solidity, specs, audits (Phase 2+).
    - **`rounds/`** — improvements to the rubric, prompt, scripts, automation.
    - **`docs/`** — architecture, token model, RFCs about the project itself.
-   - **Cash** — BTC transfer to the published multisig address. Subscription window is monthly; cash is **subject to ratification** like any other contribution and may be refused with written rationale.
+   - **Cash** — planned, but not open yet: the project takes no money today. If you would like to talk about the project, join the [Aratea Discord](https://discord.gg/dgu6w3sbya) and speak directly with the project lead. The planned rule: BTC transfer to a published multisig address, with a monthly subscription window; cash is **subject to ratification** like any other contribution and may be refused with written rationale.
 4. **Cooldown**: your first contribution must be merged > 30 days before you become eligible for mint. This filters drive-by participants.
 
 ## Local setup
@@ -162,4 +162,4 @@ Standard: respect, intellectual honesty, transparency. Sanctioned (warning → e
 
 ## Questions
 
-Project Discord: `<link to come>`. Forum: `<link to come>`.
+Project Discord: https://discord.gg/dgu6w3sbya. Forum: `<link to come>`.

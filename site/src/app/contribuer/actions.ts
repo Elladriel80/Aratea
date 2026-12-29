@@ -22,7 +22,7 @@ import {
   isGithubAppConfigured,
 } from "@/lib/server/config";
 import { checkRateLimit } from "@/lib/server/ratelimit";
-import { buildWalletsRow, openRegistrationPr } from "@/lib/server/registry";
+import { AlreadyRegisteredError, buildWalletsRow, openRegistrationPr } from "@/lib/server/registry";
 import { readSession, writeSession, type PendingNonce } from "@/lib/server/session";
 import { canonicalMessage, checkRegistration, normalizeAddress } from "@/lib/server/verify";
 
@@ -135,7 +135,8 @@ export async function submitRegistration(input: {
       message: result.message,
     });
     return { status: "ok", prUrl };
-  } catch {
-    return { status: "error", reason: "pr-failed" };
+  } catch (error) {
+    const reason = error instanceof AlreadyRegisteredError ? "already-registered" : "pr-failed";
+    return { status: "error", reason };
   }
 }
