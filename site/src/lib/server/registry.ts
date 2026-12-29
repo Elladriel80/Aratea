@@ -13,7 +13,7 @@
 
 import { createSign } from "node:crypto";
 
-import { base64url, randomToken } from "./crypto";
+import { base64url, sha256Base64url } from "./crypto";
 import {
   REPO_OWNER,
   REPO_NAME,
@@ -69,6 +69,17 @@ export function insertWalletsRow(markdown: string, row: string): string {
   return `${markdown}${sep}${row}\n`;
 }
 
+/** Vrai si le registre contient déjà ce couple compte + adresse. Pur → testable. */
+export function isRegistered(markdown: string, login: string, address: string): boolean {
+  return markdown.split("\n").some((line) => {
+    const [, handle, wallet] = line.split("|").map((cell) => cell.trim().toLowerCase());
+    return handle === `@${login.toLowerCase()}` && wallet === address.toLowerCase();
+  });
+}
+
+/** Le compte est déjà inscrit avec cette adresse : il n'y a rien à proposer. */
+export class AlreadyRegisteredError extends Error {}
+
 /**
  * JWT d'app GitHub (RS256), signé avec la clé privée de l'App via le `crypto`
  * natif de Node (pas de dépendance JWT). `now` injectable pour les tests.
@@ -104,6 +115,7 @@ async function ghJson<T>(res: Response, step: string): Promise<T> {
 
 /**
  * Ouvre une PR ajoutant la ligne vérifiée au registre. Renvoie l'URL de la PR.
+ * Une seule PR ouverte par compte : si elle existe déjà, on renvoie la sienne.
  * Aucune écriture sur `main` : tout passe par une branche + PR à ratifier.
  */
 export async function openRegistrationPr(args: {
@@ -123,7 +135,21 @@ export async function openRegistrationPr(args: {
   });
   const { token } = await ghJson<{ token: string }>(tokRes, "installation token");
 
-  // 2) Branche par défaut + son sha de tête.
+  // 2) Une demande déjà ouverte pour ce compte ? On la renvoie telle quelle.
+  const mainBranch = `registry/${args.login}`;
+  const signedBranch = `${mainBranch}-${sha256Base64url(args.signature).slice(0, 10)}`;
+  for (const name of [mainBranch, signedBranch]) {
+    const open = await ghJson<{ html_url: string }[]>(
+      await fetch(
+        `${API}/repos/${REPO_OWNER}/${REPO_NAME}/pulls?state=open&head=${REPO_OWNER}:${encodeURIComponent(name)}`,
+        { headers: ghHeaders(token), cache: "no-store" },
+      ),
+      "list prs",
+    );
+    if (open.length) return { prUrl: open[0].html_url };
+  }
+
+  // 3) Branche par défaut + son sha de tête.
   const repo = await ghJson<{ default_branch: string }>(
     await fetch(`${API}/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: ghHeaders(token) }),
     "get repo",
@@ -137,15 +163,26 @@ export async function openRegistrationPr(args: {
   );
   const baseSha = baseRef.object.sha;
 
-  // 3) Crée la branche dédiée (suffixe unique si elle existe déjà).
-  let branch = `registry/${args.login}`;
+  // 4) Lit le registre, puis s'arrête si le compte y est déjà avec cette adresse.
+  const file = await ghJson<{ content: string; sha: string }>(
+    await fetch(`${API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${WALLETS_PATH}?ref=${baseSha}`, {
+      headers: ghHeaders(token),
+    }),
+    "get file",
+  );
+  const current = Buffer.from(file.content, "base64").toString("utf8");
+  if (isRegistered(current, args.login, args.address)) throw new AlreadyRegisteredError();
+
+  // 5) Crée la branche dédiée. Si elle existe déjà (ancienne demande fermée), le
+  //    suffixe vient de la signature : la même signature ne crée rien de plus.
+  let branch = mainBranch;
   let created = await fetch(`${API}/repos/${REPO_OWNER}/${REPO_NAME}/git/refs`, {
     method: "POST",
     headers: ghHeaders(token),
     body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: baseSha }),
   });
   if (created.status === 422) {
-    branch = `registry/${args.login}-${randomToken(4)}`;
+    branch = signedBranch;
     created = await fetch(`${API}/repos/${REPO_OWNER}/${REPO_NAME}/git/refs`, {
       method: "POST",
       headers: ghHeaders(token),
@@ -154,15 +191,7 @@ export async function openRegistrationPr(args: {
   }
   if (!created.ok) throw new Error(`GitHub API create branch → ${created.status}`);
 
-  // 4) Lit le registre sur la branche, insère la ligne, ré-écrit.
-  const file = await ghJson<{ content: string; sha: string }>(
-    await fetch(
-      `${API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${WALLETS_PATH}?ref=${branch}`,
-      { headers: ghHeaders(token) },
-    ),
-    "get file",
-  );
-  const current = Buffer.from(file.content, "base64").toString("utf8");
+  // 6) Insère la ligne et écrit sur la branche.
   const updated = insertWalletsRow(current, buildWalletsRow(args));
 
   const putRes = await fetch(`${API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${WALLETS_PATH}`, {
@@ -177,7 +206,7 @@ export async function openRegistrationPr(args: {
   });
   if (!putRes.ok) throw new Error(`GitHub API put file → ${putRes.status}`);
 
-  // 5) Ouvre la PR (jamais de merge auto : un humain ratifie).
+  // 7) Ouvre la PR (jamais de merge auto : un humain ratifie).
   const prBody = [
     "Enregistrement contributeur vérifié automatiquement (OAuth GitHub + signature wallet).",
     "",
