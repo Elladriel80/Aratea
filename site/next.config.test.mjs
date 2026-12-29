@@ -23,5 +23,7 @@ describe("security headers", () => {
     expect(byKey["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
     expect(byKey["X-Frame-Options"]).toBe("DENY");
     expect(byKey["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
+    expect(byKey["Content-Security-Policy"]).toContain("default-src 'self'");
+    expect(byKey["Content-Security-Policy"]).not.toContain("unsafe-eval");
   });
 });
