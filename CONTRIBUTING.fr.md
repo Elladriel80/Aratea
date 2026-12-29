@@ -35,7 +35,7 @@ seront **fermées sans examen**. Les récidivistes seront bloqués au niveau du 
    - **`contracts/`** — Solidity, specs, audits (Phase 2+).
    - **`rounds/`** — améliorations du rubric, du prompt, des scripts, de l'automatisation.
    - **`docs/`** — architecture, modèle token, RFCs sur le projet lui-même.
-   - **Cash** — virement BTC à l'adresse multisig publiée. Subscription window mensuelle ; le cash est **soumis à ratification** comme tout autre apport et peut être refusé avec motivation écrite.
+   - **Cash** — prévu, mais pas encore ouvert : aujourd'hui, le projet ne reçoit aucun argent. Pour échanger sur le projet, venez sur le [Discord d'Aratea](https://discord.gg/dgu6w3sbya) et adressez-vous directement au responsable du projet. La règle prévue : virement BTC à une adresse multisig publiée, avec une subscription window mensuelle ; le cash est **soumis à ratification** comme tout autre apport et peut être refusé avec motivation écrite.
 4. **Cooldown** : ta première contribution doit être mergée > 30 jours avant éligibilité au mint. Filtre les drive-by.
 
 ## Configuration locale
@@ -140,4 +140,4 @@ Standard : respect, honnêteté intellectuelle, transparence. Sanctionné (warni
 
 ## Questions
 
-Discord du projet : `<lien à venir>`. Forum : `<lien à venir>`.
+Discord du projet : https://discord.gg/dgu6w3sbya. Forum : `<lien à venir>`.

@@ -4,6 +4,8 @@
 
 > Ce document est la version canonique du modèle de tokens, hébergée dans le repo public Aratea. Une version de travail est conservée dans le workspace local du founder.
 
+> **Apports en argent : prévus, mais pas encore ouverts** (décembre 2026). Tout ce que ce document dit des apports en BTC ou en USDC décrit une règle prévue. Aujourd'hui, le projet ne reçoit aucun argent. Pour échanger sur le projet, venez sur le [Discord d'Aratea](https://discord.gg/dgu6w3sbya) et adressez-vous directement au responsable du projet.
+
 ## 1. Principe fondateur
 
 **Un seul type d'apporteur : la valeur travail.**
@@ -24,7 +26,7 @@ Le token AUG-POC représente une part de la valeur travail accumulée dans le pr
 
 Le projet n'accepte qu'**un seul type d'input** au moteur de valuation : un **fait observable**.
 
-- Pour le cash : un dépôt on-chain (BTC, ou USDC convertis au spot du jour de subscription). Envoyé à une adresse multisig "subscription pending", non automatiquement intégré à la treasury.
+- Pour le cash (prévu, mais pas encore ouvert) : un dépôt on-chain (BTC, ou USDC convertis au spot du jour de subscription). Envoyé à une adresse multisig "subscription pending", non automatiquement intégré à la treasury.
 - Pour le travail : un PR mergé sur le repo Aratea, ou un commit signé sur main, ou une review publique sur un PR. Ce qui n'est pas dans Git n'existe pas.
 
 L'agent IA produit la valuation **strictement** à partir de ces artefacts (diff, fichiers touchés, tests, description du PR, commits, reviews). **Aucune déclaration, aucune submission, aucune heure auto-rapportée.**
@@ -90,7 +92,7 @@ Le token AUG-POC n'a pas vocation à être tradé sur marché secondaire — il 
 
 ## 8. Subscription / Redemption
 
-- **Subscription window mensuelle** (1er du mois). Apports cash (BTC ou USDC) et apports travail (PRs mergés du mois M-1) traités dans le même round.
+- **Subscription window mensuelle** (1er du mois). Apports cash (BTC ou USDC ; prévus, mais pas encore ouverts) et apports travail (PRs mergés du mois M-1) traités dans le même round.
 - **Tout apport est refusable** (cf. §4).
 - **Redemption window trimestrielle**, notice 30 jours, gate 20 % par window, pénalité 2 % avant 12 mois.
 - **Calcul NAV** : signé multisig 2/3 (JS + 1 advisor + 1 holder représentatif). Publication mensuelle.
@@ -116,7 +118,7 @@ Distincte du panel anti-contestation :
 Au lancement, deux choses simultanées dans la même fenêtre :
 
 1. **Valuation rétroactive du travail JS sur kalshi-poc** (intégré dans `predictor/`). L'agent passe sur tout l'historique Git, produit une valuation détaillée par phase. **Fenêtre de challenge étendue à 30 jours**, ouverte aux premiers prospects investisseurs avant qu'ils n'investissent.
-2. **Premiers investisseurs cash** (s'il y en a). Apport BTC ou USDC, mint à NAV initiale 1 sat = 1 token.
+2. **Premiers apports en argent** (prévus, mais pas encore ouverts). Apport BTC ou USDC, mint à NAV initiale 1 sat = 1 token.
 
 Voir le dry-run dans `rounds/archives/2026-05-genesis/` pour la première itération du moteur sur l'historique pré-open-source.
 
