@@ -29,6 +29,11 @@ patterns and versions stay aligned.
 - **Motion** — scroll-reveal, animated hero chart, atmospheric gradients, all
   gated behind `prefers-reduced-motion`.
 
+## White paper — `/livre-blanc`
+
+French and English text in `src/lib/whitepaper.ts`, in plain Markdown, drawn by
+`src/components/Markdown.tsx`. A test compares its price with the simulation.
+
 ## Drought price page — `/secheresse`
 
 `public/secheresse.html` is generated. Edit `../predictor/pages/prix-manque-de-pluie.html`,
@@ -37,11 +42,6 @@ then rebuild from `predictor/`:
 ```bash
 python scripts/build_risk_page.py ../site/public/secheresse.html
 ```
-
-## White paper — `/livre-blanc`
-
-French and English text in `src/lib/whitepaper.ts`, in plain Markdown, drawn by
-`src/components/Markdown.tsx`. A test compares its price with the simulation.
 
 ## Run
 
