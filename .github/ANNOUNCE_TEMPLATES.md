@@ -125,7 +125,7 @@ This is the bridge between "the model says X" and "the contract pays Y". Without
 
 __Next__
 • Wire Kalshi resolution prices into the oracle commitment
-• Add dispute window (48h) before payout finalization
+• Aid starts by itself once the weather threshold is passed, with no vote
 
 PR: <https://github.com/aratea/aratea/pull/42>
 
@@ -135,7 +135,7 @@ _An international mutual against weather risks. In testing, no real money._
 ### X
 
 ```
-Just shipped on-chain settlement for Aratea rounds. Predictor commits, oracle reads, contract pays — no human in the path. Dispute window lands next.
+Just shipped on-chain settlement for Aratea rounds. Predictor commits, oracle reads, contract pays — no human in the path.
 https://github.com/aratea/aratea/pull/42
 ```
 
