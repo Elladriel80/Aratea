@@ -86,7 +86,7 @@ Elle a repris.
 La Phase 2 (tokens, règles) a avancé exprès pendant que les données
 s'accumulent. Ce n'est pas la preuve. La mutuelle (phase 3) n'est pas lancée.
 
-White paper : Notion (liens en pied de site). Discord : https://discord.gg/dgu6w3sbya
+White paper : https://aratea.vercel.app/livre-blanc. Discord : https://discord.gg/dgu6w3sbya
 
 Continuer à chercher (pas de gel). Revoir ville par ville. Reprendre le
 signal continental mis de côté en août, avec une règle d'arrêt.
@@ -118,7 +118,7 @@ It has resumed.
 Phase 2 (tokens, rules) moved forward on purpose while data is collected.
 That is not the proof. The mutual (phase 3) is not launched.
 
-White paper lives on Notion (site footer links). Discord: https://discord.gg/dgu6w3sbya
+White paper: https://aratea.vercel.app/livre-blanc. Discord: https://discord.gg/dgu6w3sbya
 
 Keep searching (no freeze). Look city by city. Revisit the continental
 signal parked in August, with a stop rule.

@@ -28,7 +28,7 @@ export default function Page({ dict, locale, children }: { dict: Dictionary; loc
             <a href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={LINKS.discord} target="_blank" rel="noopener noreferrer">Discord</a>
             <a href={LINKS.dashboard} target="_blank" rel="noopener noreferrer">Dashboard</a>
-            <a href={LINKS.notion[locale]} target="_blank" rel="noopener noreferrer">{dict.footer.whitepaper}</a>
+            <Link href="/livre-blanc">{dict.footer.whitepaper}</Link>
           </div>
           <div className="foot-grid">
             <p className="foot-note">{dict.footer.note}</p>
