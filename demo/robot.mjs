@@ -24,7 +24,9 @@ import { arbitrumSepolia, hardhat } from "viem/chains";
 import { compile } from "./chain.mjs";
 
 const FOREVER = 2n ** 256n - 1n;
-const GAS_NEEDED = 15_000_000n; // mesuré à 14,3 millions avec 10 clients
+const GAS_NEEDED = 95_000_000n; // mesuré à 90,8 millions avec 100 clients
+const LOT = 25; // clients par opération, pour rester loin de la limite d'un bloc
+export const loadClients = () => JSON.parse(readFileSync(new URL("data/clients-100.json", import.meta.url), "utf8"));
 const STEPS = ["collectDues", "postRain", "payAid"];
 const field = ([name, type]) => ({ name, type });
 const AGREEMENT = {
@@ -106,14 +108,17 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
   const seasons = BigInt(data.lastYear - data.firstYear + 1);
   const people = clients.map((_, i) => privateKeyToAccount(clientKey(seed, i)));
   if (!(await read("closed"))) {
-    if ((await read("balanceOf", [people[0].address], usd, U.abi)) === 0n) {
-      const amounts = clients.map((c) => BigInt(c.dues) * seasons);
-      await send("mintBatch", [people.map((p) => p.address), amounts], "Faux dollars distribués", usd, U.abi);
+    for (let from = 0; from < clients.length; from += LOT) {
+      if (await read("balanceOf", [people[from].address], usd, U.abi)) continue;
+      const lot = clients.slice(from, from + LOT);
+      const amounts = lot.map((c) => BigInt(c.dues) * seasons);
+      await send("mintBatch", [people.slice(from, from + LOT).map((p) => p.address), amounts], `Faux dollars distribués, clients ${from + 1} à ${from + lot.length}`, usd, U.abi);
     }
-    if ((await read("memberCount")) === 0n) {
+    for (let from = Number(await read("memberCount")); from < clients.length; from += LOT) {
       const domain = { version: "1", chainId: chain.id };
       const list = await Promise.all(
-        clients.map(async (c, i) => {
+        clients.slice(from, from + LOT).map(async (c, k) => {
+          const i = from + k;
           const m = { wallet: people[i].address, kind: c.kind, normal: c.normal, cover: BigInt(c.cover), dues: BigInt(c.dues) };
           const agreement = await people[i].signTypedData({
             domain: { ...domain, name: "Aratea Mutual Demo", verifyingContract: pool },
@@ -127,7 +132,7 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
           return { m, agreement, v: Number(v), r, s };
         }),
       );
-      await send("join", [list], `${clients.length} contrats signés`);
+      await send("join", [list], `Contrats signés, clients ${from + 1} à ${from + list.length}`);
     }
     await send("close", [], "Inscriptions fermées");
   }
@@ -137,10 +142,13 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
   while (played < years) {
     const year = Number(await read("year"));
     if (year > data.lastYear) break;
-    for (let step = Number(await read("step")); step < 3; step++) {
-      const rain = clients.map((c) => c.rain[year - data.firstYear]);
-      const args = step === 1 ? [rain] : [BigInt(clients.length)];
-      await send(STEPS[step], args, `${year}, ${["cotisations", "pluie", "aides"][step]}`);
+    let from = Number(await read("cursor"));
+    for (let step = Number(await read("step")); step < 3; step++, from = 0) {
+      for (; from < clients.length; from += LOT) {
+        const lot = clients.slice(from, from + LOT);
+        const args = step === 1 ? [lot.map((c) => c.rain[year - data.firstYear])] : [BigInt(lot.length)];
+        await send(STEPS[step], args, `${year}, ${["cotisations", "pluie", "aides"][step]}, clients ${from + 1} à ${from + lot.length}`);
+      }
     }
     played++;
   }
@@ -175,12 +183,12 @@ async function main() {
   const state = await check(net);
   console.log(`Portefeuille de démonstration : ${state.address}`);
   console.log(`Tarif du réseau : ${state.gasPriceGwei} gwei`);
-  console.log(`Solde : ${formatEther(state.balance)} ETH de test. Conseillé pour 10 clients : ${formatEther(state.wanted)}.`);
+  console.log(`Solde : ${formatEther(state.balance)} ETH de test. Conseillé pour 100 clients : ${formatEther(state.wanted)}.`);
   if (process.argv[2] !== "play") return console.log(state.enough ? "Tout est prêt. Rien n'a été envoyé." : "Solde trop bas. Rien n'a été envoyé.");
   // Une démonstration déjà commencée a besoin de moins : on la laisse finir.
   const started = await net.pub.getCode({ address: getContractAddress({ from: state.address, nonce: 1n }) });
   if (!state.enough && !started) throw new Error("Solde trop bas : rien n'a été envoyé.");
-  const data = JSON.parse(readFileSync(new URL("data/clients-10.json", import.meta.url), "utf8"));
+  const data = loadClients();
   const result = await play(net, data);
   writeFileSync("journal.json", JSON.stringify(result, (_, v) => (typeof v === "bigint" ? v.toString() : v)));
   console.log(`Fini. ${result.checkedYears} années, comptes identiques à la simulation.`);

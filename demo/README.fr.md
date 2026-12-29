@@ -2,16 +2,28 @@
 
 # Démonstration de la caisse commune
 
-Dix clients **simulés** mettent en commun de faux dollars sur le réseau de test Arbitrum Sepolia. Un robot signe pour eux et rejoue la pluie mesurée de 2004 à 2025. Chaque année : cotisations, pluie, puis aides.
+Cent clients **simulés** mettent en commun de faux dollars sur le réseau de test Arbitrum Sepolia. Un robot signe pour eux et rejoue la pluie mesurée de 2004 à 2025. Chaque année : cotisations, pluie, puis aides.
 
 - **Aucun argent réel.** Les contrats refusent de démarrer ailleurs que sur le réseau de test.
 - **L'aide part seule** dès que la pluie dépasse le seuil : 30 % de moins que d'habitude pour un champ, 30 % de plus pour un chantier ou un camping. Personne ne vote un paiement.
 - **Si la caisse ne suffit pas,** chacun reçoit la même part de son aide.
 - **À la fin,** le robot compare les comptes de la blockchain à ceux de la simulation, au centime près.
 
+## Le prix, poste par poste
+
+Aucune marge fixe. Chaque cotisation vient des 22 années de pluie mesurées avant le départ (1982 à 2003), à l'endroit du client. Pour 100 $ de montant protégé, en moyenne sur les 100 clients :
+
+| Poste | D'où il vient | $ |
+| --- | --- | --- |
+| Risque | le nombre de fois où le seuil a été dépassé à cet endroit | 14,3 |
+| Prudence | 22 années ne suffisent pas à connaître cette fréquence ; elle baisse quand les années s'ajoutent | 5,9 |
+| Réserve | 5 % par an du capital nécessaire pour couvrir le pire trou passé de la caisse (12 % du montant protégé) | 0,6 |
+
+Pas de frais : personne n'est payé ici. Le calcul est dans `data/build_clients.py`.
+
 ## Ce que cela ne prouve pas
 
-Aucun vrai client ne signe. La pluie est mesurée, mais notre robot la publie. L'emprunt des premières années n'y est pas. Le contrat n'a pas été relu par un expert extérieur : il ne doit jamais recevoir d'argent réel.
+Aucun vrai client ne signe. Les montants sont simulés. La pluie est mesurée, mais notre robot la publie. L'emprunt des premières années n'y est pas. Le contrat n'a pas été relu par un expert extérieur : il ne doit jamais recevoir d'argent réel.
 
 ## Essayer sur sa machine
 

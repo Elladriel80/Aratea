@@ -2,16 +2,28 @@
 
 # Shared pool demonstration
 
-Ten **simulated** clients pool fake dollars on the Arbitrum Sepolia test network. A robot signs for them and replays the rain measured from 2004 to 2025. Each year: contributions, rain, then aid.
+One hundred **simulated** clients pool fake dollars on the Arbitrum Sepolia test network. A robot signs for them and replays the rain measured from 2004 to 2025. Each year: contributions, rain, then aid.
 
 - **No real money.** The contracts refuse to start anywhere but on the test network.
 - **Aid is automatic** once rain passes the threshold: 30% less than usual for a field, 30% more for a building site or a campsite. Nobody votes on a payment.
 - **If the pool falls short,** everyone gets the same share of their aid.
 - **At the end,** the robot checks the on-chain accounts against the simulation, to the cent.
 
+## The price, item by item
+
+No fixed margin. Each contribution comes from the 22 years of rain measured before the start (1982 to 2003), at that client's own place. For $100 of protected amount, on average across the 100 clients:
+
+| Item | Where it comes from | $ |
+| --- | --- | --- |
+| Risk | how often the threshold was passed there | 14.3 |
+| Prudence | 22 years are too few to know that frequency exactly; it shrinks as years add up | 5.9 |
+| Reserve | 5% a year on the capital needed to cover the pool's worst past gap (12% of the protected amount) | 0.6 |
+
+No fees: nobody is paid here. The calculation is in `data/build_clients.py`.
+
 ## What this does not prove
 
-No real client signs. The rain is measured, but our robot posts it. The loan for the first years is not included. The contract has had no outside review: it must never hold real money.
+No real client signs. The amounts are simulated. The rain is measured, but our robot posts it. The loan for the first years is not included. The contract has had no outside review: it must never hold real money.
 
 ## Try it locally
 
