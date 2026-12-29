@@ -430,6 +430,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .article section ul { padding-left: 20px; list-style: disc; }
 .article section a { color: var(--teal); }
 .article strong { color: var(--fg); font-weight: 600; }
+.article section ol { padding-left: 22px; list-style: decimal; }
+.article .table { overflow-x: auto; margin: 0 0 18px; }
+.article table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+.article th, .article td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); color: var(--fg-dim); }
+.article th { color: var(--fg); font-weight: 600; }
+.article td:first-child { color: var(--fg); }
+@media (max-width: 600px) { .article table { font-size: 14px; } .article th, .article td { padding-right: 10px; } }
 .winters { margin-top: 22px; }
 .winters-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
 .winters ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; list-style: none; padding: 0; margin: 0; }

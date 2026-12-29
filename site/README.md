@@ -38,6 +38,11 @@ then rebuild from `predictor/`:
 python scripts/build_risk_page.py ../site/public/secheresse.html
 ```
 
+## White paper — `/livre-blanc`
+
+French and English text in `src/lib/whitepaper.ts`, in plain Markdown, drawn by
+`src/components/Markdown.tsx`. A test compares its price with the simulation.
+
 ## Run
 
 ```bash
