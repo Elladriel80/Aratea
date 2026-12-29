@@ -12,7 +12,7 @@ from etape1_entreprises import choisir
 from etape2_lancer import entree, ouest
 from etape2_region import tirer
 
-ev = pd.read_csv(Path(sys.argv[1]) / "candidats_evalues.csv", dtype={"touche": str}, keep_default_na=False)
+ev = pd.read_csv(Path(sys.argv[1]) / "candidats_evalues.csv", dtype={"touche": str, "touche_avant": str}, keep_default_na=False)
 bons = ev[ev.ecarte == ""].drop_duplicates(["branche", "i", "j"])
 A, T = {"agricole": 100}, {"agricole": 50, "chantier": 25, "camping": 25}
 CAS = {"Ouest Europe, agriculture (100)": lambda g: tirer(ouest(bons), A, g), "Ouest Europe, trois activités (100)": lambda g: tirer(ouest(bons), T, g),
@@ -24,7 +24,7 @@ for nom, tirage in CAS.items():
         for g in range(10):
             f = tirage(g)
             for d in range(22):
-                e = entree(f.assign(touche=f.touche.str[d:] + f.touche.str[:d]), 300, plafond)
+                e = entree(f.assign(touche=f.touche.str[d:] + f.touche.str[:d]), plafond=plafond)
                 p = [a["verse"] / a["demande"] if a["demande"] else 1.0 for a in simuler(e)["annees"]]
                 pires.append(min(p))
                 debut += min(p[:3]) < 0.9999

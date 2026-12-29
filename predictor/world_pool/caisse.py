@@ -7,15 +7,15 @@ def plafond_sup(a, b):
     return -(-a // b)
 
 
-def cotisation(membre, prudence):
-    touchees = max(1, membre["touchees_avant"])
-    return plafond_sup(membre["capital"] * touchees * (1000 + prudence), membre["annees_avant"] * 1000)
+def cotisation(membre):
+    """Part de la cotisation qui entre dans la caisse."""
+    return plafond_sup(membre["capital"] * membre["frequence"], 1_000_000)
 
 
 def simuler(entree):
     p, membres = entree["reglages"], entree["membres"]
     garanti = sum(m["capital"] for m in membres)
-    recettes = sum(cotisation(m, p["prudence"]) for m in membres)
+    recettes = sum(cotisation(m) for m in membres)
     caisse = dette = 0
     lignes = []
     for rang, annee in enumerate(entree["annees"]):

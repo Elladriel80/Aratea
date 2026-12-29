@@ -4,15 +4,15 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const MILLE = 1000n
+const MILLION = 1000000n
 const petit = (a, b) => (a < b ? a : b)
 const versLeHaut = (a, b) => (a % b === 0n ? a / b : a / b + 1n)
 
 export function simuler({ reglages, annees, membres }) {
-  const [prudence, taux, plafond] = [reglages.prudence, reglages.taux, reglages.plafond_emprunt].map(BigInt)
+  const [taux, plafond] = [reglages.taux, reglages.plafond_emprunt].map(BigInt)
   const comptes = membres.map((m) => {
     const capital = BigInt(m.capital)
-    const frequence = BigInt(m.touchees_avant || 1)
-    return { capital, touche: m.touche, du: versLeHaut(capital * frequence * (MILLE + prudence), BigInt(m.annees_avant) * MILLE) }
+    return { capital, touche: m.touche, du: versLeHaut(capital * BigInt(m.frequence), MILLION) }
   })
   const garanti = comptes.reduce((s, c) => s + c.capital, 0n)
   const etat = { caisse: 0n, dette: 0n }

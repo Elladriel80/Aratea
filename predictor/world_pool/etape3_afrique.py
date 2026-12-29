@@ -22,7 +22,7 @@ d, inventaire, stations = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 stations.mkdir(exist_ok=True)
 D = dict(np.load(d / "pluie_mensuelle.npz"))
 rang = {tuple(c): n for n, c in enumerate(D["cases"])}
-ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str}, keep_default_na=False)
+ev = pd.read_csv(d / "candidats_evalues.csv", dtype={"touche": str, "touche_avant": str}, keep_default_na=False)
 f = choisir(ev)
 A = f[f.branche == "agricole"].copy()
 tot = np.array([saison(D["mm"][:, rang[c.i, c.j]].astype(float), c.mois_debut - 1, 4) for c in A.itertuples()])
@@ -93,7 +93,7 @@ c = ev[(ev.branche == "agricole")]
 print("\nChamps candidats écartés, par motif")
 print(c.groupby(["continent", "ecarte"]).size().unstack(fill_value=0).to_string())
 
-print("\n3. Caisse mondiale selon le seuil des champs africains (prudence 30 %, sans emprunt)")
+print("\n3. Caisse mondiale selon le seuil des champs africains (prudence 75 %, sans emprunt)")
 af = (A.continent == "Africa").to_numpy()
 for s in (30, 25, 20, 15):
     g = f.copy()
