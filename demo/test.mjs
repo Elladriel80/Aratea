@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { after, before, test } from "node:test";
+import { parseEther } from "viem";
+import { hardhat } from "viem/chains";
+
+import { compile } from "./chain.mjs";
+import { check, connect, play } from "./robot.mjs";
+
+const rpc = "http://127.0.0.1:8549";
+const data = JSON.parse(readFileSync(new URL("data/clients-10.json", import.meta.url), "utf8"));
+// Clé de test créée pour ce fichier, sans valeur.
+const key = `0x${"11".repeat(32)}`;
+const net = connect({ key, seed: "une phrase de test sans aucune valeur", rpc, chain: hardhat });
+const quiet = { log: () => {} };
+const { pool: P } = compile();
+let node;
+
+before(async () => {
+  node = spawn("npx", ["hardhat", "node", "--port", "8549"], { cwd: new URL(".", import.meta.url), detached: true, stdio: "ignore" });
+  for (let i = 0; ; i++) {
+    try {
+      await net.pub.getBlockNumber();
+      break;
+    } catch {
+      if (i > 100) throw new Error("La blockchain locale ne démarre pas.");
+      await new Promise((r) => setTimeout(r, 300));
+    }
+  }
+});
+after(() => process.kill(-node.pid));
+
+const read = (address, functionName, args = []) => net.pub.readContract({ address, abi: P.abi, functionName, args });
+const refused = (address, functionName, args, account = net.account) =>
+  assert.rejects(net.pub.simulateContract({ account, address, abi: P.abi, functionName, args }));
+
+test("refuse une clé ou une phrase mal remplie", () => {
+  assert.throws(() => connect({ key: "abc", seed: "x".repeat(30), rpc, chain: hardhat }), /clé/);
+  assert.throws(() => connect({ key, seed: "court", rpc, chain: hardhat }), /trop courte/);
+});
+
+test("signale un solde trop bas", async () => {
+  assert.equal((await check(net)).enough, false);
+});
+
+test("joue 5 années, puis reprend et finit, avec les comptes de la simulation", async () => {
+  await net.pub.request({ method: "hardhat_setBalance", params: [net.account.address, `0x${parseEther("1").toString(16)}`] });
+  assert.equal((await check(net)).enough, true);
+
+  const start = await play(net, data, { ...quiet, years: 5 });
+  assert.equal(start.checkedYears, 5);
+  assert.equal(await read(start.pool, "year"), 2009);
+  await refused(start.pool, "payAid", [10n]); // pas d'aide avant la pluie
+  await refused(start.pool, "join", [[]]); // inscriptions fermées
+  await refused(start.pool, "collectDues", [10n], "0x000000000000000000000000000000000000dEaD"); // inconnu
+
+  const end = await play(net, data, quiet);
+  assert.equal(end.pool, start.pool);
+  assert.equal(end.checkedYears, 22);
+  assert.equal((await read(end.pool, "totalDues")) - (await read(end.pool, "totalAid")), BigInt(data.expected.at(-1).pool));
+
+  const again = await play(net, data, quiet);
+  assert.equal(again.journal.length, 0); // rien à refaire
+});
+
+test("refuse un portefeuille qui a déjà servi", async () => {
+  await assert.rejects(play(net, data, { ...quiet, firstNonce: 3n }), /./);
+});

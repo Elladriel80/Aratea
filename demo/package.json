@@ -1,0 +1,22 @@
+{
+  "name": "aratea-demo",
+  "private": true,
+  "type": "module",
+  "description": "Démonstration simulée de la caisse commune, sur réseau de test seulement.",
+  "scripts": {
+    "check": "node robot.mjs check",
+    "play": "node robot.mjs play",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.1.0",
+    "solc": "0.8.24",
+    "viem": "2.58.16"
+  },
+  "devDependencies": {
+    "hardhat": "2.28.6"
+  },
+  "overrides": {
+    "tmp": "\n0.2.7"
+  }
+}
