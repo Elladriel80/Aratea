@@ -18,8 +18,9 @@ Aucune marge fixe. Chaque cotisation vient des 22 années de pluie mesurées ava
 | Risque | le nombre de fois où le seuil a été dépassé à cet endroit | 14,3 |
 | Prudence | 22 années ne suffisent pas à connaître cette fréquence ; elle baisse quand les années s'ajoutent | 5,9 |
 | Réserve | 5 % par an du capital nécessaire pour couvrir le pire trou passé de la caisse (12 % du montant protégé) | 0,6 |
+| Frais | 20 % du risque dans le vrai prix, soit 2,9. Pas prélevés ici : personne n'est payé | 0 |
 
-Pas de frais : personne n'est payé ici. Le calcul est dans `data/build_clients.py`.
+Ce sont les quatre mêmes postes que dans la simulation du site. Le calcul est dans `data/build_clients.py`.
 
 ## Ce que cela ne prouve pas
 

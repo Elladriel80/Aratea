@@ -18,8 +18,9 @@ No fixed margin. Each contribution comes from the 22 years of rain measured befo
 | Risk | how often the threshold was passed there | 14.3 |
 | Prudence | 22 years are too few to know that frequency exactly; it shrinks as years add up | 5.9 |
 | Reserve | 5% a year on the capital needed to cover the pool's worst past gap (12% of the protected amount) | 0.6 |
+| Fees | 20% of the risk in the real price, that is 2.9. Not charged here: nobody is paid | 0 |
 
-No fees: nobody is paid here. The calculation is in `data/build_clients.py`.
+These are the same four items as in the site simulation. The calculation is in `data/build_clients.py`.
 
 ## What this does not prove
 
