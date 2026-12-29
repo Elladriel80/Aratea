@@ -6,10 +6,10 @@ export const LOCALE_COOKIE = "aratea-locale";
 export const fr = {
   nav: { home: "Accueil", simulation: "Simulation", project: "Projet", contribute: "Contribuer" },
   hero: {
-    eyebrow: "Recherche ouverte · aucun argent réel",
+    eyebrow: "Une DAO climatique, en construction · aucun argent réel",
     titleA: "S'entraider face au climat,",
     titleB: "partout dans le monde.",
-    lede: "La météo ne frappe pas tout le monde la même année. Aratea teste une caisse commune mondiale : chacun cotise, et l'aide va à ceux qui sont touchés, dans la limite de l'argent en caisse.",
+    lede: "Aratea est une DAO : une caisse commune, dirigée par ses membres. La météo ne frappe pas tout le monde la même année. Chacun cotise, et l'aide va à ceux qui sont touchés, dans la limite de l'argent en caisse.",
   },
   world: {
     title: "1 000 entreprises simulées, la vraie pluie de 2004 à 2025",
@@ -68,6 +68,17 @@ export const fr = {
       { h: "Le camping {place}", p: "Jamais touché en 22 ans. Il a cotisé {paid} et n'a rien reçu. C'est le prix de l'entraide : cette fois, il a aidé les autres." },
     ],
     back: "Dans cette simulation de 22 ans, la caisse a rendu {pct} % des cotisations. Le reste est resté en caisse ou a payé les frais. C'est un résultat du passé simulé, pas une promesse.",
+  },
+  learn: {
+    label: "comment on apprend",
+    title: "On s'entraîne sur une simulation, avant l'argent réel.",
+    intro: "Une caisse commune ne tient que si le prix est juste. Pour le régler, des entreprises simulées vivent la vraie pluie, année après année.",
+    steps: [
+      { h: "La vraie météo frappe", p: "Chaque entreprise simulée est placée dans un vrai lieu, et subit la pluie mesurée à cet endroit." },
+      { h: "Le modèle apprend", p: "Qui a besoin d'aide, à quel prix, et combien de fois la caisse manque d'argent : chaque saison simulée le montre." },
+      { h: "La DAO décide", p: "Les membres votent les règles avant la saison : seuil, cotisation, régions, total garanti. Puis l'aide part toute seule." },
+    ],
+    note: "La DAO est en construction : les votes ne sont pas encore ouverts, et on ne peut pas adhérer aujourd'hui. Les entreprises de la carte sont simulées, et aucune donnée de vraie personne n'y figure.",
   },
   you: {
     label: "et la vôtre ?",
@@ -278,8 +289,8 @@ export const fr = {
     },
   },
   footer: {
-    note: "Aratea n'est pas une assurance au sens du Code des assurances ni de Solvabilité II. C'est un projet de recherche, pré-DAO. Pas de promesse de rendement, pas de spéculation.",
-    roadmap: "Feuille de route", winter: "Pourquoi pas de prévision", whitepaper: "Livre blanc", meta: "build solo · pré-DAO · contributions ouvertes", updated: "mis à jour",
+    note: "Aratea n'est pas une assurance au sens du Code des assurances ni de Solvabilité II. C'est un projet de recherche, une DAO en construction. Pas de promesse de rendement, pas de spéculation.",
+    roadmap: "Feuille de route", winter: "Pourquoi pas de prévision", whitepaper: "Livre blanc", meta: "DAO en construction · contributions ouvertes", updated: "mis à jour",
   },
   wallet: { connect: "Connecter le wallet", connecting: "Connexion…", wrongNet: "Mauvais réseau", switch: "Passer sur Arbitrum Sepolia", disconnect: "Déconnecter", noWallet: "Aucun wallet détecté" },
 };
@@ -289,10 +300,10 @@ export type Dictionary = typeof fr;
 export const en: Dictionary = {
   nav: { home: "Home", simulation: "Simulation", project: "Project", contribute: "Contribute" },
   hero: {
-    eyebrow: "Open research · no real money",
+    eyebrow: "A climate DAO in the making · no real money",
     titleA: "Facing the climate together,",
     titleB: "all over the world.",
-    lede: "Bad weather does not hit everyone in the same year. Aratea is testing one worldwide common pool: everyone contributes, and aid goes to those who are hit, within the limit of the money in the pool.",
+    lede: "Aratea is a DAO: one common pool, run by its members. Bad weather does not hit everyone in the same year. Everyone contributes, and aid goes to those who are hit, within the limit of the money in the pool.",
   },
   world: {
     title: "1,000 simulated businesses, real rainfall from 2004 to 2025",
@@ -351,6 +362,17 @@ export const en: Dictionary = {
       { h: "The campsite {place}", p: "Never hit in 22 years. It contributed {paid} and received nothing. That is the price of mutual aid: this time, it helped the others." },
     ],
     back: "In this 22-year simulation, the pool gave back {pct}% of contributions. The rest stayed in the pool or paid the fees. This is a result of the simulated past, not a promise.",
+  },
+  learn: {
+    label: "how we learn",
+    title: "We train on a simulation before any real money.",
+    intro: "A common pool only holds if the price is right. To set it, simulated businesses live through real rainfall, year after year.",
+    steps: [
+      { h: "Real weather hits", p: "Each simulated business sits in a real place, and takes the rain that was measured there." },
+      { h: "The model learns", p: "Who needs aid, at what price, and how often the pool runs short: every simulated season shows it." },
+      { h: "The DAO decides", p: "Members vote on the rules before the season: threshold, contribution, regions, total cover. Then aid goes out on its own." },
+    ],
+    note: "The DAO is still being built: voting is not open yet, and nobody can join today. The businesses on the map are simulated, and no real person's data is shown.",
   },
   you: {
     label: "and yours?",
@@ -561,8 +583,8 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    note: "Aratea is not insurance under the French Insurance Code or Solvency II. It is a research project, pre-DAO. No yield promise, no speculation.",
-    roadmap: "Roadmap", winter: "Why no forecasts", whitepaper: "White paper", meta: "solo build · pre-DAO · open contributions", updated: "updated",
+    note: "Aratea is not insurance under the French Insurance Code or Solvency II. It is a research project, a DAO in the making. No yield promise, no speculation.",
+    roadmap: "Roadmap", winter: "Why no forecasts", whitepaper: "White paper", meta: "DAO in the making · open contributions", updated: "updated",
   },
   wallet: { connect: "Connect wallet", connecting: "Connecting…", wrongNet: "Wrong network", switch: "Switch to Arbitrum Sepolia", disconnect: "Disconnect", noWallet: "No wallet detected" },
 };
