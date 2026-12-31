@@ -16,6 +16,7 @@ indiquée à côté de son entrée. La version anglaise de cet index est en
 | Document | Lang | Objet |
 |---|---|---|
 | [architecture.md](architecture.md) | FR | Vision Aratea (mutuelle paramétrique décentralisée + moteur prédictif + couche de données DePIN), boucle de renforcement entre les trois piliers, plan de phases. |
+| [trial-season.fr.md](trial-season.fr.md) | FR, [EN](trial-season.md) | Règle de la saison d'essai : argent fictif seulement, chacun calcule son prix, la vraie pluie décide. |
 
 ## Économie du token
 

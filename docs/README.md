@@ -15,6 +15,7 @@ is at [README.fr.md](README.fr.md).
 | Document | Lang | Purpose |
 |---|---|---|
 | [architecture.md](architecture.md) | FR | Vision Aratea (decentralized parametric mutual + predictive engine + DePIN data layer), three-pillar reinforcement loop, and phase plan. |
+| [trial-season.md](trial-season.md) | EN, [FR](trial-season.fr.md) | Rule of the trial season: play money only, members work out their own price, real rain decides. |
 
 ## Token economics
 
