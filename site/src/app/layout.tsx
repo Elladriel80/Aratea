@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { home } from "@/lib/home";
 import { getLocale } from "@/lib/i18n";
 import "./fonts.css";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Aratea : s'entraider face au climat, partout dans le monde",
-  description:
-    "Une caisse commune mondiale face à la sécheresse et aux excès de pluie, testée avec 1 000 entreprises simulées et de la vraie pluie. Projet de recherche ouvert, sans argent réel.",
-  metadataBase: new URL("https://aratea.vercel.app"),
-  openGraph: {
-    title: "Aratea : s'entraider face au climat, partout dans le monde",
-    description: "Une caisse commune mondiale, testée avec 1 000 entreprises simulées et de la vraie pluie. Projet de recherche ouvert.",
-    type: "website",
-  },
-  icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { titleA, titleB, lede } = home[await getLocale()];
+  const title = `Aratea · ${titleA} ${titleB}`;
+  return {
+    title,
+    description: lede,
+    metadataBase: new URL("https://aratea.vercel.app"),
+    openGraph: { title, description: lede, type: "website" },
+    icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0a0e13",
