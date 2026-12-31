@@ -17,15 +17,17 @@ Le champion est le prix du marché. Rien à gagner à continuer. Les robots
 résultats passés restent dans `predictor/runs`. Aucun argent réel. Ce n'est pas une assurance régulée : c'est
 un projet personnel de R&D vers une mutuelle climatique paramétrique.
 
-Prochaines étapes, dans cet ordre :
+Prochaines étapes, dans cet ordre (mises à jour le 31 décembre 2026) :
 
-1. Indice et tarif CHIRPS pour la Méditerranée
-   (`predictor/scripts/med_index_pricing.py`, pas encore dans ce dépôt).
-2. Règlement on-chain : l'essai sur la Méditerranée est retiré. La
-   démonstration de la caisse commune est dans `demo/`.
-3. Saison de démonstration DJF 2026-27. Souscription papier close le
-   30 novembre 2026. Règlement en avril 2027 sur le CHIRPS v3.0 final.
-   Testnet uniquement. Zéro argent réel.
+1. Saison d'essai avec de l'argent fictif. Chaque membre calcule lui-même
+   son risque et sa cotisation, puis le groupe vote les réglages communs
+   avant la saison. Aucune date n'est fixée.
+2. Règlement on-chain : la démonstration de la caisse commune est dans
+   `demo/`. Testnet uniquement. Zéro argent réel.
+
+La saison de démonstration en Méditerranée (décembre 2026 à février 2027)
+est abandonnée. Son contrat n'a jamais été déployé et a été retiré le
+29 décembre 2026.
 
 ## Current truth — 8 December 2026
 
@@ -45,15 +47,17 @@ The `daily-trading` and `station-truth` robots were removed on
 No real money. This is not regulated insurance: it is a personal R&D
 project toward a parametric climate mutual.
 
-Next steps, in this order:
+Next steps, in this order (updated on 31 December 2026):
 
-1. CHIRPS index and price for the Mediterranean
-   (`predictor/scripts/med_index_pricing.py`, not in this repo yet).
-2. On-chain settlement: the Mediterranean trial is removed. The shared
-   pool demonstration is in `demo/`.
-3. DJF 2026-27 demonstration season. Paper subscription closed on
-   30 November 2026. Settlement in April 2027 on CHIRPS v3.0 final.
+1. Trial season with play money. Each member works out their own risk and
+   contribution, then the group votes on the shared settings before the
+   season starts. No date is set.
+2. On-chain settlement: the shared pool demonstration is in `demo/`.
    Testnet only. Zero real money.
+
+The Mediterranean demonstration season (December 2026 to February 2027)
+is dropped. Its contract was never deployed and was removed on
+29 December 2026.
 
 ---
 

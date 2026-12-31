@@ -159,10 +159,10 @@ body {
 .world-years button:hover .bar, .world-years button[aria-pressed="true"] .bar { opacity: 1; }
 .world-years button[aria-pressed="true"] .yr { color: var(--fg); border-color: var(--fg); }
 .world-zones { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
-.world-zones button, .you fieldset button { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+.world-zones button { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
   background: none; color: var(--fg-dim); font: inherit; font-size: 14.5px; cursor: pointer; }
-.world-zones button:hover, .you fieldset button:hover { color: var(--fg); border-color: var(--fg-dim); }
-.world-zones button[aria-pressed="true"], .you fieldset button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.world-zones button:hover { color: var(--fg); border-color: var(--fg-dim); }
+.world-zones button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .world-frame { position: relative; margin-top: 8px; }
 .world-map { cursor: pointer; touch-action: pan-y; }
 .world-map.zoomed { cursor: grab; }
@@ -196,14 +196,6 @@ body {
 .more { display: inline-block; margin-top: 18px; padding: 8px 0; color: var(--teal); text-underline-offset: 4px; }
 
 /* your business */
-.you { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; margin-top: 26px; }
-.you-ask { display: grid; gap: 22px; padding: 26px; background: var(--surface); }
-.you fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.you legend { margin-bottom: 8px; font-weight: 600; }
-.you-say { display: grid; gap: 16px; align-content: center; padding: 26px; background: linear-gradient(135deg, rgba(94, 234, 212, 0.12), rgba(86, 182, 247, 0.1)); }
-.you-say b { display: block; font-family: var(--font-fraunces), serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; }
-.you-say span, .you-say p { color: var(--fg-dim); font-size: 15px; }
-.you-say p { font-size: 13.5px; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 32px; margin-top: 26px; }
 .three p { color: var(--fg-dim); }
 .three b { color: var(--fg); font-weight: 600; }
@@ -398,8 +390,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 0 64
   .world-map circle { --r: 1.3px; }
   .world-map circle.dry, .world-map circle.wet { --r: 2.4px; }
   .world-map circle.picked { --r: 4px; }
-  .world-zone, .you, .three { grid-template-columns: minmax(0, 1fr); }
-  .you-ask, .you-say { padding: 20px 16px; }
+  .world-zone, .three { grid-template-columns: minmax(0, 1fr); }
   .world-say { grid-template-columns: auto 1fr; }
   .world-say p { grid-column: 1 / -1; grid-row: 2; min-height: 5.6em; }
   .world-say .btn { justify-self: end; }

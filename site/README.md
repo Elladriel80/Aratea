@@ -12,8 +12,6 @@ patterns and versions stay aligned.
   Data: `src/lib/world-pool.json`, read through `src/lib/pool.ts`. Component:
   `src/components/WorldPool.tsx`. Rules and limits: `/simulation`. Code and data
   licences: `../predictor/world_pool/README.md`.
-- **Rain chart** — April to July rainfall in the Aube since 1981, same figures as
-  `/secheresse` (a test compares them). Source: `src/lib/aube-rain.json`.
 - **Live on-chain state** — reads the `AUG-POC` token (supply, pause state) via
   viem + a public Arbitrum Sepolia RPC. Shows a "testnet pending" state while
   contract addresses are zero. Source: `src/lib/chain.ts`, `src/lib/contracts.ts`.
