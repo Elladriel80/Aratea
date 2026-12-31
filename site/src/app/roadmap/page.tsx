@@ -6,7 +6,7 @@ import { getDictAndLocale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Feuille de route — Aratea",
-  description: "La trajectoire d'Aratea, chantier par chantier : le chanvre dans l'Aube, le blé du Kansas, une saison de démonstration en Méditerranée.",
+  description: "La trajectoire d'Aratea, chantier par chantier : le chanvre dans l'Aube, le blé du Kansas et le maïs de l'Iowa, et ce qui est arrêté.",
 };
 
 export default async function RoadmapPage() {

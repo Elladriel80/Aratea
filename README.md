@@ -49,8 +49,9 @@ Cross-cutting documentation: token economic model, valuation engine spec, projec
 
 1. **Hemp in the Aube, France** *(in progress)*: April to July rainfall, checked against rain gauges, with the price set against the loss per hectare.
 2. **Winter wheat in Kansas, then corn in Iowa** *(test only)*: does rainfall really track losses? Nothing is for sale.
-3. **Mediterranean demonstration season** *(running)*: December 2026 to February 2027, with no real money. Settlement planned for April 2027. The contract is written, not deployed.
-4. **Climate mutual** *(later, not launched)*: members who pool capital and vote on the rules.
+3. **Climate mutual** *(later, not launched)*: members who pool capital and vote on the rules.
+
+The Mediterranean demonstration season has stopped: its settlement contract was never deployed and has been removed.
 
 Weather forecasting, including the tests against Kalshi prices, has stopped: it did no better than past averages or the market. Details in [`STATUS.md`](STATUS.md).
 

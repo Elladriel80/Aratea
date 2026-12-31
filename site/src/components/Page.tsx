@@ -35,7 +35,7 @@ export default function Page({ dict, locale, children }: { dict: Dictionary; loc
             <div className="foot-meta">
               <div>© 2026 Aratea</div>
               <div>{dict.footer.meta}</div>
-              <div>{dict.footer.updated} 2026-12-28</div>
+              <div>{dict.footer.updated} 2026-12-31</div>
             </div>
           </div>
         </footer>

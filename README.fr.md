@@ -49,8 +49,9 @@ Documentation transverse : modèle économique du token, spec du moteur de valua
 
 1. **Chanvre dans l'Aube** *(en cours)* : pluie d'avril à juillet, contrôlée avec des pluviomètres, et prix mis en face de la perte par hectare.
 2. **Blé d'hiver au Kansas, puis maïs de l'Iowa** *(en test seulement)* : la pluie suit-elle vraiment les pertes ? Rien n'est à vendre.
-3. **Saison de démonstration en Méditerranée** *(en cours)* : de décembre 2026 à février 2027, sans argent réel. Règlement prévu en avril 2027. Le contrat est écrit, pas déployé.
-4. **Mutuelle climatique** *(plus tard, pas lancée)* : des membres qui mettent leur capital en commun et votent les règles.
+3. **Mutuelle climatique** *(plus tard, pas lancée)* : des membres qui mettent leur capital en commun et votent les règles.
+
+La saison de démonstration en Méditerranée est arrêtée : son contrat de règlement n'a jamais été déployé, et il est retiré.
 
 La prévision météo, dont les essais face aux prix de Kalshi, est arrêtée : elle ne faisait pas mieux que les moyennes du passé ni que le marché. Détails dans [`STATUS.md`](STATUS.md).
 

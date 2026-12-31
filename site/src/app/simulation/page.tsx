@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import Page from "@/components/Page";
+import WorldPool from "@/components/WorldPool";
 import { getDictAndLocale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -18,6 +19,17 @@ export default async function SimulationPage() {
         <h1 className="h1">{dict.simulationPage.title}</h1>
         <p className="lede">{dict.simulationPage.intro}</p>
       </header>
+
+      <section className="sec">
+        <div className="hero-chart">
+          <WorldPool t={dict.world} locale={locale} />
+        </div>
+        <div className="world-facts">
+          {dict.world.facts.map((f) => (
+            <p key={f.value}><b>{f.value}</b> {f.label}</p>
+          ))}
+        </div>
+      </section>
 
       <section className="sec">
         <h2 className="sec-title">{t.rulesTitle}</h2>

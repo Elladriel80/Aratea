@@ -1,153 +1,137 @@
-import Link from "next/link";
-
-import Page from "@/components/Page";
-import Reveal from "@/components/Reveal";
-import WorldPool from "@/components/WorldPool";
-import YourBusiness from "@/components/YourBusiness";
-import aube from "@/lib/aube-rain.json";
-import { getDictAndLocale } from "@/lib/i18n";
-import { COLLECTED, FIRMS, YEARS, fill, money, place, received } from "@/lib/pool";
-
-// Exemple de /secheresse, par hectare : 1,4 t perdue à 192 $, et le prix pour couvrir cette perte.
-const LOSS = 269;
-const COST = 90;
-
-// Trois entreprises simulées racontées sur la page, dans l'ordre de `story.cases`.
-const CASES = [304, 643, 829];
+import LocaleToggle from "@/components/LocaleToggle";
+import Schema, { type SchemaId } from "@/components/Schema";
+import { home } from "@/lib/home";
+import { getLocale } from "@/lib/i18n";
+import { LINKS } from "@/lib/links";
+import "./home.css";
 
 export default async function Home() {
-  const { dict, locale } = await getDictAndLocale();
-  const wettest = Math.max(...aube.rainMm);
-  const dryYears = aube.rainMm.filter((mm) => mm < aube.dryBelowMm).length;
-  const givenBack = Math.round((100 * YEARS.reduce((sum, y) => sum + y.aid, 0)) / (COLLECTED * YEARS.length));
+  const locale = await getLocale();
+  const t = home[locale];
+  const schema = (id: SchemaId) => <Schema key={`${id}-${locale}`} id={id} text={t.schemas[id]} words={t.words} />;
 
   return (
-    <Page dict={dict} locale={locale}>
-      {/* HERO */}
-      <header className="hero">
-        <Reveal className="eyebrow">
-          <span className="dot" />
-          {dict.hero.eyebrow}
-        </Reveal>
-        <Reveal delay={60}>
-          <h1 className="h1">
-            {dict.hero.titleA}
-            <br />
-            <span className="grad">{dict.hero.titleB}</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="lede">{dict.hero.lede}</p>
-        </Reveal>
-        <Reveal delay={180} className="hero-chart">
-          <WorldPool t={dict.world} locale={locale} />
-        </Reveal>
-        <div className="world-facts">
-          {dict.world.facts.map((f) => (
-            <p key={f.value}><b>{f.value}</b> {f.label}</p>
-          ))}
-        </div>
-        <Link className="more" href="/simulation#limits">{dict.world.limitsLink} <span className="arr">→</span></Link>
-      </header>
-
-      {/* STORY */}
-      <section id="story" className="sec">
-        <Reveal>
-          <div className="sec-label">{dict.story.label}</div>
-          <h2 className="sec-title">{dict.story.title}</h2>
-          <p className="sec-intro">{dict.story.intro}</p>
-          <div className="grid grid-3">
-            {dict.story.cases.map((c, i) => {
-              const f = FIRMS[CASES[i]];
-              return (
-                <div className="card" key={f.id}>
-                  <h3>{fill(c.h, { place: place(f, locale) })}</h3>
-                  <div className="firm-years" aria-hidden="true">
-                    {f.hits.map((hit, y) => <i key={y} className={hit ? (f.kind === 0 ? "dry" : "wet") : undefined} />)}
-                  </div>
-                  <p>{fill(c.p, { paid: money(f.dues * YEARS.length, locale), aid: money(received(f), locale) })}</p>
-                </div>
-              );
-            })}
+    <div className="home">
+      <div className="w">
+        <nav>
+          <div className="brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="" width={32} height={32} />
+            Aratea
           </div>
-          <p className="src-note">{fill(dict.story.back, { pct: givenBack })}</p>
-        </Reveal>
-      </section>
+          <LocaleToggle locale={locale} single />
+        </nav>
 
-      {/* LEARN */}
-      <section id="learn" className="sec">
-        <Reveal>
-          <div className="sec-label">{dict.learn.label}</div>
-          <h2 className="sec-title">{dict.learn.title}</h2>
-          <p className="sec-intro">{dict.learn.intro}</p>
-          <div className="grid grid-3">
-            {dict.learn.steps.map((s) => (
-              <div className="card" key={s.h}>
-                <h3>{s.h}</h3>
-                <p>{s.p}</p>
+        <main>
+          {/* 1. L'entrée */}
+          <header className="hero duo">
+            <div>
+              <p className="eye">{t.eyebrow}</p>
+              <h1>{t.titleA} <span>{t.titleB}</span></h1>
+              <p className="lede">{t.lede}</p>
+              <a className="cta" href="#join">{t.cta}</a>
+            </div>
+            {schema("region")}
+          </header>
+
+          {/* 2. Pour qui, contre quoi */}
+          <section>
+            <p className="q">{t.who.question}</p>
+            <h2>{t.who.title}</h2>
+            <p className="p">{t.who.p}</p>
+            <div className="two">
+              {[t.who.today, t.who.next].map((x) => <div key={x.h}><b>{x.h}</b><span>{x.p}</span></div>)}
+            </div>
+            <p className="n">{t.who.note}</p>
+          </section>
+
+          {/* 3. Comment l'argent entre et sort */}
+          <section className="duo">
+            <div>
+              <p className="q">{t.money.question}</p>
+              <h2>{t.money.title}</h2>
+              <p className="p">{t.money.p}</p>
+              <div className="rules">
+                {t.money.rules.map((r) => <p key={r.h}><b>{r.h}</b>{r.p}</p>)}
               </div>
-            ))}
-          </div>
-          <p className="src-note">{dict.learn.note}</p>
-        </Reveal>
-      </section>
+            </div>
+            {schema("flows")}
+          </section>
 
-      {/* YOU */}
-      <section id="you" className="sec">
-        <Reveal>
-          <div className="sec-label">{dict.you.label}</div>
-          <h2 className="sec-title">{dict.you.title}</h2>
-          <YourBusiness t={dict.you} locale={locale} />
-          <div className="three">
-            <p><b>{dict.approach.p1H}.</b> {dict.approach.p1P}</p>
-            <p><b>{dict.approach.p2H}.</b> {dict.approach.p2P}</p>
-            <p><b>{dict.approach.p3H}.</b> {dict.approach.p3P}</p>
-          </div>
-        </Reveal>
-      </section>
+          {/* 4. La DAO */}
+          <section>
+            <p className="q">{t.dao.question}</p>
+            <h2 className="wide">{t.dao.title}</h2>
+            <p className="p">{t.dao.p}</p>
+            <div className="who">
+              {t.dao.columns.map((c, i) => (
+                <div className={"abc"[i]} key={c.h}>
+                  <h3>{c.h}</h3>
+                  <ul>{c.items.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            <div className="weight">
+              {schema("vote")}
+              <div>
+                <h3>{t.dao.weights.h}</h3>
+                <p className="p">{t.dao.weights.p}</p>
+              </div>
+            </div>
+          </section>
 
-      {/* EXAMPLE */}
-      <section id="example" className="sec">
-        <Reveal>
-          <div className="sec-label">{dict.example.label}</div>
-          <h2 className="sec-title">{dict.example.title}</h2>
-          <p className="sec-intro">{dict.example.intro}</p>
-          <div className="hero-chart">
-          <div className="hc-head">
-            <span className="hc-title">{dict.example.chartTitle}</span>
-            <span className="hc-legend">
-              <span><i className="dry" />{dict.example.chartDry}</span>
-              <span><i />{dict.example.chartOther}</span>
-            </span>
-          </div>
-          <div className="rain" role="img" aria-label={`${dict.example.chartTitle}. ${dict.example.chartNote}`}>
-            {aube.rainMm.map((mm, i) => (
-              <span
-                key={i}
-                className={mm < aube.dryBelowMm ? "dry" : undefined}
-                style={{ height: `${(mm / wettest) * 100}%` }}
-                title={`${aube.firstYear + i} : ${Math.round(mm)} mm`}
-              />
-            ))}
-          </div>
-          <div className="rain-axis" aria-hidden="true">
-            <span>{aube.firstYear}</span>
-            <span>{aube.firstYear + aube.rainMm.length - 1}</span>
-          </div>
-          <p className="hc-note">{dict.example.chartNote}</p>
-          </div>
-          <div className="stats">
-            <div className="stat"><div className="num">{aube.rainMm.length}</div><div className="lbl">{dict.stats.years}</div></div>
-            <div className="stat"><div className="num">{dryYears}</div><div className="lbl">{dict.stats.dry}</div></div>
-            <div className="stat"><div className="num">{money(LOSS, locale)}</div><div className="lbl">{dict.stats.loss}</div></div>
-            <div className="stat"><div className="num">{money(COST, locale)}</div><div className="lbl">{dict.stats.cost}</div></div>
-          </div>
-          {/* Page statique hors du routeur Next : un lien simple, pas <Link>. */}
-          <a className="btn btn-ghost" href="/secheresse" style={{ marginTop: 26 }}>
-            {dict.example.cta} <span className="arr">→</span>
-          </a>
-        </Reveal>
-      </section>
-    </Page>
+          {/* 5. La différence avec une assurance */}
+          <section>
+            <p className="q">{t.insurance.question}</p>
+            <h2>{t.insurance.title}</h2>
+            <table>
+              <thead>
+                <tr><td />{t.insurance.columns.map((c) => <th scope="col" key={c}>{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {t.insurance.rows.map(([label, ...cells]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    {cells.map((c, i) => <td data-h={t.insurance.columns[i]} key={c}>{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="duo after">
+              <p className="p">{t.insurance.note}</p>
+              {schema("payment")}
+            </div>
+          </section>
+
+          {/* 6. Farm for Real, l'outil de simulation */}
+          <section className="ffr">
+            <div>
+              <p className="q">{t.game.question}</p>
+              <h2>{t.game.title}</h2>
+              <p className="p">{t.game.p}</p>
+              <button type="button" className="off" disabled>{t.game.button}</button>
+            </div>
+            <div>
+              <h3>{t.game.learn.h}</h3>
+              <ul>{t.game.learn.items.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="n">{t.game.note}</p>
+            </div>
+          </section>
+
+          {/* 7. Les étapes et la participation */}
+          <section id="join">
+            <p className="q">{t.stages.question}</p>
+            <h2>{t.stages.title}</h2>
+            <ol className="steps">
+              {t.stages.steps.map((s) => <li key={s.h}><small>{s.when}</small><h3>{s.h}</h3><p>{s.p}</p></li>)}
+            </ol>
+            <p className="fin">{t.stages.call}</p>
+            <a className="cta" href={LINKS.discord} target="_blank" rel="noopener noreferrer">{t.cta}</a>
+          </section>
+        </main>
+
+        <footer>Aratea · {t.eyebrow}</footer>
+      </div>
+    </div>
   );
 }

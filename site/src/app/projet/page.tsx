@@ -119,17 +119,6 @@ export default async function ProjectPage() {
           <div className="live-grid">
             <div className="live-card">
               <div className="lc-head">
-                <span className="lc-title">{dict.live.seasonCard}</span>
-                <span className="tag wip">{dict.live.seasonTag}</span>
-              </div>
-              <div className="kv"><span className="k">{dict.live.zone}</span><span className="v small">{dict.live.zoneV}</span></div>
-              <div className="kv"><span className="k">{dict.live.period}</span><span className="v small">{dict.live.periodV}</span></div>
-              <div className="kv"><span className="k">{dict.live.subs}</span><span className="v small">{dict.live.subsV}</span></div>
-              <div className="kv"><span className="k">{dict.live.settle}</span><span className="v small">{dict.live.settleV}</span></div>
-            </div>
-
-            <div className="live-card">
-              <div className="lc-head">
                 <span className="lc-title">{dict.live.onchainCard}</span>
                 <span className={onchain ? "tag live" : "tag build"}>testnet</span>
               </div>
