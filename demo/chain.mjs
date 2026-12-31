@@ -1,4 +1,4 @@
-// Compile les deux contrats de la démonstration.
+// Compile les contrats de la démonstration.
 import { readFileSync } from "node:fs";
 import solc from "solc";
 
@@ -7,7 +7,7 @@ const read = (path) =>
   readFileSync(here(path.startsWith("@") ? `node_modules/${path}` : `contracts/${path.replace("./", "")}`), "utf8");
 
 export function compile() {
-  const files = ["DemoUSD.sol", "MutualDemo.sol"];
+  const files = ["DemoUSD.sol", "MutualDemo.sol", "SeasonProof.sol"];
   const input = {
     language: "Solidity",
     sources: Object.fromEntries(files.map((f) => [f, { content: read(f) }])),
@@ -24,5 +24,5 @@ export function compile() {
     const c = out.contracts[file][name];
     return { abi: c.abi, bytecode: `0x${c.evm.bytecode.object}` };
   };
-  return { usd: pick("DemoUSD.sol", "DemoUSD"), pool: pick("MutualDemo.sol", "MutualDemo") };
+  return { usd: pick("DemoUSD.sol", "DemoUSD"), pool: pick("MutualDemo.sol", "MutualDemo"), proof: pick("SeasonProof.sol", "SeasonProof") };
 }

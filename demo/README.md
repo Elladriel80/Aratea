@@ -38,3 +38,7 @@ npm test   # local chain, nothing is sent
 Actions tab, "Démonstration", "Run workflow" button. It needs two secrets: `DEMO_ROBOT_KEY`, the key of a new wallet used only for this, and `DEMO_CLIENTS_SEED`, a phrase of at least 20 characters from which the simulated clients' keys are derived.
 
 "check" reads the network fee and the balance and sends nothing. "play" plays the years. If the robot stops midway, run it again: it resumes where the pool stands.
+
+## Season proof
+
+How a member can redo a season's calculation and check that nobody changed the rules or the rain figures: [`season-proof/`](season-proof/README.md).
