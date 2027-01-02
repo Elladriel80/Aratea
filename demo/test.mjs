@@ -1,3 +1,4 @@
+import { drawUnpaid, simulate } from "./unpaid.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { after, before, test } from "node:test";
@@ -76,6 +77,34 @@ test("joue 5 années, puis reprend et finit, avec les comptes de la simulation",
 
   const again = await play(net, data, quiet);
   assert.equal(again.journal.length, 0); // rien à refaire
+});
+
+test("sans impayé, le calcul à part donne les comptes de la simulation", () => {
+  assert.deepEqual(simulate(data).map(({ year, need, paid, pool }) => ({ year, need, paid, pool })), data.expected);
+});
+
+test("des membres ne paient pas : la caisse continue, la règle s'applique, les comptes restent justes", async () => {
+  // 30 % d'impayés par an. Ce tirage contient aussi une année où la caisse ne suffit pas.
+  const unpaid = drawUnpaid(data, 0.3, 56);
+  const expected = simulate(data, unpaid);
+  assert.ok(expected.some((y) => y.paid < y.need));
+  const firstNonce = BigInt(await net.pub.getTransactionCount({ address: net.account.address }));
+  const end = await play(net, data, { ...quiet, firstNonce, unpaid });
+  assert.equal(end.checkedYears, 22);
+
+  const events = end.journal.flatMap((j) => j.events);
+  const key = (e) => `${e.year} ${e.id}`;
+  const of = (name) => new Set(events.filter((e) => e.name === name).map(key));
+  const [missed, paid, aided] = ["DuesMissed", "DuesPaid", "AidPaid"].map(of);
+  const wanted = Object.entries(unpaid).flatMap(([y, ids]) => ids.map((id) => `${y} ${id}`));
+  assert.deepEqual([...missed].sort(), wanted.sort());
+  assert.ok([...aided].every((k) => paid.has(k) && !missed.has(k))); // pas d'aide sans cotisation
+  assert.equal(paid.size + missed.size, 2200);
+  // Sans pénalité : chaque cotisation payée est celle du contrat signé, même après une absence.
+  assert.ok(events.filter((e) => e.name === "DuesPaid").every((e) => Number(e.amount) === data.clients[Number(e.id)].dues));
+  // Un membre revenu reçoit de nouveau l'aide.
+  assert.ok([...aided].some((k) => { const [y, id] = k.split(" ").map(Number); return unpaid[y - 1]?.includes(id); }));
+  assert.equal((await read(end.pool, "totalDues")) - (await read(end.pool, "totalAid")), BigInt(expected.at(-1).pool));
 });
 
 test("refuse un portefeuille qui a déjà servi", async () => {

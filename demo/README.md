@@ -7,6 +7,7 @@ One hundred **simulated** clients pool fake dollars on the Arbitrum Sepolia test
 - **No real money.** The contracts refuse to start anywhere but on the test network.
 - **Aid is automatic** once rain passes the threshold: 30% less than usual for a field, 30% more for a building site or a campsite. Nobody votes on a payment.
 - **If the pool falls short,** everyone gets the same share of their aid.
+- **A member who does not pay** is not protected that year. They are back as soon as they pay again, with no penalty. The pool keeps working for the others.
 - **At the end,** the robot checks the on-chain accounts against the simulation, to the cent.
 
 ## The price, item by item
@@ -25,6 +26,20 @@ These are the same four items as in the site simulation. The calculation is in `
 ## What this does not prove
 
 No real client signs. The amounts are simulated. The rain is measured, but our robot posts it. The loan for the first years is not included. The contract has had no outside review: it must never hold real money.
+
+## Test: some members do not pay
+
+Played on a local blockchain, not yet on the test network. Each year, about 30 members in 100 withdraw their payment authorisation. All 22 years run without blocking, 682 contributions are missing, 80 times a member hit by the weather receives nothing because they had not paid, and the accounts match a separate calculation to the cent. This draw was chosen because the pool falls short in 2015: everyone then gets 96.7% of their aid.
+
+The same calculation, run 1,000 times for each share of unpaid contributions, without a blockchain:
+
+| Members who do not pay, each year | Draws where aid is reduced at least once | Aid paid in the worst case |
+| --- | --- | --- |
+| 10% | 0 in 1,000 | 100% |
+| 30% | 63 in 1,000 | 70% |
+| 50% | 233 in 1,000 | 40% |
+
+Unpaid contributions are drawn at random. Members who stop paying for a shared reason, such as a crisis, are not tested here. The draw and the calculation are in `unpaid.mjs`.
 
 ## Try it locally
 
