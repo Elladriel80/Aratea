@@ -48,4 +48,4 @@ Aube, France, April to July 2026: 117.5 mm of rain, 46% of the usual 253.2 mm (1
 
 ## Deploy on the test network
 
-Actions tab, "Démonstration", "Run workflow" button, from `main`. It needs a secret, `PROOF_KEY`: the key of a new test wallet used only for this, with a little test ETH. "proof-check" reads the balance and sends nothing. "proof-deploy" creates the contract and prints its address. Each "proof-deploy" creates a new contract.
+Actions tab, "Démonstration", "Run workflow" button, from `main`. It needs a secret, `PROOF_KEY`: the key of a new test wallet used only for this, with a little test ETH. The key is accepted with or without the leading `0x`. "proof-check" reads the balance and sends nothing. "proof-deploy" creates the contract and prints its address. Each "proof-deploy" creates a new contract.

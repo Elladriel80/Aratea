@@ -48,4 +48,4 @@ Aube, avril à juillet 2026 : 117,5 mm de pluie, soit 46 % de l'habitude, 253,2 
 
 ## Déployer sur le réseau de test
 
-Onglet Actions, « Démonstration », bouton « Run workflow », depuis `main`. Il faut un secret, `PROOF_KEY` : la clé d'un portefeuille de test neuf, réservé à cet usage, avec un peu d'ETH de test. « proof-check » lit le solde sans rien envoyer. « proof-deploy » crée le contrat et affiche son adresse. Chaque « proof-deploy » crée un nouveau contrat.
+Onglet Actions, « Démonstration », bouton « Run workflow », depuis `main`. Il faut un secret, `PROOF_KEY` : la clé d'un portefeuille de test neuf, réservé à cet usage, avec un peu d'ETH de test. La clé est acceptée avec ou sans le `0x` du début. « proof-check » lit le solde sans rien envoyer. « proof-deploy » crée le contrat et affiche son adresse. Chaque « proof-deploy » crée un nouveau contrat.

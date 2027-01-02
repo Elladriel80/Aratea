@@ -99,7 +99,7 @@ after(() => process.kill(-node.pid));
 
 test("figé avant la saison, inscrit après, puis plus rien ne change", async () => {
   await assert.rejects(deploy({ key: "abc", rpc, chain: hardhat, send: true }), /PROOF_KEY/);
-  const dry = await deploy({ key, rpc, chain: hardhat, send: false });
+  const dry = await deploy({ key: ` ${key.slice(2)}\n`, rpc, chain: hardhat, send: false });
   assert.equal(dry.address, undefined);
   await assert.rejects(deploy({ key, rpc, chain: hardhat, send: true }), /Solde trop bas/);
   await clock.setBalance({ address: dry.publisher, value: parseEther("1") });

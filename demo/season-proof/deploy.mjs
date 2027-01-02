@@ -12,7 +12,9 @@ import { arbitrumSepolia } from "viem/chains";
 
 import { compile } from "../chain.mjs";
 
-export async function deploy({ key, rpc, chain, send }) {
+export async function deploy({ key: text, rpc, chain, send }) {
+  // MetaMask donne la clé sans « 0x » : les deux formes sont acceptées.
+  const key = `0x${text.trim().replace(/^0x/i, "")}`;
   if (!/^0x[0-9a-f]{64}$/i.test(key)) throw new Error("PROOF_KEY n'a pas la forme d'une clé.");
   const account = privateKeyToAccount(key);
   const transport = http(rpc);
@@ -36,7 +38,7 @@ export async function deploy({ key, rpc, chain, send }) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { PROOF_KEY = "", RPC_ARBITRUM_SEPOLIA } = process.env;
   const send = process.argv[2] === "deploy";
-  deploy({ key: PROOF_KEY.trim(), rpc: RPC_ARBITRUM_SEPOLIA || undefined, chain: arbitrumSepolia, send })
+  deploy({ key: PROOF_KEY, rpc: RPC_ARBITRUM_SEPOLIA || undefined, chain: arbitrumSepolia, send })
     .then((s) => {
       console.log(`Portefeuille : ${s.publisher}`);
       console.log(`Solde : ${formatEther(s.balance)} ETH de test. Conseillé : ${formatEther(s.wanted)}.`);
