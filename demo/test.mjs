@@ -1,3 +1,4 @@
+import { drawUnpaid, simulate } from "./unpaid.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { after, before, test } from "node:test";
@@ -6,7 +7,6 @@ import { hardhat } from "viem/chains";
 
 import { compile } from "./chain.mjs";
 import { check, connect, loadClients, play } from "./robot.mjs";
-import { drawUnpaid, simulate } from "./unpaid.mjs";
 
 const rpc = "http://127.0.0.1:8549";
 const data = loadClients();
