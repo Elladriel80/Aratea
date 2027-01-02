@@ -68,14 +68,3 @@ export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]));
 
 export const received = (f: Firm) => f.hits.reduce((sum, hit, y) => sum + (hit ? (f.cover * YEARS[y].paid) / 100 : 0), 0);
-
-/** Moyennes d'un groupe : cotisation pour 100 $ garantis, et part des années touchées. */
-export function averages(kind: Kind, region: number) {
-  const group = FIRMS.filter((f) => f.kind === kind && f.region === region);
-  const mean = (g: (f: Firm) => number) => group.reduce((s, f) => s + g(f), 0) / group.length;
-  return {
-    count: group.length,
-    rate: mean((f) => f.dues / f.cover),
-    hit: mean((f) => f.hits.filter(Boolean).length / f.hits.length),
-  };
-}

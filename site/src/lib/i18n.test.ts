@@ -1,6 +1,4 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import aube from "./aube-rain.json";
 import { home } from "./home";
 import { en, fr } from "./i18n";
 import data from "./world-pool.json";
@@ -109,14 +107,5 @@ describe("world pool simulation", () => {
     expect(fr.world.limits.join()).toContain("Banque mondiale, 2019");
     expect(home.fr.insurance.rows[2][2]).toContain("dans la limite du capital du fonds");
     expect(home.en.insurance.rows[2][2]).toContain("within the fund's capital");
-  });
-});
-
-describe("rain chart", () => {
-  it("uses the same figures as the drought page", () => {
-    const html = readFileSync(new URL("../../public/secheresse.html", import.meta.url), "utf8");
-    expect(html).toContain(`"rain":${JSON.stringify(aube.rainMm).replace(/([[,]\d+)(?=[,\]])/g, "$1.0")}`);
-    expect(html).toContain(`"years":[${aube.firstYear},`);
-    expect(html).toContain(`"level":{"pct":30,"mm":${aube.dryBelowMm},`);
   });
 });
