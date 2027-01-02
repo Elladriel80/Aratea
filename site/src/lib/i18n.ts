@@ -4,7 +4,7 @@ export type Locale = "en" | "fr";
 export const LOCALE_COOKIE = "aratea-locale";
 
 export const fr = {
-  nav: { home: "Accueil", simulation: "Simulation", project: "Projet", contribute: "Contribuer" },
+  nav: { home: "Accueil", simulation: "Simulation", tests: "Essais", project: "Projet", contribute: "Contribuer" },
   world: {
     title: "1 000 entreprises simulées, la vraie pluie de 2004 à 2025",
     dry: "trop sec",
@@ -249,7 +249,7 @@ export const fr = {
 export type Dictionary = typeof fr;
 
 export const en: Dictionary = {
-  nav: { home: "Home", simulation: "Simulation", project: "Project", contribute: "Contribute" },
+  nav: { home: "Home", simulation: "Simulation", tests: "Tests", project: "Project", contribute: "Contribute" },
   world: {
     title: "1,000 simulated businesses, real rainfall from 2004 to 2025",
     dry: "too dry",

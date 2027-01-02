@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import LocaleToggle from "@/components/LocaleToggle";
 import Schema, { type SchemaId } from "@/components/Schema";
 import { home } from "@/lib/home";
@@ -123,7 +125,7 @@ export default async function Home() {
             <p className="q">{t.stages.question}</p>
             <h2>{t.stages.title}</h2>
             <ol className="steps">
-              {t.stages.steps.map((s) => <li key={s.h}><small>{s.when}</small><h3>{s.h}</h3><p>{s.p}</p></li>)}
+              {t.stages.steps.map((s) => <li key={s.h}><small>{s.when}</small><h3>{s.h}</h3><p>{s.p}</p>{s.link && <Link href="/essais">{s.link}</Link>}</li>)}
             </ol>
             <p className="fin">{t.stages.call}</p>
             <a className="cta" href={LINKS.discord} target="_blank" rel="noopener noreferrer">{t.cta}</a>

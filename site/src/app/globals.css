@@ -290,6 +290,35 @@ body {
 .card h3 { font-family: var(--font-fraunces), serif; font-weight: 600; font-size: 21px; margin-bottom: 10px; letter-spacing: -0.3px; }
 .card p { color: var(--fg-dim); font-size: 15px; }
 
+/* page des essais */
+.tests { display: grid; gap: 16px; margin-top: 28px; list-style: none; }
+.tests .card { display: grid; gap: 14px; }
+.tests .card:hover { transform: none; }
+.test-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.test-head h3 { margin: 0; font-size: 23px; }
+.tests .src-note { margin: -8px 0 0; font-size: 13px; color: var(--fg-dim); }
+.test-badge { padding: 4px 11px; border: 1px solid currentcolor; border-radius: 999px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.test-badge.passed { color: var(--teal); }
+.test-badge.partial, .test-badge.running { color: var(--sky); }
+.test-badge.failed { color: var(--amber); }
+.test-badge.planned { color: var(--fg-dim); font-weight: 400; }
+.tests dl { display: grid; gap: 12px; }
+.tests dl > div { display: grid; grid-template-columns: 190px minmax(0, 68ch); gap: 2px 24px; }
+.tests dt { color: var(--fg-dim); font-size: 15px; }
+.tests dd { margin: 0; color: var(--fg-dim); }
+.tests .main dd { color: var(--fg); }
+.test-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.test-links a { padding: 10px 0; color: var(--teal); text-underline-offset: 4px; }
+.tests-next { margin-top: 20px; list-style: none; border-top: 1px solid var(--line-strong); }
+.tests-next li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: 4px 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.tests-next h3 { font-size: 17px; font-weight: 600; }
+.tests-next p { color: var(--fg-dim); }
+.tests-last { margin-top: 28px; }
+@media (max-width: 720px) {
+  .tests dl > div, .tests-next li { grid-template-columns: 1fr; }
+  .tests-next .test-badge { justify-self: start; margin-top: 6px; }
+}
+
 /* live data */
 .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 28px; }
 .live-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
@@ -389,7 +418,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 0 64
 /* responsive */
 @media (max-width: 720px) {
   .nav { flex-wrap: wrap; gap: 6px 14px; padding: 12px 24px 6px; }
-  .nav-links { order: 3; width: 100%; gap: 14px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .nav-links { order: 3; width: 100%; gap: 10px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
   .nav-links a { flex: none; padding: 8px 0; }
   .hero-chart { padding: 18px 14px; }
   .hero .hero-chart { margin: 0 -24px; border-left: 0; border-right: 0; border-radius: 0; }
