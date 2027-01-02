@@ -8,6 +8,7 @@ import {DemoUSD} from "./DemoUSD.sol";
 /// @notice Caisse commune de démonstration, réseau de test seulement. Sans emprunt.
 ///         L'aide part seule dès que la pluie dépasse le seuil : aucun vote ne décide d'un paiement.
 ///         Chaque année : cotisations, pluie, puis aides. Si la caisse ne suffit pas, chacun reçoit la même part.
+///         Un membre qui ne paie pas n'est pas protégé cette année-là. Il revient dès qu'il paie, sans pénalité.
 contract MutualDemo is EIP712 {
     enum Step { Dues, Rain, Aid }
 
@@ -47,6 +48,7 @@ contract MutualDemo is EIP712 {
     uint256 public totalAid;
     uint256 public yearAid; // aide déjà versée cette année
     mapping(uint256 => uint256) private _hit; // un bit par membre, année en cours
+    mapping(uint256 => uint256) private _paid; // un bit par membre, année en cours
 
     error TestNetworkOnly();
     error NotRobot();
@@ -56,6 +58,7 @@ contract MutualDemo is EIP712 {
 
     event Joined(uint256 indexed id, address indexed wallet, uint8 kind, uint64 cover, uint64 dues);
     event DuesPaid(uint16 indexed year, uint256 indexed id, uint256 amount);
+    event DuesMissed(uint16 indexed year, uint256 indexed id, uint256 amount);
     event WeatherHit(uint16 indexed year, uint256 indexed id, uint32 rain, uint32 normal);
     event AidPaid(uint16 indexed year, uint256 indexed id, uint256 amount);
     event YearClosed(uint16 indexed year, uint256 demand, uint256 paid, uint256 pool);
@@ -101,6 +104,12 @@ contract MutualDemo is EIP712 {
         uint256 sum;
         for (uint256 i = from; i < to; ++i) {
             Member storage m = members[i];
+            if (i % 256 == 0) _paid[i / 256] = 0;
+            if (usd.allowance(m.wallet, address(this)) < m.dues || usd.balanceOf(m.wallet) < m.dues) {
+                emit DuesMissed(year, i, m.dues);
+                continue;
+            }
+            _paid[i / 256] |= 1 << (i % 256);
             usd.transferFrom(m.wallet, address(this), m.dues);
             sum += m.dues;
             emit DuesPaid(year, i, m.dues);
@@ -109,7 +118,8 @@ contract MutualDemo is EIP712 {
         _advance(to, Step.Rain);
     }
 
-    /// @notice Pluie de la saison de chaque membre, dans l'ordre. Le contrat décide seul qui est touché.
+    /// @notice Pluie de la saison de chaque membre, dans l'ordre. Le contrat décide seul qui est touché,
+    ///         et seuls ceux qui ont payé cette année sont protégés.
     function postRain(uint32[] calldata rain) external only(Step.Rain) {
         (uint256 from, uint256 to) = _range(rain.length);
         uint256 sum;
@@ -119,7 +129,7 @@ contract MutualDemo is EIP712 {
             bool hit = m.kind == 0 ? uint256(mm) * 10 <= uint256(m.normal) * 7 : uint256(mm) * 10 >= uint256(m.normal) * 13;
             uint256 bit = 1 << (i % 256);
             if (i % 256 == 0) _hit[i / 256] = 0;
-            if (hit) {
+            if (hit && _paid[i / 256] & bit != 0) {
                 _hit[i / 256] |= bit;
                 sum += m.cover;
                 emit WeatherHit(year, i, mm, m.normal);

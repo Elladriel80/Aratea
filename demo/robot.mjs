@@ -22,9 +22,10 @@ import { privateKeyToAccount } from "viem/accounts";
 import { arbitrumSepolia, hardhat } from "viem/chains";
 
 import { compile } from "./chain.mjs";
+import { simulate } from "./unpaid.mjs";
 
 const FOREVER = 2n ** 256n - 1n;
-const GAS_NEEDED = 95_000_000n; // mesuré à 90,8 millions avec 100 clients
+const GAS_NEEDED = 103_000_000n; // mesuré à 98,6 millions avec 100 clients
 const LOT = 25; // clients par opération, pour rester loin de la limite d'un bloc
 export const loadClients = () => JSON.parse(readFileSync(new URL("data/clients-100.json", import.meta.url), "utf8"));
 const STEPS = ["collectDues", "postRain", "payAid"];
@@ -65,11 +66,12 @@ export async function check({ pub, account }) {
   return { address: account.address, gasPriceGwei: Number(price) / 1e9, balance, wanted, enough: balance >= wanted };
 }
 
-export async function play(net, data, { firstNonce = 0n, years = Infinity, log = console.log } = {}) {
+export async function play(net, data, { firstNonce = 0n, years = Infinity, log = console.log, unpaid } = {}) {
   const { pub, wallet, account, seed, chain } = net;
   if ((await pub.getChainId()) !== chain.id) throw new Error("Ce n'est pas le réseau de test attendu.");
   const { usd: U, pool: P } = compile();
   const journal = [];
+  const expected = unpaid ? simulate(data, unpaid) : data.expected;
   const at = (nonce) => getContractAddress({ from: account.address, nonce });
   const usd = at(firstNonce);
   const pool = at(firstNonce + 1n);
@@ -107,6 +109,26 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
   const { clients } = data;
   const seasons = BigInt(data.lastYear - data.firstYear + 1);
   const people = clients.map((_, i) => privateKeyToAccount(clientKey(seed, i)));
+  async function permit(i, value, nonce) {
+    const { r, s, v } = parseSignature(await people[i].signTypedData({
+      domain: { version: "1", chainId: chain.id, name: "Aratea Demo Dollar", verifyingContract: usd },
+      types: PERMIT, primaryType: "Permit",
+      message: { owner: people[i].address, spender: pool, value, nonce, deadline: FOREVER },
+    }));
+    return { v: Number(v), r, s };
+  }
+  /** Essai : un client qui ne paie pas signe le retrait de son autorisation. Il en signe une neuve quand il revient. */
+  async function setUnpaid(year) {
+    const out = new Set(unpaid[year]);
+    for (const [i, c] of clients.entries()) {
+      const owner = people[i].address;
+      const allowed = (await read("allowance", [owner, pool], usd, U.abi)) >= BigInt(c.dues);
+      if (allowed !== out.has(i)) continue;
+      const value = allowed ? 0n : BigInt(c.dues) * BigInt(data.lastYear - year + 1);
+      const { v, r, s } = await permit(i, value, await read("nonces", [owner], usd, U.abi));
+      await send("permit", [owner, pool, value, FOREVER, v, r, s], `${year}, client ${i + 1} ${allowed ? "ne paie pas" : "revient"}`, usd, U.abi);
+    }
+  }
   if (!(await read("closed"))) {
     for (let from = 0; from < clients.length; from += LOT) {
       if (await read("balanceOf", [people[from].address], usd, U.abi)) continue;
@@ -124,12 +146,7 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
             domain: { ...domain, name: "Aratea Mutual Demo", verifyingContract: pool },
             types: AGREEMENT, primaryType: "Agreement", message: { id: BigInt(i), ...m },
           });
-          const { r, s, v } = parseSignature(await people[i].signTypedData({
-            domain: { ...domain, name: "Aratea Demo Dollar", verifyingContract: usd },
-            types: PERMIT, primaryType: "Permit",
-            message: { owner: people[i].address, spender: pool, value: m.dues * seasons, nonce: 0n, deadline: FOREVER },
-          }));
-          return { m, agreement, v: Number(v), r, s };
+          return { m, agreement, ...(await permit(i, m.dues * seasons, 0n)) };
         }),
       );
       await send("join", [list], `Contrats signés, clients ${from + 1} à ${from + list.length}`);
@@ -143,6 +160,7 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
     const year = Number(await read("year"));
     if (year > data.lastYear) break;
     let from = Number(await read("cursor"));
+    if (unpaid && from === 0 && Number(await read("step")) === 0) await setUnpaid(year);
     for (let step = Number(await read("step")); step < 3; step++, from = 0) {
       for (; from < clients.length; from += LOT) {
         const lot = clients.slice(from, from + LOT);
@@ -156,7 +174,7 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
   // 4. Les comptes de la blockchain doivent être ceux de la simulation, au centime près.
   const closed = await pub.getContractEvents({ address: pool, abi: P.abi, eventName: "YearClosed", fromBlock: await firstBlock(pub, journal, pool) });
   for (const { args } of closed) {
-    const x = data.expected.find((e) => e.year === args.year);
+    const x = expected.find((e) => e.year === args.year);
     if (Number(args.demand) !== x.need || Number(args.paid) !== x.paid || Number(args.pool) !== x.pool) {
       throw new Error(`Écart avec la simulation en ${args.year}.`);
     }
