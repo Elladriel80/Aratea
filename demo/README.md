@@ -52,7 +52,9 @@ npm test   # local chain, nothing is sent
 
 Actions tab, "Démonstration", "Run workflow" button. It needs two secrets: `DEMO_ROBOT_KEY`, the key of a new wallet used only for this, and `DEMO_CLIENTS_SEED`, a phrase of at least 20 characters from which the simulated clients' keys are derived. MetaMask exports the private key without the leading `0x`: that is fine, both forms are accepted. Paste the key only into GitHub secrets, never into a file or a message.
 
-"check" reads the network fee and the balance and sends nothing. "play" plays the years. If the robot stops midway, run it again: it resumes where the pool stands.
+"check" reads the network fee and the balance and sends nothing. "play" plays the years. "play-unpaid" plays them in a new pool, with members who do not pay. Allow about half an hour. If the robot stops midway, run it again: it resumes where the pool stands.
+
+At the end, the attached "journal" holds every operation, and an `explorer/` folder with what is needed to show the contracts' code on Arbiscan, by hand and without a key.
 
 ## Season proof
 

@@ -2,6 +2,12 @@
 // Règle : un membre qui ne paie pas sa cotisation n'est pas protégé cette année-là.
 // Il revient dès qu'il paie de nouveau, sans pénalité.
 
+/**
+ * L'essai joué sur le réseau de test : le même tirage que dans les tests.
+ * Le portefeuille de démonstration a déjà envoyé 275 opérations, le 2 janvier 2027. L'essai commence juste après.
+ */
+export const TRIAL = { share: 0.3, seed: 56, firstNonce: 275n };
+
 /** Pour chaque année, la place dans la liste des membres qui ne paient pas : tirage refaisable, autour de la part demandée. */
 export function drawUnpaid(data, share, seed = 1) {
   let s = seed >>> 0;

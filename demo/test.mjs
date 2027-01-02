@@ -1,12 +1,13 @@
-import { drawUnpaid, simulate } from "./unpaid.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { after, before, test } from "node:test";
+import solc from "solc";
 import { parseEther } from "viem";
 import { hardhat } from "viem/chains";
 
-import { compile } from "./chain.mjs";
+import { compile, standardInput } from "./chain.mjs";
 import { check, connect, loadClients, play, readKey } from "./robot.mjs";
+import { drawUnpaid, simulate, TRIAL } from "./unpaid.mjs";
 
 const rpc = "http://127.0.0.1:8549";
 const data = loadClients();
@@ -85,11 +86,16 @@ test("sans impayé, le calcul à part donne les comptes de la simulation", () =>
 
 test("des membres ne paient pas : la caisse continue, la règle s'applique, les comptes restent justes", async () => {
   // 30 % d'impayés par an. Ce tirage contient aussi une année où la caisse ne suffit pas.
-  const unpaid = drawUnpaid(data, 0.3, 56);
+  const unpaid = drawUnpaid(data, TRIAL.share, TRIAL.seed);
   const expected = simulate(data, unpaid);
   assert.ok(expected.some((y) => y.paid < y.need));
   const firstNonce = BigInt(await net.pub.getTransactionCount({ address: net.account.address }));
+  // Un arrêt après deux années, puis une reprise.
+  const start = await play(net, data, { ...quiet, firstNonce, unpaid, years: 2 });
   const end = await play(net, data, { ...quiet, firstNonce, unpaid });
+  assert.equal(end.pool, start.pool);
+  end.journal.unshift(...start.journal);
+  console.log(`Gaz de l'essai : ${end.journal.reduce((a, j) => a + Number(j.gas), 0)} en ${end.journal.length} opérations.`);
   assert.equal(end.checkedYears, 22);
 
   const events = end.journal.flatMap((j) => j.events);
@@ -105,6 +111,14 @@ test("des membres ne paient pas : la caisse continue, la règle s'applique, les 
   // Un membre revenu reçoit de nouveau l'aide.
   assert.ok([...aided].some((k) => { const [y, id] = k.split(" ").map(Number); return unpaid[y - 1]?.includes(id); }));
   assert.equal((await read(end.pool, "totalDues")) - (await read(end.pool, "totalAid")), BigInt(expected.at(-1).pool));
+});
+
+test("le code donné à l'explorateur redonne exactement les contrats envoyés", () => {
+  const { usd, pool } = compile();
+  for (const [name, { bytecode }] of [["DemoUSD", usd], ["MutualDemo", pool]]) {
+    const out = JSON.parse(solc.compile(JSON.stringify(standardInput(`${name}.sol`))));
+    assert.equal(`0x${out.contracts[`${name}.sol`][name].evm.bytecode.object}`, bytecode);
+  }
 });
 
 test("refuse un portefeuille qui a déjà servi", async () => {

@@ -52,7 +52,9 @@ npm test   # blockchain locale, rien n'est envoyé
 
 Onglet Actions, « Démonstration », bouton « Run workflow ». Deux secrets sont nécessaires : `DEMO_ROBOT_KEY`, la clé d'un portefeuille neuf réservé à la démonstration, et `DEMO_CLIENTS_SEED`, une phrase d'au moins 20 caractères d'où viennent les clés des clients simulés. MetaMask donne la clé privée sans le `0x` du début : ce n'est pas grave, les deux formes sont acceptées. Cette clé se colle seulement dans les secrets GitHub, jamais dans un fichier ni dans un message.
 
-Le choix « check » lit le tarif et le solde sans rien envoyer. Le choix « play » joue les années. Si le robot s'arrête en route, il suffit de le relancer : il reprend où la caisse en est.
+Le choix « check » lit le tarif et le solde sans rien envoyer. Le choix « play » joue les années. Le choix « play-unpaid » les joue dans une caisse neuve, avec des membres qui ne paient pas. Il faut compter environ une demi-heure. Si le robot s'arrête en route, il suffit de le relancer : il reprend où la caisse en est.
+
+À la fin, le fichier joint « journal » contient toutes les opérations, et un dossier `explorer/` avec de quoi montrer le code des contrats sur Arbiscan, à la main et sans clé.
 
 ## Preuve par saison
 
