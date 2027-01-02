@@ -5,7 +5,7 @@ import { parseEther } from "viem";
 import { hardhat } from "viem/chains";
 
 import { compile } from "./chain.mjs";
-import { check, connect, loadClients, play } from "./robot.mjs";
+import { check, connect, loadClients, play, readKey } from "./robot.mjs";
 
 const rpc = "http://127.0.0.1:8549";
 const data = loadClients();
@@ -37,6 +37,14 @@ const refused = (address, functionName, args, account = net.account) =>
 test("refuse une clé ou une phrase mal remplie", () => {
   assert.throws(() => connect({ key: "abc", seed: "x".repeat(30), rpc, chain: hardhat }), /clé/);
   assert.throws(() => connect({ key, seed: "court", rpc, chain: hardhat }), /trop courte/);
+});
+
+test("accepte la clé avec ou sans 0x, espaces et retours à la ligne compris", () => {
+  const bare = key.slice(2);
+  for (const text of [key, bare, ` ${bare}\n`, `\r\n${key} `, `0X${bare}`]) assert.equal(readKey(text), key);
+  for (const text of ["", "0x", bare.slice(1), `${bare}1`, `0x0x${bare}`, `${bare.slice(0, 32)} ${bare.slice(32)}`, `g${bare.slice(1)}`]) {
+    assert.throws(() => readKey(text), (error) => /clé/.test(error.message) && (text.length < 10 || !error.message.includes(text.trim())));
+  }
 });
 
 test("signale un solde trop bas", async () => {

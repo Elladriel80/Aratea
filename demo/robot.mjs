@@ -44,11 +44,17 @@ const PERMIT = {
 /** Une clé par client simulé, tirée de la phrase secrète. */
 export const clientKey = (seed, i) => keccak256(encodePacked(["bytes32", "uint256"], [keccak256(toHex(seed)), BigInt(i)]));
 
-export function connect({ key, seed, rpc, chain }) {
+/** MetaMask donne la clé sans « 0x » : on accepte les deux formes, et les espaces ou retours à la ligne autour. */
+export function readKey(text) {
+  const key = `0x${text.trim().replace(/^0x/i, "")}`;
   if (!/^0x[0-9a-f]{64}$/i.test(key)) throw new Error("La clé du portefeuille de démonstration n'a pas la bonne forme.");
+  return key;
+}
+
+export function connect({ key, seed, rpc, chain }) {
   if (seed.trim().length < 20) throw new Error("La phrase des clients simulés est trop courte : 20 caractères au moins.");
   const transport = http(rpc, { timeout: 60_000 });
-  const account = privateKeyToAccount(key);
+  const account = privateKeyToAccount(readKey(key));
   return {
     account,
     seed: seed.trim(),
@@ -179,7 +185,7 @@ async function firstBlock(pub, journal, pool) {
 
 async function main() {
   const { DEMO_ROBOT_KEY: key = "", DEMO_CLIENTS_SEED: seed = "", RPC_ARBITRUM_SEPOLIA: rpc } = process.env;
-  const net = connect({ key: key.trim(), seed, rpc: rpc || undefined, chain: arbitrumSepolia });
+  const net = connect({ key, seed, rpc: rpc || undefined, chain: arbitrumSepolia });
   const state = await check(net);
   console.log(`Portefeuille de démonstration : ${state.address}`);
   console.log(`Tarif du réseau : ${state.gasPriceGwei} gwei`);
