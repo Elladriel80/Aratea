@@ -17,6 +17,11 @@ type Copy = {
 
 const FUND = "https://sepolia.arbiscan.io/address/0x91d8A175552307C9Cea4BCDCEC03fB19b277231b";
 const RUN = `${LINKS.github}/actions/runs/53283761711`;
+const USD = "https://sepolia.arbiscan.io/address/0x584027579f4130e8c08Dd98E029FBfCd2D9C8f5d";
+// Le code exact de chaque essai : une version figée, car la caisse continue d'évoluer.
+const code = (version: string, file: string) => `${LINKS.github}/blob/${version}/demo/contracts/${file}`;
+const PLAYED = "8e35bc4e9bcb95a06a591206073081fd0d501793";
+const UNPAID = "d2fe80d6f00fb586fd5aef88cc65e742e3e2fd4d";
 
 export const essais: Record<Locale, Copy> = {
   fr: {
@@ -27,12 +32,25 @@ export const essais: Record<Locale, Copy> = {
     doneTitle: "Essais réalisés",
     done: [
       {
+        h: "Des membres ne paient pas.", date: "2 janvier 2027", outcome: "partial", badge: "réussi sur un ordinateur",
+        situation: "Chaque année, environ 30 entreprises simulées sur 100 ne paient pas leur cotisation.",
+        check: "La caisse continue pour les autres, et la règle s'applique : pas de cotisation, pas de protection cette année-là.",
+        result: "Réussi, sur un ordinateur seulement. Les comptes sont justes au centime près. Dans ce test, la caisse a manqué d'argent une année et chacun a reçu 96,7 % de son aide. À refaire sur le réseau de test.",
+        links: [{ text: "Lire le code de la caisse pour cet essai", href: code(UNPAID, "MutualDemo.sol") }],
+      },
+      {
         h: "Une caisse commune qui paie seule.", date: "2 janvier 2027", outcome: "passed", badge: "réussi",
         situation: "100 entreprises simulées cotisent pendant 22 années, avec la pluie mesurée de 2004 à 2025. Tout se passe sur un réseau de test public, avec une monnaie fictive.",
         check: "L'aide part sans vote quand la pluie dépasse le seuil, et les comptes sont justes.",
         result: "Réussi. Les 22 années ont été jouées et les comptes sont identiques à la simulation, au centime près. La pire année, 2015, la caisse a versé 1 106 340 dollars fictifs, soit toute l'aide prévue.",
         limits: "Aucun vrai client n'a signé. La pluie est mesurée, mais c'est notre robot qui la publie. La caisse a toujours eu assez d'argent, donc le cas d'une caisse trop petite n'a pas été joué ici. Le programme n'a pas été relu par un expert extérieur.",
-        links: [{ text: "Voir la caisse", href: FUND }, { text: "Voir le déroulé", href: RUN }],
+        links: [
+          { text: "Voir la caisse et ses transactions", href: FUND },
+          { text: "Lire le code de la caisse", href: code(PLAYED, "MutualDemo.sol") },
+          { text: "Voir la monnaie fictive", href: USD },
+          { text: "Lire le code de la monnaie fictive", href: code(PLAYED, "DemoUSD.sol") },
+          { text: "Voir le déroulé", href: RUN },
+        ],
       },
       {
         h: "Le robot s'arrête en pleine année.", outcome: "partial", badge: "réussi sur un ordinateur",
@@ -57,7 +75,7 @@ export const essais: Record<Locale, Copy> = {
     nextTitle: "Essais de résilience à venir",
     next: [
       { situation: "La caisse ne suffit pas", check: "Chacun reçoit la même part de son aide, et les comptes restent justes", status: "planned" },
-      { situation: "Des membres ne paient pas", check: "La caisse continue pour les autres, et la règle prévue s'applique", status: "planned" },
+      { situation: "Beaucoup de membres cessent de payer en même temps", check: "La caisse continue, et combien d'aide elle verse encore", status: "planned" },
       { situation: "Le réseau est coupé plusieurs jours", check: "La caisse reprend là où elle en était, sans double paiement", status: "planned" },
       { situation: "La pluie mesurée arrive en retard, ou elle est corrigée", check: "Aucun paiement ne part sur une mesure absente ou provisoire", status: "planned" },
       { situation: "Deux très mauvaises années de suite", check: "Combien d'aide la caisse verse encore", status: "planned" },
@@ -73,12 +91,25 @@ export const essais: Record<Locale, Copy> = {
     doneTitle: "Completed tests",
     done: [
       {
+        h: "Some members do not pay.", date: "2 January 2027", outcome: "partial", badge: "passed on one computer",
+        situation: "Each year, about 30 simulated businesses in 100 do not pay their contribution.",
+        check: "The fund keeps working for the others, and the rule applies: no contribution, no protection that year.",
+        result: "Passed, on a single computer only. The accounts are correct to the cent. In this test the fund fell short one year and everyone received 96.7% of their aid. To be repeated on the test network.",
+        links: [{ text: "Read the fund's code for this test", href: code(UNPAID, "MutualDemo.sol") }],
+      },
+      {
         h: "A shared fund that pays by itself.", date: "2 January 2027", outcome: "passed", badge: "passed",
         situation: "100 simulated businesses contribute for 22 years, using measured rainfall from 2004 to 2025. Everything runs on a public test network, with fictional money.",
         check: "Aid is paid without a vote when rainfall crosses the threshold, and the accounts are correct.",
         result: "Passed. All 22 years were played and the accounts match the simulation to the cent. In the worst year, 2015, the fund paid 1,106,340 fictional dollars, all of the aid due.",
         limits: "No real client signed. The rainfall is measured, but our own robot publishes it. The fund always had enough money, so a fund that runs short was not played here. The program has not been reviewed by an outside expert.",
-        links: [{ text: "See the fund", href: FUND }, { text: "See the run", href: RUN }],
+        links: [
+          { text: "See the fund and its transactions", href: FUND },
+          { text: "Read the fund's code", href: code(PLAYED, "MutualDemo.sol") },
+          { text: "See the fictional money", href: USD },
+          { text: "Read the fictional money's code", href: code(PLAYED, "DemoUSD.sol") },
+          { text: "See the run", href: RUN },
+        ],
       },
       {
         h: "The robot stops in the middle of a year.", outcome: "partial", badge: "passed on one computer",
@@ -103,7 +134,7 @@ export const essais: Record<Locale, Copy> = {
     nextTitle: "Upcoming resilience tests",
     next: [
       { situation: "The fund runs short", check: "Everyone receives the same share of their aid, and the accounts stay correct", status: "planned" },
-      { situation: "Some members do not pay", check: "The fund keeps working for the others, and the agreed rule applies", status: "planned" },
+      { situation: "Many members stop paying at the same time", check: "The fund keeps working, and how much aid it still pays", status: "planned" },
       { situation: "The network is down for several days", check: "The fund resumes where it stopped, with no double payment", status: "planned" },
       { situation: "Rainfall data arrives late, or is corrected", check: "No payment is made on missing or provisional data", status: "planned" },
       { situation: "Two very bad years in a row", check: "How much aid the fund still pays", status: "planned" },

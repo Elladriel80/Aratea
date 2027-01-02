@@ -18,16 +18,16 @@ describe("tests page", () => {
     expect(demo.expected).toHaveLength(22);
     expect(demo.expected.every((y: { need: number; paid: number }) => y.need === y.paid)).toBe(true);
     for (const t of [essais.fr, essais.en]) {
-      expect(digits(t.done[0].result)).toContain(String(worst.paid / 100));
-      expect(t.done[0].result).toContain(String(worst.year));
+      expect(digits(t.done[1].result)).toContain(String(worst.paid / 100));
+      expect(t.done[1].result).toContain(String(worst.year));
     }
   });
 
   it("repeats the limits of the simulation", () => {
     expect(fr.world.limits[0]).toContain("34 %");
     expect(en.world.limits[0]).toContain("34%");
-    expect(essais.fr.done[2].result).toMatch(/55\s%.*34\s%/);
-    expect(essais.en.done[2].result).toMatch(/55%.*34%/);
+    expect(essais.fr.done[3].result).toMatch(/55\s%.*34\s%/);
+    expect(essais.en.done[3].result).toMatch(/55%.*34%/);
   });
 
   it("keeps the failure, and says that nothing is sold", () => {
