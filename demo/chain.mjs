@@ -6,14 +6,28 @@ const here = (path) => new URL(path, import.meta.url);
 const read = (path) =>
   readFileSync(here(path.startsWith("@") ? `node_modules/${path}` : `contracts/${path.replace("./", "")}`), "utf8");
 
+const SETTINGS = { evmVersion: "paris", optimizer: { enabled: true, runs: 200 } };
+export const COMPILER = `v${solc.version().split(".Emscripten")[0]}`;
+
+/** Le fichier à donner à un explorateur pour qu'il montre le code : un contrat, et tout ce qu'il importe. */
+export function standardInput(file) {
+  const sources = {};
+  const add = (path) => (sources[path] = { content: read(path) });
+  add(file);
+  const input = { language: "Solidity", sources, settings: { ...SETTINGS, outputSelection: { "*": { "*": ["abi", "evm.bytecode.object"] } } } };
+  // Le compilateur demande chaque fichier importé : on les ajoute, pour que le fichier se suffise à lui-même.
+  const asked = {};
+  solc.compile(JSON.stringify(input), { import: (path) => ({ contents: (asked[path] = { content: read(path) }).content }) });
+  return { ...input, sources: { ...sources, ...asked } };
+}
+
 export function compile() {
   const files = ["DemoUSD.sol", "MutualDemo.sol", "SeasonProof.sol"];
   const input = {
     language: "Solidity",
     sources: Object.fromEntries(files.map((f) => [f, { content: read(f) }])),
     settings: {
-      evmVersion: "paris",
-      optimizer: { enabled: true, runs: 200 },
+      ...SETTINGS,
       outputSelection: { "*": { "*": ["abi", "evm.bytecode.object"] } },
     },
   };

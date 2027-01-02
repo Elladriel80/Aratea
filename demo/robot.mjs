@@ -2,13 +2,15 @@
 //
 //   node robot.mjs check   lit le tarif du réseau et le solde, n'envoie rien
 //   node robot.mjs play    crée la caisse si besoin, puis joue toutes les années restantes
+//   node robot.mjs play-unpaid   la même chose dans une caisse neuve, avec des membres qui ne paient pas
 //
 // Le robot peut être relancé : il reprend là où la caisse en est sur la blockchain.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
   createPublicClient,
   createWalletClient,
+  encodeAbiParameters,
   encodePacked,
   formatEther,
   getContractAddress,
@@ -21,11 +23,12 @@ import {
 import { privateKeyToAccount } from "viem/accounts";
 import { arbitrumSepolia, hardhat } from "viem/chains";
 
-import { compile } from "./chain.mjs";
-import { simulate } from "./unpaid.mjs";
+import { COMPILER, compile, standardInput } from "./chain.mjs";
+import { drawUnpaid, simulate, TRIAL } from "./unpaid.mjs";
 
 const FOREVER = 2n ** 256n - 1n;
 const GAS_NEEDED = 103_000_000n; // mesuré à 98,6 millions avec 100 clients
+const GAS_NEEDED_UNPAID = 137_000_000n; // mesuré à 131,5 millions : chaque départ et chaque retour est une opération
 const LOT = 25; // clients par opération, pour rester loin de la limite d'un bloc
 export const loadClients = () => JSON.parse(readFileSync(new URL("data/clients-100.json", import.meta.url), "utf8"));
 const STEPS = ["collectDues", "postRain", "payAid"];
@@ -65,10 +68,10 @@ export function connect({ key, seed, rpc, chain }) {
   };
 }
 
-export async function check({ pub, account }) {
+export async function check({ pub, account }, gas = GAS_NEEDED) {
   const [price, balance] = await Promise.all([pub.getGasPrice(), pub.getBalance({ address: account.address })]);
   // Le double de la mesure, pour couvrir les hausses et les frais d'envoi des données.
-  const wanted = price * GAS_NEEDED * 2n;
+  const wanted = price * gas * 2n;
   return { address: account.address, gasPriceGwei: Number(price) / 1e9, balance, wanted, enough: balance >= wanted };
 }
 
@@ -188,6 +191,20 @@ export async function play(net, data, { firstNonce = 0n, years = Infinity, log =
   return { chainId: chain.id, usd, pool, wallets: people.map((p) => p.address), checkedYears: closed.length, journal };
 }
 
+/** De quoi montrer le code des deux contrats sur l'explorateur : à envoyer à la main, sans clé. */
+export function writeSources({ usd, pool }, robot, { firstYear, lastYear }) {
+  mkdirSync("explorer", { recursive: true });
+  const args = { DemoUSD: [robot], MutualDemo: [usd, robot, firstYear, lastYear] };
+  const { usd: U, pool: P } = compile();
+  const notes = [`Page : ${arbitrumSepolia.blockExplorers.default.url}/verifyContract`, `Type : Solidity (Standard-Json-Input), compilateur ${COMPILER}, licence Apache-2.0`];
+  for (const [name, address, { abi }] of [["DemoUSD", usd, U], ["MutualDemo", pool, P]]) {
+    writeFileSync(`explorer/${name}.json`, JSON.stringify(standardInput(`${name}.sol`)));
+    const inputs = abi.find((x) => x.type === "constructor").inputs;
+    notes.push("", `${name} : ${address}`, `Fichier : ${name}.json`, `Arguments : ${encodeAbiParameters(inputs, args[name]).slice(2)}`);
+  }
+  writeFileSync("explorer/A-LIRE.txt", `${notes.join("\n")}\n`);
+}
+
 /** Bloc de création de la caisse, par dichotomie, pour relire ses opérations après une reprise. */
 async function firstBlock(pub, journal, pool) {
   const mine = journal.find((j) => j.label === "Caisse créée");
@@ -204,16 +221,21 @@ async function firstBlock(pub, journal, pool) {
 async function main() {
   const { DEMO_ROBOT_KEY: key = "", DEMO_CLIENTS_SEED: seed = "", RPC_ARBITRUM_SEPOLIA: rpc } = process.env;
   const net = connect({ key, seed, rpc: rpc || undefined, chain: arbitrumSepolia });
-  const state = await check(net);
+  const action = process.argv[2];
+  const trial = action === "play-unpaid";
+  const state = await check(net, trial ? GAS_NEEDED_UNPAID : GAS_NEEDED);
   console.log(`Portefeuille de démonstration : ${state.address}`);
   console.log(`Tarif du réseau : ${state.gasPriceGwei} gwei`);
   console.log(`Solde : ${formatEther(state.balance)} ETH de test. Conseillé pour 100 clients : ${formatEther(state.wanted)}.`);
-  if (process.argv[2] !== "play") return console.log(state.enough ? "Tout est prêt. Rien n'a été envoyé." : "Solde trop bas. Rien n'a été envoyé.");
+  if (action !== "play" && !trial) return console.log(state.enough ? "Tout est prêt. Rien n'a été envoyé." : "Solde trop bas. Rien n'a été envoyé.");
   // Une démonstration déjà commencée a besoin de moins : on la laisse finir.
-  const started = await net.pub.getCode({ address: getContractAddress({ from: state.address, nonce: 1n }) });
+  const firstNonce = trial ? TRIAL.firstNonce : 0n;
+  const started = await net.pub.getCode({ address: getContractAddress({ from: state.address, nonce: firstNonce + 1n }) });
   if (!state.enough && !started) throw new Error("Solde trop bas : rien n'a été envoyé.");
   const data = loadClients();
-  const result = await play(net, data);
+  const result = await play(net, data, { firstNonce, unpaid: trial ? drawUnpaid(data, TRIAL.share, TRIAL.seed) : undefined });
+  // Rien envoyé : la caisse est celle d'un passage précédent, et son code a pu changer depuis.
+  if (result.journal.length) writeSources(result, state.address, data);
   writeFileSync("journal.json", JSON.stringify(result, (_, v) => (typeof v === "bigint" ? v.toString() : v)));
   console.log(`Fini. ${result.checkedYears} années, comptes identiques à la simulation.`);
   console.log(`Caisse : ${arbitrumSepolia.blockExplorers.default.url}/address/${result.pool}`);
