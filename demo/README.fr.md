@@ -38,3 +38,7 @@ npm test   # blockchain locale, rien n'est envoyé
 Onglet Actions, « Démonstration », bouton « Run workflow ». Deux secrets sont nécessaires : `DEMO_ROBOT_KEY`, la clé d'un portefeuille neuf réservé à la démonstration, et `DEMO_CLIENTS_SEED`, une phrase d'au moins 20 caractères d'où viennent les clés des clients simulés.
 
 Le choix « check » lit le tarif et le solde sans rien envoyer. Le choix « play » joue les années. Si le robot s'arrête en route, il suffit de le relancer : il reprend où la caisse en est.
+
+## Preuve par saison
+
+Comment un membre peut refaire le calcul d'une saison et vérifier que personne n'a changé les règles ni les chiffres de pluie : [`season-proof/`](season-proof/README.fr.md).

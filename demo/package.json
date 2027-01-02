@@ -6,7 +6,7 @@
   "scripts": {
     "check": "node robot.mjs check",
     "play": "node robot.mjs play",
-    "test": "node --test test.mjs"
+    "test": "node --test --test-concurrency=1 test.mjs season-proof/test.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.1.0",
