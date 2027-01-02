@@ -60,7 +60,7 @@ const en = {
     question: "Where does the project stand, and what can I do?",
     title: "Three stages. Real money comes last.",
     steps: [
-      { when: "Now", h: "Simulation", p: "Simulated businesses, measured weather. We test when the fund holds and when it does not." },
+      { when: "Now", h: "Simulation", p: "Simulated businesses, measured weather. We test when the fund holds and when it does not.", link: "See our tests" },
       { when: "Next", h: "Trial season", p: "Real participants vote and decide, with fictional money." },
       { when: "Later", h: "Real money", p: "Only if the trial is conclusive and the legal framework is settled." },
     ],
@@ -157,7 +157,7 @@ const fr: HomeText = {
     question: "Où en est le projet, et que puis-je faire ?",
     title: "Trois étapes. L'argent réel vient en dernier.",
     steps: [
-      { when: "Maintenant", h: "Simulation", p: "Des entreprises simulées, une météo mesurée. Nous testons quand le fonds tient, et quand il ne tient pas." },
+      { when: "Maintenant", h: "Simulation", p: "Des entreprises simulées, une météo mesurée. Nous testons quand le fonds tient, et quand il ne tient pas.", link: "Voir nos essais" },
       { when: "Ensuite", h: "Saison d'essai", p: "De vrais participants votent et décident, avec de l'argent fictif." },
       { when: "Plus tard", h: "Argent réel", p: "Seulement si l'essai est concluant et si le cadre juridique est réglé." },
     ],

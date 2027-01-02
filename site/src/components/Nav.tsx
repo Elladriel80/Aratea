@@ -41,6 +41,7 @@ export default function Nav({
       <div className="nav-links">
         {link("/", nav.home)}
         {link("/simulation", nav.simulation)}
+        {link("/essais", nav.tests)}
         {link("/projet", nav.project)}
         {link("/contribuer", nav.contribute)}
       </div>
